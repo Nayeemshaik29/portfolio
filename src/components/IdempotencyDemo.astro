@@ -1,0 +1,100 @@
+---
+// Interactive demo: the idempotency key is what makes a repeated "Send" harmless.
+---
+<div class="reveal rounded-2xl border bg-card/70 p-5 shadow-[0_30px_80px_-40px_rgba(52,211,153,.45)] sm:p-7" data-demo>
+  <div class="flex items-start justify-between gap-4">
+    <div>
+      <p class="text-sm text-muted-foreground">Account balance</p>
+      <p class="mt-1 text-4xl font-bold tabular-nums" data-balance aria-live="polite">₹10,000</p>
+    </div>
+    <label class="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
+      <span class="text-right">Idempotency key<br /><span class="text-muted-foreground" data-idem-state>on</span></span>
+      <input type="checkbox" role="switch" class="peer sr-only" checked data-idem />
+      <span aria-hidden="true" class="relative h-6 w-11 shrink-0 rounded-full bg-secondary transition peer-checked:bg-success peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-foreground after:transition peer-checked:after:translate-x-5 peer-checked:after:bg-background"></span>
+    </label>
+  </div>
+
+  <div class="mt-6 flex flex-wrap gap-3">
+    <button type="button" class="inline-flex h-12 items-center rounded-full bg-primary px-6 font-semibold text-primary-foreground transition hover:-translate-y-0.5 active:translate-y-px" data-send>Send ₹500</button>
+    <button type="button" class="inline-flex h-12 items-center rounded-full border px-5 font-medium text-muted-foreground transition hover:bg-accent hover:text-foreground" data-reset>Start over</button>
+  </div>
+
+  <p class="mt-6 text-sm text-muted-foreground" data-summary>Press Send twice, quickly. Then switch the key off and try again.</p>
+  <ol class="mt-4 grid min-h-[11.5rem] content-start gap-1.5 font-mono text-[13px]" data-log aria-live="polite"></ol>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-demo]');
+  if (root) {
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const balanceEl = $('[data-balance]');
+    const logEl = $('[data-log]');
+    const summaryEl = $('[data-summary]');
+    const idemEl = $<HTMLInputElement>('[data-idem]');
+    const idemState = $('[data-idem-state]');
+    const amount = 500;
+    let balance = 10000;
+    let requests = 0;
+    let debits = 0;
+    let keyUsed = false;
+    let key = newKey();
+
+    function newKey() {
+      return Math.random().toString(16).slice(2, 6);
+    }
+    const money = (n: number) => '₹' + n.toLocaleString('en-IN');
+
+    function log(text: string, tone: 'ok' | 'dup' | 'bad') {
+      const li = document.createElement('li');
+      li.textContent = text;
+      li.className = tone === 'ok' ? 'text-success' : tone === 'dup' ? 'text-retry' : 'text-destructive';
+      logEl.prepend(li);
+      while (logEl.children.length > 6) logEl.lastElementChild?.remove();
+    }
+
+    function render() {
+      balanceEl.textContent = money(balance);
+      summaryEl.textContent =
+        requests === 0
+          ? 'Press Send twice, quickly. Then switch the key off and try again.'
+          : `${requests} request${requests === 1 ? '' : 's'} sent, ${debits} debit${debits === 1 ? '' : 's'} made.`;
+    }
+
+    $('[data-send]').addEventListener('click', () => {
+      requests += 1;
+      if (idemEl.checked) {
+        if (keyUsed) {
+          log(`#${requests}  key ${key}  duplicate, first result returned`, 'dup');
+        } else {
+          keyUsed = true;
+          balance -= amount;
+          debits += 1;
+          log(`#${requests}  key ${key}  committed ${money(amount)}`, 'ok');
+        }
+      } else {
+        balance -= amount;
+        debits += 1;
+        log(`#${requests}  no key  debited ${money(amount)}${debits > 1 ? ' again' : ''}`, debits > 1 ? 'bad' : 'ok');
+      }
+      render();
+    });
+
+    $('[data-reset]').addEventListener('click', () => {
+      balance = 10000;
+      requests = 0;
+      debits = 0;
+      keyUsed = false;
+      key = newKey();
+      logEl.replaceChildren();
+      render();
+    });
+
+    idemEl.addEventListener('change', () => {
+      idemState.textContent = idemEl.checked ? 'on' : 'off';
+      keyUsed = false;
+      key = newKey();
+    });
+
+    render();
+  }
+</script>

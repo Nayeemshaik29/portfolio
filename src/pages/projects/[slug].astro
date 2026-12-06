@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import PostCard from '../../components/PostCard.astro';
+import { projectMedia } from '../../data/project-media';
 import { readingMinutes } from '../../lib/reading';
 
 export async function getStaticPaths() {
@@ -12,6 +13,9 @@ export async function getStaticPaths() {
 const { project, next } = Astro.props;
 const { Content } = await render(project);
 const d = project.data;
+const shots = projectMedia[project.id]?.shots ?? [];
+const wide = shots.filter((s) => s.kind !== 'phone');
+const phones = shots.filter((s) => s.kind === 'phone');
 const related = await getCollection('blog', ({ data }) => !data.draft && data.project === project.id);
 ---
 <Base title={d.title} description={d.summary}>
@@ -45,6 +49,32 @@ const related = await getCollection('blog', ({ data }) => !data.draft && data.pr
               </li>
             ))}
           </ol>
+        </section>
+      )}
+
+      {shots.length > 0 && (
+        <section class="mb-14">
+          <h2 class="text-2xl font-semibold tracking-tight">{wide.length > 0 ? 'Architecture' : 'Screens'}{wide.length > 0 && phones.length > 0 ? ' and screens' : ''}</h2>
+          <div class="mt-6 grid gap-6">
+            {wide.map((s) => (
+              <figure class="reveal overflow-hidden rounded-2xl border bg-card/60">
+                <a href={s.src} target="_blank" rel="noopener" class="block bg-white p-3 sm:p-5">
+                  <img src={s.src} alt={s.alt} loading="lazy" decoding="async" class="mx-auto max-h-[640px] w-auto max-w-full" />
+                </a>
+                <figcaption class="border-t px-5 py-3 text-sm text-muted-foreground">{s.caption}</figcaption>
+              </figure>
+            ))}
+            {phones.length > 0 && (
+              <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
+                {phones.map((s) => (
+                  <figure class="reveal overflow-hidden rounded-2xl border bg-black">
+                    <img src={s.src} alt={s.alt} loading="lazy" decoding="async" class="w-full" />
+                    <figcaption class="border-t px-3 py-2 text-center text-xs text-muted-foreground">{s.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            )}
+          </div>
         </section>
       )}
 

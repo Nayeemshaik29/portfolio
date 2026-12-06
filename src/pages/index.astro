@@ -6,6 +6,7 @@ import Icon from '../components/Icon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import PostCard from '../components/PostCard.astro';
 import FreelanceBand from '../components/FreelanceBand.astro';
+import IdempotencyDemo from '../components/IdempotencyDemo.astro';
 import VisitorWall from '../components/VisitorWall.astro';
 import CountUp from '../components/react/CountUp';
 import Scene3D from '../components/react/Scene3D';
@@ -24,6 +25,19 @@ const extra = moreRepos
 ---
 <Base>
   <Hero />
+
+  <!-- Try it: the idea behind SentinelBank -->
+  <section id="demo" class="section-y border-y bg-card/20">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-[1fr_1fr]">
+      <div class="reveal">
+        <p class="eyebrow">Try it</p>
+        <h2 class="h-section mt-5">Click send twice. <span class="text-metal">The money moves once.</span></h2>
+        <p class="lead">This is the problem SentinelBank is built around. A retry, a double click or a repeated Kafka message must not move money twice. An idempotency key makes the second request harmless. Turn it off to see what happens without one.</p>
+        <a href="/projects/sentinelbank" class="mt-8 inline-flex h-12 items-center gap-2 rounded-full border bg-background/40 px-6 font-medium backdrop-blur transition hover:-translate-y-0.5 hover:bg-accent">See how SentinelBank does it <Icon name="arrow" size={16} /></a>
+      </div>
+      <IdempotencyDemo />
+    </div>
+  </section>
 
   <!-- About -->
   <section id="about" class="section-y">

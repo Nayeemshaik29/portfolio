@@ -39,7 +39,7 @@ function Core() {
     <Float speed={1.4} rotationIntensity={0.5} floatIntensity={0.9}>
       <mesh>
         <icosahedronGeometry args={[1.25, 64]} />
-        <MeshDistortMaterial color="#a8a8a8" metalness={0.35} roughness={0.3} distort={0.38} speed={1.6} />
+        <MeshDistortMaterial color="#34d399" metalness={0.35} roughness={0.3} distort={0.38} speed={1.6} />
       </mesh>
       <mesh ref={wire} scale={1.6}>
         <icosahedronGeometry args={[1.25, 2]} />
@@ -48,13 +48,13 @@ function Core() {
       <Spin speed={0.25} axis="z">
         <mesh rotation={[Math.PI / 2.4, 0.2, 0]}>
           <torusGeometry args={[2.35, 0.006, 16, 220]} />
-          <meshBasicMaterial color="#d4d4d4" transparent opacity={0.35} />
+          <meshBasicMaterial color="#7dd3fc" transparent opacity={0.55} />
         </mesh>
       </Spin>
       <Spin speed={-0.18} axis="y">
         <mesh rotation={[Math.PI / 1.7, 0.6, 0]}>
           <torusGeometry args={[2.75, 0.004, 16, 220]} />
-          <meshBasicMaterial color="#a3a3a3" transparent opacity={0.25} />
+          <meshBasicMaterial color="#c4b5fd" transparent opacity={0.45} />
         </mesh>
         <mesh position={[2.75, 0, 0]}>
           <sphereGeometry args={[0.06, 24, 24]} />
@@ -71,7 +71,7 @@ function Knot() {
       <Spin speed={0.2}>
         <mesh>
           <torusKnotGeometry args={[1, 0.32, 240, 32, 2, 3]} />
-          <meshStandardMaterial color="#b5b5b5" metalness={0.9} roughness={0.25} />
+          <meshStandardMaterial color="#8fb8ff" metalness={0.9} roughness={0.25} />
         </mesh>
         <mesh scale={1.18}>
           <torusKnotGeometry args={[1, 0.32, 120, 12, 2, 3]} />
@@ -141,18 +141,18 @@ function ServiceMesh() {
     <Float speed={1.1} rotationIntensity={0.3} floatIntensity={0.6}>
       <Spin speed={0.12}>
         <lineSegments geometry={geo}>
-          <lineBasicMaterial color="#d4d4d4" transparent opacity={0.28} />
+          <lineBasicMaterial color="#7dd3fc" transparent opacity={0.4} />
         </lineSegments>
         {pts.map((p, i) => (
           <mesh key={i} position={p} scale={i % 6 === 0 ? 1.9 : 1}>
             <octahedronGeometry args={[0.1, 0]} />
-            <meshStandardMaterial color={i % 6 === 0 ? '#ffffff' : '#a8a8a8'} metalness={0.6} roughness={0.3} emissive="#ffffff" emissiveIntensity={i % 6 === 0 ? 0.9 : 0.15} />
+            <meshStandardMaterial color={i % 6 === 0 ? '#e8f9ff' : '#34d399'} metalness={0.6} roughness={0.3} emissive="#34d399" emissiveIntensity={i % 6 === 0 ? 0.9 : 0.35} />
           </mesh>
         ))}
         {flow.map((_, i) => (
           <mesh key={`f${i}`} ref={(m) => { if (m) dots.current[i] = m; }}>
             <sphereGeometry args={[0.045, 12, 12]} />
-            <meshBasicMaterial color="#ffffff" />
+            <meshBasicMaterial color="#f5b83d" />
           </mesh>
         ))}
         <mesh>
@@ -171,7 +171,7 @@ function Gem() {
       <Spin speed={0.22}>
         <mesh>
           <dodecahedronGeometry args={[1.25, 0]} />
-          <meshStandardMaterial color="#c4c4c4" metalness={0.95} roughness={0.18} flatShading />
+          <meshStandardMaterial color="#8fe3d0" metalness={0.95} roughness={0.18} flatShading />
         </mesh>
         <mesh scale={1.35}>
           <dodecahedronGeometry args={[1.25, 0]} />
@@ -240,10 +240,10 @@ export default function Scene3D({ variant = 'hero' }: { variant?: Variant }) {
         >
           <ambientLight intensity={0.55} />
           <directionalLight position={[4, 5, 3]} intensity={2.2} color="#ffffff" />
-          <directionalLight position={[-5, -2, -3]} intensity={0.9} color="#a3a3a3" />
-          <pointLight position={[0, 0, 4]} intensity={6} color="#f5f5f5" distance={10} />
+          <directionalLight position={[-5, -2, -3]} intensity={0.9} color="#a78bfa" />
+          <pointLight position={[0, 0, 4]} intensity={6} color="#7dd3fc" distance={10} />
           <Rig>{variant === 'hero' ? <Core /> : variant === 'mesh' ? <ServiceMesh /> : variant === 'gem' ? <Gem /> : <Knot />}</Rig>
-          <Sparkles count={variant === 'hero' ? 90 : 60} scale={[9, 6, 4]} size={1.6} speed={0.3} opacity={0.5} color="#e5e5e5" />
+          <Sparkles count={variant === 'hero' ? 90 : 60} scale={[9, 6, 4]} size={1.8} speed={0.3} opacity={0.7} color="#9fe8ff" />
         </Canvas>
       )}
     </div>

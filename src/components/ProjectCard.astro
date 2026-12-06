@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import { projectMedia } from '../data/project-media';
 interface Props {
   slug: string;
   title: string;
@@ -12,12 +13,24 @@ interface Props {
   index: number;
 }
 const { slug, title, tagline, summary, stack, repo, status, category, index } = Astro.props;
+const media = projectMedia[slug]?.cover;
 ---
 <article
   class="spotlight reveal group relative flex flex-col gap-3 overflow-hidden rounded-2xl border bg-card/60 p-6 transition duration-500 hover:-translate-y-1 hover:border-white/20"
   data-category={category}
   data-delay={(index % 3) * 80}
 >
+  {media && (
+    <div class:list={['relative -mx-6 -mt-6 mb-2 aspect-[16/9] overflow-hidden border-b', media.light ? 'bg-white' : 'bg-black']}>
+      <img
+        src={media.src}
+        alt={media.alt}
+        loading="lazy"
+        decoding="async"
+        class:list={['size-full transition duration-700 group-hover:scale-105', media.light ? 'object-contain p-3' : 'object-cover']}
+      />
+    </div>
+  )}
   <div class="flex items-center justify-between">
     <span class="font-mono text-xs text-muted-foreground">{String(index + 1).padStart(2, '0')} / {category}</span>
     <span class="rounded-full border px-2.5 py-0.5 text-[11px] text-muted-foreground">{status}</span>
