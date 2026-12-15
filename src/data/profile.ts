@@ -56,6 +56,7 @@ export const profile = {
     detail: 'CGPA 8.85',
   },
   certifications: [
+    { name: 'Spring Boot 0 to 100 Cohort 3.0', issuer: 'Coding Shuttle', date: 'Issued Dec 2026', id: 'UAZDRNGP', image: '/certificates/spring-boot-cohort-3.png', url: 'https://app.codingshuttle.com/certificate/verify/UAZDRNGP' },
     { name: 'Claude Code 101', issuer: 'Anthropic', date: 'Issued Oct 2026', id: '' },
     { name: 'Microsoft Certified: AI Business Professional', issuer: 'Microsoft', date: 'Issued Sep 2026 · Expires Sep 2027', id: '4DD68AF6586462AB' },
     { name: 'Microsoft Certified: Security Operations Analyst Associate', issuer: 'Microsoft', date: 'Issued Jun 2026 · Expires Jun 2027', id: 'BEE1D7E2172B4273' },

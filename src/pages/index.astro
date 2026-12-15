@@ -187,6 +187,12 @@ const extra = moreRepos
               <p class="text-sm text-muted-foreground">{c.issuer}</p>
               {c.date && <p class="mt-1 font-mono text-xs text-muted-foreground">{c.date}</p>}
               {c.id && <p class="font-mono text-xs text-muted-foreground">ID {c.id}</p>}
+              {'image' in c && (
+                <p class="mt-2 flex gap-4 text-sm underline underline-offset-4">
+                  <a href={c.image} target="_blank" rel="noopener">View certificate</a>
+                  <a href={c.url} target="_blank" rel="noopener">Verify</a>
+                </p>
+              )}
             </div>
           </div>
         ))}
