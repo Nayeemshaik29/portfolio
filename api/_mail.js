@@ -98,3 +98,16 @@ ${stories}
   ].join('\n');
   return { subject: `The Agentic Times No. ${ed.edition}: ${lead.headline}`.slice(0, 150), html, text };
 }
+
+// Names (never values) of settings the running deployment is missing. Safe to show in a 503.
+export const missingSettings = ({ needSendToken = false } = {}) => {
+  const e = process.env, miss = [];
+  if (!(e.UPSTASH_REDIS_REST_URL || e.KV_REST_API_URL)) miss.push('KV_REST_API_URL');
+  if (!(e.UPSTASH_REDIS_REST_TOKEN || e.KV_REST_API_TOKEN)) miss.push('KV_REST_API_TOKEN');
+  if (e.NEWSLETTER_DRY_RUN !== '1' && !(e.RESEND_API_KEY && e.NEWSLETTER_FROM)) {
+    if (!e.SMTP_USER) miss.push('SMTP_USER');
+    if (!e.SMTP_PASS) miss.push('SMTP_PASS');
+  }
+  if (needSendToken && !e.NEWSLETTER_SEND_TOKEN) miss.push('NEWSLETTER_SEND_TOKEN');
+  return miss;
+};
