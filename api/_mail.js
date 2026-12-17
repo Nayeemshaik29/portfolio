@@ -8,9 +8,9 @@ let stored = {}, storedAt = 0, lastErr = '';
 export async function loadSettings() {
   if (Date.now() - storedAt < 15000 || !configured()) return;
   try {
-    const [flat] = await redis([['HGETALL', 'cfg']]);
+    const [vals] = await redis([['HMGET', 'cfg', ...SETTING_NAMES]]);
     const o = {};
-    for (let i = 0; Array.isArray(flat) && i < flat.length; i += 2) o[flat[i]] = flat[i + 1];
+    SETTING_NAMES.forEach((n, i) => { if (Array.isArray(vals) && vals[i]) o[n] = vals[i]; });
     stored = o; lastErr = '';
   } catch (e) { lastErr = String(e.message || e).slice(0, 80); }
   storedAt = Date.now();
