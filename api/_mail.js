@@ -4,15 +4,15 @@ import { configured, redis } from './_lib.js';
 // Settings come from Vercel env vars first, then from the private `cfg` hash in Redis
 // (saved through /admin-settings). Call `await loadSettings()` before using anything below.
 export const SETTING_NAMES = ['SMTP_USER', 'SMTP_PASS', 'NEWSLETTER_SEND_TOKEN'];
-let stored = {}, storedAt = 0;
+let stored = {}, storedAt = 0, lastErr = '';
 export async function loadSettings() {
   if (Date.now() - storedAt < 15000 || !configured()) return;
   try {
     const [flat] = await redis([['HGETALL', 'cfg']]);
     const o = {};
     for (let i = 0; Array.isArray(flat) && i < flat.length; i += 2) o[flat[i]] = flat[i + 1];
-    stored = o;
-  } catch { /* keep the last good copy */ }
+    stored = o; lastErr = '';
+  } catch (e) { lastErr = String(e.message || e).slice(0, 80); }
   storedAt = Date.now();
 }
 export const setting = (name) => process.env[name] || (SETTING_NAMES.includes(name) ? stored[name] : '') || '';
@@ -130,3 +130,5 @@ export const missingSettings = ({ needSendToken = false } = {}) => {
   if (needSendToken && !setting('NEWSLETTER_SEND_TOKEN')) miss.push('NEWSLETTER_SEND_TOKEN');
   return miss;
 };
+
+export const settingsDebug = () => ({ stored: Object.keys(stored), err: lastErr, age: Date.now() - storedAt });

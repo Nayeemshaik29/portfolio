@@ -1,5 +1,5 @@
 import { configured, redis, limited, safeEqual, readJson } from './_lib.js';
-import { mailConfigured, sendMessages, editionEmail, missingSettings, loadSettings, setting, SITE } from './_mail.js';
+import { mailConfigured, sendMessages, editionEmail, missingSettings, loadSettings, settingsDebug, setting, SITE } from './_mail.js';
 
 export const config = { maxDuration: 60 };
 
@@ -9,7 +9,7 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
   await loadSettings();
-  if (!configured() || !mailConfigured() || !setting('NEWSLETTER_SEND_TOKEN')) return res.status(503).json({ ok: false, error: 'not-configured', missing: missingSettings({ needSendToken: true }) });
+  if (!configured() || !mailConfigured() || !setting('NEWSLETTER_SEND_TOKEN')) return res.status(503).json({ ok: false, error: 'not-configured', debug: settingsDebug(), missing: missingSettings({ needSendToken: true }) });
 
   const { token, slug, action, force } = await readJson(req);
   try {
