@@ -227,3 +227,17 @@ a[class*='bg-card/']:hover, article[class*='bg-card/']:hover, li[class*='bg-card
 [data-scrolled] [data-header] { background: var(--background); padding-bottom: 12px; border-bottom: 3px solid #111; }
 .nb-ticker { margin-top: 0; }
 section > .container-x > .eyebrow:first-child, section .eyebrow.animate-in { margin-top: 18px; }
+
+/* leftovers from the dark theme that were invisible on cream */
+.text-white\/\[0\.035\] { color: rgb(17 17 17 / 7%); }
+.text-white\/20 { color: rgb(17 17 17 / 25%); }
+.nb-ticker .text-white\/20 { color: #ff7aa8; }
+.bg-white { background-color: #fff; }
+[data-progress] { background: #111 !important; height: 6px !important; }
+.before\:from-white\/40::before { --tw-gradient-from: #111; --tw-gradient-to: #111; width: 3px; }
+.bg-white\/50, .bg-white\/10 { background-color: #111; }
+.blur-3xl { display: none; }
+
+/* floating widgets step aside while the mobile menu is open */
+body:has([role='dialog'][data-state='open']) .news-pop,
+body:has([role='dialog'][data-state='open']) a[href^='https://wa.me'] { display: none; }

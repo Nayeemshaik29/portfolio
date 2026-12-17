@@ -19,7 +19,7 @@ const date = latest?.data.date.toLocaleDateString('en-GB', { day: 'numeric', mon
   </aside>
 )}
 <style is:global>
-  .news-pop { position: fixed; left: 1rem; bottom: 1rem; z-index: 65; width: min(21rem, calc(100vw - 2rem)); font-family: Georgia, 'Times New Roman', serif; }
+  .news-pop { position: fixed; right: 1rem; bottom: 5.5rem; z-index: 65; width: min(21rem, calc(100vw - 2rem)); font-family: Georgia, 'Times New Roman', serif; }
   .news-pop[hidden] { display: none; }
   .news-pop.in { animation: np-pop .7s cubic-bezier(.34, 1.56, .64, 1) both; }
   .news-pop.out { animation: np-out .25s ease-in both; }
@@ -33,7 +33,7 @@ const date = latest?.data.date.toLocaleDateString('en-GB', { day: 'numeric', mon
   .np-head { font-size: .95rem; font-weight: 700; line-height: 1.25; }
   .np-cta { font: 700 .72rem ui-monospace, Menlo, monospace; color: #8a2415; margin-top: .2rem; }
   .np-x { position: absolute; top: -.7rem; right: -.5rem; z-index: 1; width: 1.9rem; height: 1.9rem; border-radius: 9999px; border: 1px solid #1a1a1a; background: #fbf7ec; color: #1a1a1a; font: 700 1.1rem/1 system-ui; cursor: pointer; }
-  @media (max-width: 640px) { .news-pop { bottom: 4.75rem; } }
+  @media (max-width: 640px) { .news-pop { bottom: auto; top: 5.25rem; right: 1rem; left: 1rem; width: auto; } }
   @media (prefers-reduced-motion: reduce) { .news-pop.in, .news-pop.out { animation: none; } }
   @media print { .news-pop { display: none; } }
 </style>
