@@ -8,6 +8,7 @@ const nav = [
   { href: '/#experience', label: 'Experience' },
   { href: '/#projects', label: 'Work' },
   { href: '/blog', label: 'Blog' },
+  { href: '/news', label: 'AI News' },
   { href: '/#contact', label: 'Contact' },
 ];
 const path = Astro.url.pathname;
@@ -27,7 +28,7 @@ const onFreelance = path.startsWith('/freelance');
             href={n.href}
             class:list={[
               'rounded-full px-3.5 py-1.5 text-sm transition hover:bg-accent hover:text-foreground',
-              n.href === path || (n.href === '/blog' && path.startsWith('/blog')) ? 'text-foreground' : 'text-muted-foreground',
+              n.href === path || (n.href === '/blog' && path.startsWith('/blog')) || (n.href === '/news' && path.startsWith('/news')) ? 'text-foreground' : 'text-muted-foreground',
             ]}
           >{n.label}</a>
         ))}

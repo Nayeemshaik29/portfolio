@@ -30,4 +30,35 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { blog, projects };
+const link = z.object({ label: z.string(), url: z.string().url() });
+const news = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/news' }),
+  schema: z.object({
+    edition: z.number(),
+    date: z.coerce.date(),
+    title: z.string(),
+    tagline: z.string(),
+    lead: z.object({
+      kicker: z.string(),
+      headline: z.string(),
+      dek: z.string(),
+      body: z.array(z.string()),
+      diagram: z.string().optional(),
+      caption: z.string().optional(),
+      sources: z.array(link),
+    }),
+    stories: z.array(z.object({
+      kicker: z.string(),
+      headline: z.string(),
+      body: z.array(z.string()),
+      diagram: z.string().optional(),
+      caption: z.string().optional(),
+      sources: z.array(link),
+    })),
+    briefs: z.array(z.object({ text: z.string(), source: link })),
+    glossary: z.array(z.object({ term: z.string(), meaning: z.string() })),
+    watch: z.array(z.string()).default([]),
+  }),
+});
+
+export const collections = { blog, projects, news };

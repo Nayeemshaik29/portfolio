@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const eds = (await getCollection('news')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title="The Agentic Times" description="A daily newspaper on the age of AI: MCP, agents, forward-deployed engineering and new models, researched and written by Shaik Nayeem Basha.">
+  <section class="container-x pt-16 pb-24 sm:pt-24">
+    <p class="eyebrow">AI News · {eds.length} edition{eds.length === 1 ? '' : 's'}</p>
+    <h1 class="mt-6 max-w-3xl text-5xl font-semibold tracking-tighter text-balance sm:text-6xl">The <span class="text-metal">Agentic Times</span></h1>
+    <p class="lead">A daily newspaper on the age of AI: MCP, agents, forward-deployed engineers and the new models behind them. Every claim links to its source.</p>
+    <ul class="mt-12 grid gap-5 md:grid-cols-2">
+      {eds.map((e) => (
+        <li class="relative rounded-2xl border bg-card/60 p-6 transition hover:-translate-y-1 hover:border-white/20">
+          <p class="font-mono text-xs text-muted-foreground">Edition No. {e.data.edition} · <time datetime={e.data.date.toISOString()}>{fmt(e.data.date)}</time></p>
+          <h2 class="mt-3 text-lg leading-snug font-semibold tracking-tight"><a href={`/news/${e.id}`} class="after:absolute after:inset-0">{e.data.title}</a></h2>
+          <p class="mt-2 text-sm text-muted-foreground">{e.data.lead.headline}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

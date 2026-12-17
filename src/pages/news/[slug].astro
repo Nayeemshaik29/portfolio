@@ -1,0 +1,97 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Diagram from '../../components/news/Diagram.astro';
+
+export async function getStaticPaths() {
+  const eds = (await getCollection('news')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  return eds.map((e, i) => ({ params: { slug: e.id }, props: { e, newer: eds[i - 1], older: eds[i + 1] } }));
+}
+const { e, newer, older } = Astro.props;
+const d = e.data;
+const date = d.date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title={`The Agentic Times · ${date}`} description={d.lead.headline} type="article">
+  <div class="container-x pt-10 pb-20">
+    <a href="/news" class="font-mono text-xs text-muted-foreground transition hover:text-foreground">← All editions</a>
+    <article class="paper mt-4">
+      <header class="masthead">
+        <div class="meta"><span>Edition No. {d.edition}</span><span>{date}</span><span>Free · Sourced</span></div>
+        <h1>The Agentic Times</h1>
+        <p class="tagline">{d.tagline}</p>
+      </header>
+
+      <section class="lead">
+        <p class="kicker">{d.lead.kicker}</p>
+        <h2 class="lead-h">{d.lead.headline}</h2>
+        <p class="dek">{d.lead.dek}</p>
+        <div class="cols">{d.lead.body.map((p) => <p>{p}</p>)}</div>
+        {d.lead.diagram && <figure><Diagram name={d.lead.diagram} /><figcaption>{d.lead.caption}</figcaption></figure>}
+        <p class="src">Sources: {d.lead.sources.map((s, i) => <><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a>{i < d.lead.sources.length - 1 ? ' · ' : ''}</>)}</p>
+      </section>
+
+      {d.stories.map((s) => (
+        <section class="story">
+          <p class="kicker">{s.kicker}</p>
+          <h2>{s.headline}</h2>
+          <div class="cols">{s.body.map((p) => <p>{p}</p>)}</div>
+          {s.diagram && <figure><Diagram name={s.diagram} /><figcaption>{s.caption}</figcaption></figure>}
+          <p class="src">Sources: {s.sources.map((x, i) => <><a href={x.url} target="_blank" rel="noopener noreferrer">{x.label}</a>{i < s.sources.length - 1 ? ' · ' : ''}</>)}</p>
+        </section>
+      ))}
+
+      <div class="bottom">
+        <section>
+          <h3>In Brief</h3>
+          <ul>{d.briefs.map((b) => <li>{b.text} <a href={b.source.url} target="_blank" rel="noopener noreferrer">[{b.source.label}]</a></li>)}</ul>
+        </section>
+        <section>
+          <h3>New Words</h3>
+          <dl>{d.glossary.map((g) => <><dt>{g.term}</dt><dd>{g.meaning}</dd></>)}</dl>
+        </section>
+        {d.watch.length > 0 && (
+          <section>
+            <h3>What to Watch</h3>
+            <ul>{d.watch.map((w) => <li>{w}</li>)}</ul>
+          </section>
+        )}
+      </div>
+      <p class="colophon">Researched and written by Shaik Nayeem Basha with AI assistance. Figures are as reported by the cited sources; vendor claims are marked as such. Diagrams are simplified illustrations.</p>
+    </article>
+    <nav class="mt-6 flex justify-between font-mono text-xs text-muted-foreground" aria-label="Editions">
+      {older ? <a href={`/news/${older.id}`} class="hover:text-foreground">← Edition {older.data.edition}</a> : <span></span>}
+      {newer ? <a href={`/news/${newer.id}`} class="hover:text-foreground">Edition {newer.data.edition} →</a> : <span></span>}
+    </nav>
+  </div>
+</Base>
+
+<style is:global>
+  .paper { background: #f4efe3; color: #1a1a1a; border: 1px solid #1a1a1a; padding: clamp(1rem, 4vw, 3rem); font-family: Georgia, 'Times New Roman', serif; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+  .paper p, .paper li, .paper dd, .paper dt, .paper figcaption { color: #1a1a1a; }
+  .paper a { color: #8a2415; text-decoration: underline; text-underline-offset: 2px; }
+  .paper .masthead { text-align: center; border-bottom: 4px double #1a1a1a; padding-bottom: 1rem; }
+  .paper .meta { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; font: 600 .7rem ui-monospace, Menlo, monospace; text-transform: uppercase; letter-spacing: .08em; border-bottom: 1px solid #1a1a1a; padding-bottom: .5rem; margin-bottom: 1rem; }
+  .paper h1 { font-family: 'Old English Text MT', 'UnifrakturCook', Georgia, serif; font-size: clamp(2.4rem, 9vw, 5.5rem); line-height: 1; margin: 0; font-weight: 700; letter-spacing: -.01em; color: #1a1a1a; }
+  .paper .tagline { font-style: italic; margin: .6rem 0 0; font-size: .95rem; color: #3d3a33; }
+  .paper .kicker { font: 700 .72rem ui-monospace, Menlo, monospace; text-transform: uppercase; letter-spacing: .14em; color: #8a2415; margin: 0 0 .4rem; }
+  .paper section.lead, .paper section.story { padding: 1.6rem 0; border-bottom: 1px solid #1a1a1a; }
+  .paper h2 { font-size: clamp(1.4rem, 3.2vw, 2rem); line-height: 1.15; margin: 0 0 .5rem; font-weight: 700; color: #1a1a1a; }
+  .paper h2.lead-h { font-size: clamp(1.8rem, 4.6vw, 3rem); }
+  .paper .dek { font-style: italic; font-size: 1.1rem; color: #3d3a33; margin: 0 0 1rem; }
+  .paper .cols { column-gap: 2rem; column-rule: 1px solid #cfc6ae; line-height: 1.6; font-size: 1.02rem; }
+  .paper .cols p { margin: 0 0 .9rem; text-align: justify; hyphens: auto; }
+  @media (min-width: 900px) { .paper .cols { column-count: 2; } }
+  .paper figure { margin: 1.2rem 0 .6rem; border: 1px solid #1a1a1a; padding: .8rem; background: #fbf7ec; }
+  .paper figcaption { font: .75rem ui-monospace, Menlo, monospace; color: #3d3a33; margin-top: .5rem; }
+  .paper .src { font: .74rem ui-monospace, Menlo, monospace; color: #3d3a33; margin: .8rem 0 0; line-height: 1.7; }
+  .paper .bottom { display: grid; gap: 1.5rem; padding-top: 1.5rem; }
+  @media (min-width: 900px) { .paper .bottom { grid-template-columns: 1.4fr 1.2fr 1fr; } }
+  .paper .dek, .paper .tagline, .paper .src, .paper figcaption, .paper dd, .paper .colophon { color: #3d3a33 !important; }
+  .paper .kicker { color: #8a2415 !important; }
+  .paper h3 { font: 700 .8rem ui-monospace, Menlo, monospace; text-transform: uppercase; letter-spacing: .14em; border-bottom: 2px solid #1a1a1a; padding-bottom: .3rem; margin: 0 0 .7rem; color: #1a1a1a; }
+  .paper .bottom ul { margin: 0; padding-left: 1.1rem; font-size: .92rem; line-height: 1.5; }
+  .paper .bottom li { margin-bottom: .6rem; }
+  .paper dt { font-weight: 700; font-size: .92rem; }
+  .paper dd { margin: 0 0 .6rem; font-size: .88rem; color: #3d3a33; line-height: 1.45; }
+  .paper .colophon { margin: 1.6rem 0 0; padding-top: .8rem; border-top: 4px double #1a1a1a; font: .72rem ui-monospace, Menlo, monospace; color: #3d3a33; text-align: center; }
+</style>

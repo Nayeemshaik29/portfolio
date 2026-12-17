@@ -1,0 +1,85 @@
+---
+interface Props { name: string }
+const { name } = Astro.props;
+---
+{name === 'mcp-stateless' && (
+<svg viewBox="0 0 720 300" role="img" aria-label="Before: client pinned to one server by a session. After: client requests are routed by a load balancer to any server." class="dg">
+  <text x="20" y="24" class="h">BEFORE · stateful session</text>
+  <rect x="20" y="40" width="90" height="44" class="box"/><text x="65" y="67" class="t" text-anchor="middle">Client</text>
+  <rect x="300" y="40" width="100" height="44" class="box hot"/><text x="350" y="67" class="t" text-anchor="middle">Server A</text>
+  <rect x="300" y="100" width="100" height="36" class="box dim"/><text x="350" y="123" class="t dimt" text-anchor="middle">Server B</text>
+  <line x1="110" y1="62" x2="300" y2="62" class="ln"/><text x="205" y="55" class="s" text-anchor="middle">initialize + session id</text>
+  <text x="440" y="62" class="s">Must stick to A: needs sticky routing</text>
+  <text x="440" y="80" class="s">or shared session storage</text>
+
+  <line x1="20" y1="158" x2="700" y2="158" class="div"/>
+  <text x="20" y="184" class="h">AFTER · stateless requests (2026-07-28)</text>
+  <rect x="20" y="200" width="90" height="44" class="box"/><text x="65" y="227" class="t" text-anchor="middle">Client</text>
+  <rect x="220" y="200" width="110" height="44" class="box"/><text x="275" y="227" class="t" text-anchor="middle">Load balancer</text>
+  <rect x="440" y="186" width="90" height="30" class="box hot"/><text x="485" y="206" class="t" text-anchor="middle">Server A</text>
+  <rect x="440" y="222" width="90" height="30" class="box hot"/><text x="485" y="242" class="t" text-anchor="middle">Server B</text>
+  <rect x="440" y="258" width="90" height="30" class="box hot"/><text x="485" y="278" class="t" text-anchor="middle">Server C</text>
+  <line x1="110" y1="222" x2="220" y2="222" class="ln"/><text x="165" y="214" class="s" text-anchor="middle">request</text>
+  <line x1="330" y1="215" x2="440" y2="201" class="ln"/><line x1="330" y1="222" x2="440" y2="237" class="ln"/><line x1="330" y1="230" x2="440" y2="273" class="ln"/>
+  <text x="560" y="228" class="s">Any instance can answer.</text><text x="560" y="246" class="s">Plain round-robin works.</text>
+</svg>
+)}
+{name === 'standards' && (
+<svg viewBox="0 0 720 300" role="img" aria-label="MCP connects an agent to tools; A2A connects agents; AGENTS.md connects a repository to a coding agent; all hosted by AAIF." class="dg">
+  <rect x="10" y="10" width="700" height="280" rx="6" class="frame"/>
+  <text x="26" y="32" class="h">Agentic AI Foundation (Linux Foundation) hosts all three</text>
+  <rect x="40" y="90" width="120" height="56" class="box hot"/><text x="100" y="113" class="t" text-anchor="middle">AI agent</text><text x="100" y="131" class="s" text-anchor="middle">your app</text>
+  <rect x="300" y="60" width="120" height="44" class="box"/><text x="360" y="87" class="t" text-anchor="middle">Tools &amp; data</text>
+  <rect x="560" y="90" width="120" height="56" class="box hot"/><text x="620" y="113" class="t" text-anchor="middle">Other agent</text><text x="620" y="131" class="s" text-anchor="middle">another vendor</text>
+  <rect x="40" y="210" width="120" height="48" class="box"/><text x="100" y="239" class="t" text-anchor="middle">Code repo</text>
+  <line x1="160" y1="106" x2="300" y2="84" class="ln"/><text x="215" y="82" class="b" text-anchor="middle">MCP</text>
+  <line x1="160" y1="118" x2="560" y2="118" class="ln"/><text x="360" y="136" class="b" text-anchor="middle">A2A</text>
+  <line x1="100" y1="210" x2="100" y2="146" class="ln"/><text x="112" y="186" class="b">AGENTS.md</text>
+  <text x="300" y="236" class="s">MCP: agent ↔ tools and data</text>
+  <text x="300" y="256" class="s">A2A: agent ↔ agent</text>
+  <text x="300" y="276" class="s">AGENTS.md: repo → coding agent instructions</text>
+</svg>
+)}
+{name === 'fde' && (
+<svg viewBox="0 0 720 220" role="img" aria-label="Forward-deployed loop: embed with customer, map systems, build agent, ship to production, hand over and keep running." class="dg">
+  <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
+  {[['Embed with','customer'],['Map systems','& data'],['Build agent','(MCP tools)'],['Ship to','production'],['Hand over','& train']].map((l, i) => (
+    <g>
+      <rect x={10 + i * 142} y="60" width="124" height="64" class={i === 4 ? 'box hot' : 'box'}/>
+      <text x={72 + i * 142} y="80" class="s" text-anchor="middle">{i + 1}</text>
+      <text x={72 + i * 142} y="104" class="t sm" text-anchor="middle">{l[0]}</text><text x={72 + i * 142} y="119" class="t sm" text-anchor="middle">{l[1]}</text>
+      {i < 4 && <line x1={134 + i * 142} y1="92" x2={152 + i * 142} y2="92" class="ln" marker-end="url(#ah)"/>}
+    </g>
+  ))}
+  <path d="M640 124 C640 180 72 180 72 128" class="ln dash" fill="none" marker-end="url(#ah)"/>
+  <text x="360" y="176" class="s" text-anchor="middle">Feedback loop: new use cases found on site</text>
+  <text x="360" y="30" class="h" text-anchor="middle">Success = agents keep running after the engineer leaves</text>
+</svg>
+)}
+{name === 'ergo' && (
+<svg viewBox="0 0 720 220" role="img" aria-label="Amazon Ergo has 1.1 trillion total parameters but activates only about 55 billion per token." class="dg">
+  <text x="20" y="28" class="h">Parameters stored vs parameters used per token (as reported by AWS)</text>
+  <text x="20" y="72" class="t">Total</text><rect x="110" y="52" width="560" height="28" class="bar"/><text x="676" y="72" class="s">1.1T</text>
+  <text x="20" y="124" class="t">Active</text><rect x="110" y="104" width="28" height="28" class="bar hotb"/><text x="146" y="124" class="s">55B (about 5%)</text>
+  <text x="20" y="176" class="s">Only a few expert sub-networks fire per token, so compute cost tracks the active part.</text>
+  <text x="20" y="196" class="s">Bar widths are to scale. Source: AWS, vendor-reported.</text>
+</svg>
+)}
+<style>
+  .dg { width: 100%; height: auto; display: block; color: #1a1a1a; font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
+  .box { fill: #fbf7ec; stroke: #1a1a1a; stroke-width: 1.5; }
+  .hot { fill: #f3d9a4; }
+  .dim { opacity: .45; }
+  .dimt { opacity: .6; }
+  .frame { fill: none; stroke: #1a1a1a; stroke-width: 1; stroke-dasharray: 4 4; }
+  .ln { stroke: #1a1a1a; stroke-width: 1.5; fill: none; }
+  .dash { stroke-dasharray: 5 4; }
+  .div { stroke: #1a1a1a; stroke-width: 1; stroke-dasharray: 2 4; }
+  .bar { fill: #cfc6ae; stroke: #1a1a1a; stroke-width: 1.5; }
+  .hotb { fill: #b5301f; }
+  .t { font-size: 13px; fill: #1a1a1a; font-weight: 600; }
+  .t.sm { font-size: 11.5px; }
+  .s { font-size: 11px; fill: #3d3a33; }
+  .b { font-size: 13px; fill: #b5301f; font-weight: 700; }
+  .h { font-size: 12px; fill: #1a1a1a; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+</style>

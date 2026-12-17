@@ -1,0 +1,99 @@
+{
+  "edition": 1,
+  "date": "2026-12-17",
+  "title": "MCP Goes Stateless, Standards Settle Under One Roof, and the Forward-Deployed Engineer Boom",
+  "tagline": "Your daily brief on agents, MCP and the people who ship them",
+  "lead": {
+    "kicker": "Protocols",
+    "headline": "MCP dropped sessions and handshakes. Servers can now sit behind a plain load balancer.",
+    "dek": "The 2026-07-28 revision of the Model Context Protocol is the biggest redesign since authorization landed, and it works by removing things.",
+    "body": [
+      "Until this revision, an MCP connection began with an initialize handshake and then lived as a session. The client had to keep talking to the same server instance, which made scaling MCP servers awkward: you needed sticky routing or shared session storage.",
+      "The new revision removes the handshake and the session header. Each request now carries its own metadata, so any instance behind a simple round-robin load balancer can answer it. The official changelog also deprecates Roots, Sampling and Logging (with a minimum 12-month window before removal) and adds a required resultType field on results.",
+      "Capabilities such as Tasks and MCP Apps can now be defined as explicitly versioned extensions instead of being baked into the core spec. The catch is compatibility: servers built on the new revision may not work with older clients, and the reverse is also true, so expect a migration period.",
+      "What it means for builders: a stateless MCP server looks a lot like a normal HTTP service, which is easy to scale, deploy on serverless platforms and reason about. If you maintain an MCP server, check the migration notes before upgrading your SDK."
+    ],
+    "diagram": "mcp-stateless",
+    "caption": "Fig. 1: Before, a session pinned a client to one server. After, every request is self-contained. (Simplified illustration.)",
+    "sources": [
+      { "label": "Official MCP blog: 2026-07-28 revision", "url": "https://blog.modelcontextprotocol.io/posts/2026-07-28/" },
+      { "label": "MCP spec changelog", "url": "https://modelcontextprotocol.io/specification/2026-07-28/changelog.md" },
+      { "label": "WorkOS: MCP stateless spec", "url": "https://workos.com/blog/mcp-stateless-spec-2026-07-28" },
+      { "label": "The Register on the break with MCP's stateful past", "url": "https://theregister.com/devops/2026/07/23/model-context-protocol-prepares-to-break-with-its-stateful-past/5276722" }
+    ]
+  },
+  "stories": [
+    {
+      "kicker": "Standards",
+      "headline": "MCP, AGENTS.md and A2A now live in the same foundation",
+      "body": [
+        "The Agentic AI Foundation (AAIF), part of the Linux Foundation, was announced on December 9, 2025 with MCP (donated by Anthropic) and AGENTS.md (contributed by OpenAI) as founding projects. In August 2026 the foundation announced that Google's Agent2Agent (A2A) protocol would join them.",
+        "The split of jobs is useful to remember. MCP connects an AI application to tools and data. A2A lets independent agents talk to each other. AGENTS.md is a plain file that tells a coding agent how your repository works. Three small standards, one neutral home, less risk of the ecosystem fragmenting."
+      ],
+      "diagram": "standards",
+      "caption": "Fig. 2: Who talks to whom. Each standard covers one link.",
+      "sources": [
+        { "label": "AAIF: A2A joins AAIF", "url": "https://aaif.io/blog/a2a-joins-aaif" },
+        { "label": "Axios: A2A gets a new home", "url": "https://axios.com/2026/08/17/a2a-agentic-ai-foundation-open-ai-standards" },
+        { "label": "Constellation Research: AAIF launch", "url": "https://www.constellationr.com/insights/news/agentic-ai-foundation-launches-mcp-other-ai-agent-standards" }
+      ]
+    },
+    {
+      "kicker": "Jobs & Business",
+      "headline": "Forward-deployed engineers: the AI industry's favourite new job",
+      "body": [
+        "A forward-deployed engineer (FDE) is an engineer who works inside the customer's organisation, wires AI agents into their real systems and data, and hands over something that keeps running. The idea comes from data-analytics companies, and it has gone mainstream this year.",
+        "AWS says it committed $1 billion to forward-deployed engineering on June 30, 2026, and reports the group has reached 15 countries as of mid-November. CNBC reports that Anthropic is putting $100 million toward training 10,000 forward-deployed engineers by the end of 2027, and that OpenAI, Google and AWS are all building similar teams. Google Cloud reportedly created a $750 million fund in April.",
+        "Demand is loud: one analysis claims postings for the role rose by more than 1,000% between January and August 2026. There is also a sceptic. Gartner forecasts that 70% of enterprises will abandon agentic AI built through vendor-led forward-deployed engineering by 2028, so durable, well-documented handovers matter as much as the demos.",
+        "For fresh engineers the signal is clear: skills that combine backend engineering, integration work, and talking to customers are getting valuable."
+      ],
+      "diagram": "fde",
+      "caption": "Fig. 3: The forward-deployed loop. The goal is that the customer's agents keep working after the engineer leaves.",
+      "sources": [
+        { "label": "Amazon: $1B forward-deployed AI engineers", "url": "https://www.aboutamazon.com/news/aws/aws-1-billion-forward-deployed-ai-engineers" },
+        { "label": "CNBC: AWS and Anthropic race to deploy engineers", "url": "https://www.cnbc.com/2026/10/15/aws-anthropic-racing-to-deploy-army-of-specialized-ai-engineers.html" },
+        { "label": "CIO Dive: AWS FDE hub", "url": "https://www.ciodive.com/news/aws-creates-forward-deployed-engineering-hub/824109/" },
+        { "label": "Datarails: what is an FDE", "url": "https://datarails.com/blog/forward-deployed-engineer" },
+        { "label": "WindowsForum on Gartner's 2028 warning", "url": "https://windowsforum.com/news/ai-forward-deployed-engineers-big-techs-billion-dollar-bet-and-gartners-2028-warning.454155/" }
+      ]
+    },
+    {
+      "kicker": "Models",
+      "headline": "Amazon releases Ergo, its first open-weights model, built for coding agents",
+      "body": [
+        "On December 1, around AWS re:Invent, Amazon released Ergo-1.0. It is available on Amazon Bedrock, and the weights can be downloaded from Hugging Face under the Amazon Ergo Open-Weights License, which allows commercial use subject to an acceptable-use policy.",
+        "Amazon's own description is a mixture-of-experts model with 1.1 trillion total parameters and 55 billion active per token. Reports mention a 1M-token context window and Bedrock pricing of $1 per million input tokens and $3 per million output tokens. AWS says it works inside tools such as Claude Code, Codex, Kiro and OpenCode.",
+        "Treat the benchmark claims with care. AWS says Ergo ranks first among U.S. open-weight models on all seven coding benchmarks it chose, but independent coverage notes that Kimi K3.1 Pro still beats it on 8 of the 12 benchmarks AWS reports. Vendor numbers are a starting point, not a verdict."
+      ],
+      "diagram": "ergo",
+      "caption": "Fig. 4: Why a mixture-of-experts model is cheaper to run than its size suggests. All figures as reported by AWS.",
+      "sources": [
+        { "label": "AWS Builder Center: Meet Amazon Ergo", "url": "https://builder.aws.com/content/3NFcL1iJZtoOUFfY4c5ZJaDjLG8/meet-amazon-ergo-awss-open-weights-model-for-coding-and-ai-agents" },
+        { "label": "GovConWire: AWS launches Ergo", "url": "https://www.govconwire.com/articles/aws-amazon-ergo-open-weight-model-bedrock-agentic-ai" },
+        { "label": "The New Stack on Ergo", "url": "https://thenewstack.io/aws-ergo-model" },
+        { "label": "LetsDataScience: Ergo wins its own tests, Kimi wins public ones", "url": "https://letsdatascience.com/blog/amazon-ergo-wins-own-coding-tests-kimi-wins-public-ones" }
+      ]
+    }
+  ],
+  "briefs": [
+    { "text": "Ai2 released MolmoWeb 2 on Dec 2: open visual web agents in 4B, 9B and 27B sizes, with weights, training data and training code.", "source": { "label": "AI release tracker", "url": "https://www.nocode.mba/ai-release-tracker/2026/12" } },
+    { "text": "OpenMOSS published ETA0-27B on Dec 12, an open 27B model that controls robot arms through tool calls.", "source": { "label": "AI release tracker", "url": "https://www.nocode.mba/ai-release-tracker/2026/12" } },
+    { "text": "OpenAI shipped openai-agents-python v1.0.0-alpha.4 on Dec 4, a step toward a stable 1.0 of its agent SDK.", "source": { "label": "Coding agentic AI news, week ending Dec 8", "url": "https://aiagentstore.ai/ai-agent-news/topic/coding/2026-12-08" } },
+    { "text": "MCP community calendar: the MCP Apps working group meets Dec 23. One analysis says a proposal (SEP-3398) would push the next spec release from December to March 30, 2027. Unconfirmed, so watch the official channels.", "source": { "label": "MCP events calendar", "url": "https://meet.modelcontextprotocol.io/" } },
+    { "text": "OpenAI launched a Deployment Company on May 11 to embed forward-deployed engineers, and agreed to acquire consultancy Tomoro (about 150 such staff), per a community write-up.", "source": { "label": "DEV Community: the FDE job", "url": "https://dev.to/szymonpaluch/forward-deployed-ai-engineer-the-job-the-work-and-who-hires-218a" } }
+  ],
+  "glossary": [
+    { "term": "Stateless MCP", "meaning": "Each request carries everything the server needs, so no session or handshake is kept between calls." },
+    { "term": "Forward-deployed engineer (FDE)", "meaning": "An engineer embedded with a customer to integrate and run AI systems in their real environment." },
+    { "term": "AAIF", "meaning": "Agentic AI Foundation, a Linux Foundation group that hosts MCP, AGENTS.md and A2A." },
+    { "term": "A2A", "meaning": "Agent2Agent protocol: a standard for independent agents to talk to each other." },
+    { "term": "AGENTS.md", "meaning": "A README for AI coding agents: build commands, conventions and rules for a repo." },
+    { "term": "Open weights", "meaning": "The trained model files are downloadable and runnable by you, though the licence may still limit use." },
+    { "term": "Mixture of experts (MoE)", "meaning": "A model with many specialist sub-networks where only a few activate per token, cutting compute." }
+  ],
+  "watch": [
+    "Whether SDKs and clients ship smooth migration paths for stateless MCP.",
+    "The MCP Apps working group on Dec 23 and the timing of the next spec release.",
+    "Independent benchmarks of Amazon Ergo against Kimi and other open-weight models."
+  ]
+}
