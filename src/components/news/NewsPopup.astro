@@ -42,16 +42,16 @@ const date = latest?.data.date.toLocaleDateString('en-GB', { day: 'numeric', mon
   if (pop) {
     const key = 'news-pop-dismissed:' + pop.dataset.id;
     let seen = false;
-    try { seen = !!localStorage.getItem(key); } catch {}
+    try { seen = Date.now() - Number(localStorage.getItem(key) || 0) < 12 * 3600 * 1000; } catch {}
     if (!seen) {
       setTimeout(() => { pop.hidden = false; pop.classList.add('in'); }, 1800);
       const close = () => {
-        try { localStorage.setItem(key, '1'); } catch {}
+        try { localStorage.setItem(key, String(Date.now())); } catch {}
         pop.classList.replace('in', 'out');
         setTimeout(() => (pop.hidden = true), 260);
       };
       pop.querySelector('[data-close]')?.addEventListener('click', close);
-      pop.querySelector('.np-card')?.addEventListener('click', () => { try { localStorage.setItem(key, '1'); } catch {} });
+      pop.querySelector('.np-card')?.addEventListener('click', () => { try { localStorage.setItem(key, String(Date.now())); } catch {} });
       addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) close(); });
     }
   }
