@@ -37,7 +37,7 @@ const personLd = {
 };
 ---
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -46,7 +46,7 @@ const personLd = {
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={`${profile.name} — Blog`} href="/rss.xml" />
-    <meta name="theme-color" content="#0d1626" />
+    <meta name="theme-color" content="#fff6e5" />
 
     <meta property="og:type" content={type} />
     <meta property="og:title" content={fullTitle} />
@@ -62,14 +62,12 @@ const personLd = {
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Space+Mono:wght@400;700&display=swap" />
     <slot name="head" />
     <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
   </head>
   <body class="noise min-h-dvh">
     <a href="#main" class="fixed top-3 left-3 z-[200] -translate-y-20 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition focus:translate-y-0">Skip to content</a>
-    <!-- ambient light at the top of every page -->
-    <div aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[60vh] bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(255,255,255,.09),transparent)]"></div>
     <Header />
     <main id="main">
       <slot />
