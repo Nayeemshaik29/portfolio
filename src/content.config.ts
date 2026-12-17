@@ -26,7 +26,7 @@ const projects = defineCollection({
     status: z.string(),
     highlights: z.array(z.string()),
     flow: z.array(z.object({ label: z.string(), note: z.string() })).default([]),
-    category: z.enum(['Microservices', 'Backend', 'DevOps']),
+    category: z.enum(['Microservices', 'Backend', 'DevOps', 'Full-stack']),
   }),
 });
 

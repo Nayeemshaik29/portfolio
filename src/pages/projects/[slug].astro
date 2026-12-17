@@ -13,6 +13,7 @@ export async function getStaticPaths() {
 const { project, next } = Astro.props;
 const { Content } = await render(project);
 const d = project.data;
+const cover = projectMedia[project.id]?.cover;
 const shots = projectMedia[project.id]?.shots ?? [];
 const wide = shots.filter((s) => s.kind !== 'phone');
 const phones = shots.filter((s) => s.kind === 'phone');
@@ -37,6 +38,11 @@ const related = await getCollection('blog', ({ data }) => !data.draft && data.pr
     </header>
 
     <div class="container-x max-w-4xl py-14">
+      {cover && (
+        <figure class="mb-14 border-4 border-black shadow-[10px_10px_0_#111]">
+          <img src={cover.src} alt={cover.alt} width="1600" height="900" class="block h-auto w-full" />
+        </figure>
+      )}
       {d.flow.length > 0 && (
         <section class="mb-14">
           <h2 class="text-2xl font-semibold tracking-tight">How it flows</h2>

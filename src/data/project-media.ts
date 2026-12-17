@@ -4,7 +4,7 @@ export type Shot = { src: string; alt: string; caption: string; kind: 'diagram' 
 
 export const projectMedia: Record<string, { cover: { src: string; alt: string; light: boolean }; shots: Shot[] }> = {
   sentinelbank: {
-    cover: { src: '/projects/sentinelbank/architecture.svg', alt: 'SentinelBank architecture diagram', light: true },
+    cover: { src: '/projects/sentinelbank/banner.png', alt: 'SentinelBank banner: the transfer state machine with idempotency keys, outbox and saga', light: false },
     shots: [
       {
         src: '/projects/sentinelbank/architecture.svg',
@@ -32,7 +32,7 @@ export const projectMedia: Record<string, { cover: { src: string; alt: string; l
     ],
   },
   skillora: {
-    cover: { src: '/projects/skillora/system-design.png', alt: 'Skillora microservice system design', light: true },
+    cover: { src: '/projects/skillora/banner.png', alt: 'Skillora banner: API gateway, four services, Kafka events, Zipkin and ELK', light: false },
     shots: [
       {
         src: '/projects/skillora/system-design.png',
@@ -44,11 +44,23 @@ export const projectMedia: Record<string, { cover: { src: string; alt: string; l
     ],
   },
   bookingblock: {
-    cover: { src: '/projects/bookingblock/hotel-api.png', alt: 'BookingBlock hotel API documentation', light: true },
+    cover: { src: '/projects/bookingblock/banner.png', alt: 'BookingBlock banner: a room inventory grid with one locked room', light: false },
     shots: [
       { src: '/projects/bookingblock/booking-api.png', alt: 'BookingBlock booking API endpoints', caption: 'Booking API endpoints.', kind: 'diagram' },
       { src: '/projects/bookingblock/inventory-api.png', alt: 'BookingBlock inventory API endpoints', caption: 'Inventory API: the endpoints that stop overbooking.', kind: 'diagram' },
       { src: '/projects/bookingblock/hotel-api.png', alt: 'BookingBlock hotel API endpoints', caption: 'Hotel management API.', kind: 'diagram' },
     ],
+  },
+  'ci-cd-playground': {
+    cover: { src: '/projects/ci-cd-playground/banner.png', alt: 'CI/CD Playground banner: git push, build, Docker, deploy to EC2', light: false },
+    shots: [],
+  },
+  'kafka-location-tracking': {
+    cover: { src: '/projects/kafka-location-tracking/banner.png', alt: 'Live Location with Kafka banner: producer, topic, consumer and a live route', light: false },
+    shots: [],
+  },
+  noscambro: {
+    cover: { src: '/projects/noscambro/banner.png', alt: 'NoScamBro banner: a recruiter email scam check', light: false },
+    shots: [],
   },
 };
