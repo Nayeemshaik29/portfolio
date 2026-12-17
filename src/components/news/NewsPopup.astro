@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+
+const latest = (await getCollection('news')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())[0];
+const path = Astro.url.pathname;
+const show = latest && !path.startsWith('/news') && !path.startsWith('/admin') && !path.startsWith('/booked') && !path.startsWith('/feedback');
+const date = latest?.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+{show && (
+  <aside id="news-pop" class="news-pop" hidden role="complementary" aria-label="Latest newspaper edition" data-id={latest.id}>
+    <button type="button" class="np-x" aria-label="Close newspaper popup" data-close>×</button>
+    <a href={`/news/${latest.id}`} class="np-card">
+      <span class="np-top"><span>Edition No. {latest.data.edition}</span><span>{date}</span></span>
+      <span class="np-name">The Agentic Times</span>
+      <span class="np-kick">Latest · {latest.data.lead.kicker}</span>
+      <span class="np-head">{latest.data.lead.headline}</span>
+      <span class="np-cta">Read today's paper →</span>
+    </a>
+  </aside>
+)}
+<style is:global>
+  .news-pop { position: fixed; left: 1rem; bottom: 1rem; z-index: 65; width: min(21rem, calc(100vw - 2rem)); font-family: Georgia, 'Times New Roman', serif; }
+  .news-pop[hidden] { display: none; }
+  .news-pop.in { animation: np-pop .7s cubic-bezier(.34, 1.56, .64, 1) both; }
+  .news-pop.out { animation: np-out .25s ease-in both; }
+  @keyframes np-pop { from { opacity: 0; transform: translateY(40px) scale(.6) rotate(-4deg); } to { opacity: 1; transform: none; } }
+  @keyframes np-out { to { opacity: 0; transform: translateY(20px) scale(.9); } }
+  .np-card { display: flex; flex-direction: column; gap: .35rem; background: #f4efe3; color: #1a1a1a; border: 1px solid #1a1a1a; padding: .9rem 1rem 1rem; box-shadow: 0 18px 50px rgba(0,0,0,.5), 6px 6px 0 rgba(0,0,0,.35); text-decoration: none; transition: transform .2s; }
+  .np-card:hover { transform: translateY(-3px) rotate(-.6deg); }
+  .np-top { display: flex; justify-content: space-between; font: 600 .62rem ui-monospace, Menlo, monospace; text-transform: uppercase; letter-spacing: .08em; border-bottom: 1px solid #1a1a1a; padding-bottom: .3rem; }
+  .np-name { font-size: 1.7rem; font-weight: 700; line-height: 1.05; text-align: center; margin-top: .2rem; border-bottom: 3px double #1a1a1a; padding-bottom: .35rem; }
+  .np-kick { font: 700 .62rem ui-monospace, Menlo, monospace; text-transform: uppercase; letter-spacing: .14em; color: #8a2415; margin-top: .2rem; }
+  .np-head { font-size: .95rem; font-weight: 700; line-height: 1.25; }
+  .np-cta { font: 700 .72rem ui-monospace, Menlo, monospace; color: #8a2415; margin-top: .2rem; }
+  .np-x { position: absolute; top: -.7rem; right: -.5rem; z-index: 1; width: 1.9rem; height: 1.9rem; border-radius: 9999px; border: 1px solid #1a1a1a; background: #fbf7ec; color: #1a1a1a; font: 700 1.1rem/1 system-ui; cursor: pointer; }
+  @media (max-width: 640px) { .news-pop { bottom: 4.75rem; } }
+  @media (prefers-reduced-motion: reduce) { .news-pop.in, .news-pop.out { animation: none; } }
+  @media print { .news-pop { display: none; } }
+</style>
+<script>
+  const pop = document.getElementById('news-pop');
+  if (pop) {
+    const key = 'news-pop-dismissed:' + pop.dataset.id;
+    let seen = false;
+    try { seen = !!localStorage.getItem(key); } catch {}
+    if (!seen) {
+      setTimeout(() => { pop.hidden = false; pop.classList.add('in'); }, 1800);
+      const close = () => {
+        try { localStorage.setItem(key, '1'); } catch {}
+        pop.classList.replace('in', 'out');
+        setTimeout(() => (pop.hidden = true), 260);
+      };
+      pop.querySelector('[data-close]')?.addEventListener('click', close);
+      pop.querySelector('.np-card')?.addEventListener('click', () => { try { localStorage.setItem(key, '1'); } catch {} });
+      addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) close(); });
+    }
+  }
+</script>
