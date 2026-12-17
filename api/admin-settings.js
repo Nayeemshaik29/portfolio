@@ -23,7 +23,12 @@ export default async function handler(req, res) {
       }
     }
     if (Array.isArray(clear)) for (const name of clear) if (SETTING_NAMES.includes(name)) cmds.push(['HDEL', 'cfg', name]);
-    if (cmds.length) await redis(cmds);
+    if (cmds.length) {
+      await redis(cmds);
+      const [back] = await redis([['HMGET', 'cfg', ...SETTING_NAMES]]);
+      const wanted = cmds.filter((c) => c[0] === 'HSET').map((c) => c[2]);
+      if (wanted.some((n) => !back[SETTING_NAMES.indexOf(n)])) return res.status(500).json({ ok: false, error: 'write-not-verified' });
+    }
 
     forgetSettings();
     await loadSettings();
@@ -33,7 +38,7 @@ export default async function handler(req, res) {
       status: Object.fromEntries(SETTING_NAMES.map((n) => [n, process.env[n] ? 'vercel' : names.includes(n) ? 'saved' : 'missing'])),
       ready: Boolean(setting('SMTP_USER') && setting('SMTP_PASS')),
     });
-  } catch {
-    return res.status(500).json({ ok: false });
+  } catch (e) {
+    return res.status(500).json({ ok: false, error: String(e.message || 'error').slice(0, 140) });
   }
 }

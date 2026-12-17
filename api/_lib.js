@@ -14,7 +14,10 @@ export async function redis(cmds) {
     body: JSON.stringify(cmds),
   });
   if (!r.ok) throw new Error('redis ' + r.status);
-  return (await r.json()).map((x) => x.result);
+  const rows = await r.json();
+  const bad = rows.find((x) => x && x.error);
+  if (bad) throw new Error('redis: ' + String(bad.error).slice(0, 120));
+  return rows.map((x) => x.result);
 }
 
 export const sha = (s) => createHash('sha256').update(s).digest('hex');
