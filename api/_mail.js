@@ -4,11 +4,12 @@ import { configured, redis } from './_lib.js';
 // Settings come from Vercel env vars first, then from the private `cfg` hash in Redis
 // (saved through /admin-settings). Call `await loadSettings()` before using anything below.
 export const SETTING_NAMES = ['SMTP_USER', 'SMTP_PASS', 'NEWSLETTER_SEND_TOKEN'];
-let stored = {}, storedAt = 0, lastErr = '';
+let stored = {}, storedAt = 0, lastErr = '', raw = null;
 export async function loadSettings() {
   if (Date.now() - storedAt < 15000 || !configured()) return;
   try {
-    const [vals] = await redis([['HMGET', 'cfg', ...SETTING_NAMES]]);
+    const [vals, keys, typ, host] = await redis([['HMGET', 'cfg', ...SETTING_NAMES], ['HKEYS', 'cfg'], ['TYPE', 'cfg'], ['DBSIZE']]);
+    raw = { vals: Array.isArray(vals) ? vals.map((v) => (v ? String(v).length : v)) : typeof vals, keys, typ, dbsize: host };
     const o = {};
     SETTING_NAMES.forEach((n, i) => { if (Array.isArray(vals) && vals[i]) o[n] = vals[i]; });
     stored = o; lastErr = '';
@@ -131,4 +132,4 @@ export const missingSettings = ({ needSendToken = false } = {}) => {
   return miss;
 };
 
-export const settingsDebug = () => ({ stored: Object.keys(stored), err: lastErr, age: Date.now() - storedAt });
+export const settingsDebug = () => ({ stored: Object.keys(stored), err: lastErr, raw, age: Date.now() - storedAt });
