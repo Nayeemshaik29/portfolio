@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Newsletter" description="Confirm or manage your Agentic Times email subscription.">
+  <section class="container-x pt-20 pb-28">
+    <div class="max-w-2xl border-4 border-black bg-white p-8" style="box-shadow:10px 10px 0 #111">
+      <p class="eyebrow">The Agentic Times</p>
+      <h1 class="mt-5 text-4xl font-bold tracking-tight" data-title>One moment...</h1>
+      <p class="mt-4 text-lg" data-text></p>
+      <a href="/news" class="mt-8 inline-flex min-h-12 items-center border-[3px] border-black bg-[#ffe14d] px-6 font-mono font-bold text-black">Read the latest edition →</a>
+    </div>
+  </section>
+  <script>
+    const copy: Record<string, [string, string]> = {
+      ok: ["You're subscribed!", 'Thanks for confirming. Every new edition of The Agentic Times will arrive in your inbox.'],
+      bye: ["You're unsubscribed.", "You won't get any more emails from The Agentic Times. You're always welcome to come back."],
+      invalid: ['That link has expired.', 'Confirmation links work for 48 hours. Please subscribe again to get a fresh one.'],
+      error: ['Something went wrong.', 'Please try again in a little while.'],
+    };
+    const [t, d] = copy[new URLSearchParams(location.search).get('s') ?? ''] ?? copy.error;
+    document.querySelector('[data-title]')!.textContent = t;
+    document.querySelector('[data-text]')!.textContent = d;
+  </script>
+</Base>

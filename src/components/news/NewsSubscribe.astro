@@ -1,0 +1,37 @@
+---
+interface Props { id?: string }
+const { id = 'subscribe' } = Astro.props;
+---
+<section id={id} aria-labelledby={`${id}-h`} class="nb-sub" style="background:#ffb35c;border:4px solid #111;box-shadow:10px 10px 0 #111;padding:clamp(1.25rem,4vw,2.25rem);color:#111">
+  <p class="font-mono text-xs font-bold tracking-widest uppercase" style="color:#111">Free · Daily · Unsubscribe any time</p>
+  <h2 id={`${id}-h`} class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl" style="color:#111">Get The Agentic Times in your inbox</h2>
+  <p class="mt-3 max-w-2xl" style="color:#111">Every new edition lands in your email with the lead story and links to the full diagrams and sources. We'll send one confirmation email first, and nothing else is stored except your address.</p>
+  <form class="mt-5 flex flex-wrap gap-3" data-sub-form novalidate>
+    <label class="sr-only" for={`${id}-email`}>Email address</label>
+    <input id={`${id}-email`} name="email" type="email" required autocomplete="email" maxlength="254" placeholder="you@example.com" class="min-h-12 min-w-0 flex-1 basis-64 border-[3px] border-black bg-white px-4 text-base outline-none" style="color:#111" />
+    <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] size-px opacity-0" />
+    <button type="submit" class="min-h-12 border-[3px] border-black bg-[#111] px-6 font-mono font-bold text-[#ffe14d] shadow-[5px_5px_0_#fff6e5] transition hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none disabled:opacity-60">Subscribe</button>
+  </form>
+  <p class="mt-3 min-h-6 font-mono text-sm font-bold" role="status" aria-live="polite" data-sub-msg style="color:#111"></p>
+</section>
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-sub-form]').forEach((form) => {
+    const msg = form.parentElement!.querySelector<HTMLElement>('[data-sub-msg]')!;
+    const btn = form.querySelector<HTMLButtonElement>('button')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = new FormData(form);
+      const email = String(f.get('email') || '').trim();
+      if (!/^\S+@\S+\.\S+$/.test(email)) { msg.textContent = 'Please enter a valid email address.'; return; }
+      btn.disabled = true; msg.textContent = 'Sending your confirmation email...';
+      try {
+        const r = await fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, website: f.get('website') }) });
+        if (r.status === 429) msg.textContent = 'Too many tries. Please wait a bit and try again.';
+        else if (r.status === 503) msg.textContent = 'Subscriptions are not switched on yet. Please check back soon.';
+        else if (!r.ok) msg.textContent = 'Something went wrong. Please try again in a moment.';
+        else { msg.textContent = 'Almost done! Check your inbox and click the confirmation link (look in spam too).'; form.reset(); }
+      } catch { msg.textContent = 'Network error. Please try again.'; }
+      btn.disabled = false;
+    });
+  });
+</script>

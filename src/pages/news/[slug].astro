@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Diagram from '../../components/news/Diagram.astro';
+import NewsSubscribe from '../../components/news/NewsSubscribe.astro';
 
 export async function getStaticPaths() {
   const eds = (await getCollection('news')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -58,7 +59,8 @@ const date = d.date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric
       </div>
       <p class="colophon">Researched and written by Shaik Nayeem Basha with AI assistance. Figures are as reported by the cited sources; vendor claims are marked as such. Diagrams are simplified illustrations.</p>
     </article>
-    <nav class="mt-6 flex justify-between font-mono text-xs text-muted-foreground" aria-label="Editions">
+    <div class="mt-10"><NewsSubscribe id="subscribe-end" /></div>
+    <nav class="mt-8 flex justify-between font-mono text-xs text-muted-foreground" aria-label="Editions">
       {older ? <a href={`/news/${older.id}`} class="hover:text-foreground">← Edition {older.data.edition}</a> : <span></span>}
       {newer ? <a href={`/news/${newer.id}`} class="hover:text-foreground">Edition {newer.data.edition} →</a> : <span></span>}
     </nav>
