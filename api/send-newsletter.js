@@ -1,4 +1,4 @@
-import { configured, redis, limited, safeEqual, readJson, sha } from './_lib.js';
+import { configured, redis, limited, safeEqual, readJson } from './_lib.js';
 import { mailConfigured, sendMessages, editionEmail, missingSettings, loadSettings, setting, SITE } from './_mail.js';
 
 export const config = { maxDuration: 60 };
@@ -14,11 +14,7 @@ export default async function handler(req, res) {
   const { token, slug, action, force } = await readJson(req);
   try {
     if (await limited(req, 'send', 20)) return res.status(429).json({ ok: false, error: 'slow-down' });
-    if (!token || !safeEqual(token, setting('NEWSLETTER_SEND_TOKEN'))) {
-      const [fresh, n] = await redis([['HGET', 'cfg', 'NEWSLETTER_SEND_TOKEN'], ['HLEN', 'cfg']]);
-      return res.status(401).json({ ok: false, dbg: { got: token ? sha(String(token)).slice(0, 6) : null, want: sha(setting('NEWSLETTER_SEND_TOKEN')).slice(0, 6), fresh: fresh ? sha(String(fresh)).slice(0, 6) : null, fields: n } });
-    }
-    if (true) return res.status(401).json({ ok: false, dbg: { fresh: fresh ? sha(String(fresh)).slice(0, 6) : null, fields: whole, got: token ? sha(String(token)).slice(0, 6) : null, want: sha(setting('NEWSLETTER_SEND_TOKEN')).slice(0, 6), env: Boolean(process.env.NEWSLETTER_SEND_TOKEN) } });
+    if (!token || !safeEqual(token, setting('NEWSLETTER_SEND_TOKEN'))) return res.status(401).json({ ok: false });
 
     if (action === 'count') {
       const [n] = await redis([['HLEN', 'subs']]);

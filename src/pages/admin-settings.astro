@@ -24,6 +24,11 @@ import Base from '../layouts/Base.astro';
       <p class="text-xs text-muted-foreground">Leave a field empty to keep what is already saved.</p>
       <button class="h-12 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground" type="submit">Save and check</button>
     </form>
+    <div class="mt-10 border-t pt-6">
+      <h2 class="text-lg font-semibold">Send token, the easy way</h2>
+      <p class="mt-1 text-sm text-muted-foreground">Creates a new random token on the server, saves it and shows it once. Enter your PIN above first. Then run <code>pbpaste &gt; ~/.config/agentic-times/send-token</code> in a terminal.</p>
+      <button id="gen" type="button" class="mt-4 h-11 rounded-full border px-5 text-sm font-medium">Generate and copy a new send token</button>
+    </div>
     <p id="msg" class="mt-4 text-sm" role="status"></p>
     <ul id="status" class="mt-2 grid gap-1 font-mono text-sm"></ul>
   </section>
@@ -47,5 +52,17 @@ import Base from '../layouts/Base.astro';
       msg.textContent = d.ready ? 'Saved. Email sending is ready.' : 'Saved, but the Gmail address and app password are not both set yet.';
       document.querySelector('#status')!.replaceChildren(...names.map((n) => { const li = document.createElement('li'); li.textContent = `${n}: ${d.status[n]}`; return li; }));
     } catch { msg.textContent = 'Network error.'; }
+  });
+  document.querySelector('#gen')!.addEventListener('click', async () => {
+    const msg = document.querySelector('#msg')!;
+    msg.textContent = 'Generating…';
+    try {
+      const r = await fetch('/api/admin-settings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pin: $('#pin').value, generate: 'NEWSLETTER_SEND_TOKEN' }) });
+      if (r.status === 401) return void (msg.textContent = 'Wrong PIN.');
+      const d = await r.json();
+      if (!d.ok || !d.token) return void (msg.textContent = 'Could not generate: ' + (d.error || 'unknown error'));
+      await navigator.clipboard.writeText(d.token);
+      msg.textContent = 'New token saved and copied to your clipboard. Now run the pbpaste command in a terminal.';
+    } catch { msg.textContent = 'Could not copy. Try again.'; }
   });
 </script>

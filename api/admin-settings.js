@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import { configured, redis, limited, safeEqual, readJson, sha } from './_lib.js';
 import { SETTING_NAMES, forgetSettings, setting, loadSettings } from './_mail.js';
 
@@ -8,12 +9,14 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
   if (!configured() || !process.env.ADMIN_PIN) return res.status(503).json({ ok: false, error: 'not-configured' });
 
-  const { pin, settings, clear } = await readJson(req);
+  const { pin, settings, clear, generate } = await readJson(req);
   try {
     if (await limited(req, 'cfg', 12)) return res.status(429).json({ ok: false, error: 'slow-down' });
     if (!pin || !safeEqual(pin, process.env.ADMIN_PIN)) return res.status(401).json({ ok: false });
 
     const cmds = [];
+    let fresh = '';
+    if (generate === 'NEWSLETTER_SEND_TOKEN') { fresh = randomBytes(32).toString('hex'); cmds.push(['HSET', 'cfg', 'NEWSLETTER_SEND_TOKEN', fresh]); }
     for (const name of SETTING_NAMES) {
       let v = settings && typeof settings[name] === 'string' ? settings[name].trim() : '';
       if (name === 'SMTP_PASS') v = v.replace(/\s+/g, ''); // Google shows app passwords in groups of four
@@ -36,6 +39,7 @@ export default async function handler(req, res) {
     return res.status(200).json({
       ok: true,
       status: Object.fromEntries(SETTING_NAMES.map((n) => [n, process.env[n] ? 'vercel' : names.includes(n) ? `saved · fingerprint ${n === 'SMTP_PASS' ? '(hidden)' : sha(setting(n)).slice(0, 6)}` : 'missing'])),
+      ...(fresh ? { token: fresh } : {}),
       ready: Boolean(setting('SMTP_USER') && setting('SMTP_PASS')),
     });
   } catch (e) {
