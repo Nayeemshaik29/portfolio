@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Newsletter settings" description="Private.">
+  <meta slot="head" name="robots" content="noindex,nofollow" />
+  <section class="container-x min-h-[70svh] max-w-xl py-16 sm:py-24">
+    <p class="eyebrow">Private · only you</p>
+    <h1 class="mt-5 text-4xl font-semibold tracking-tighter">Newsletter settings</h1>
+    <p class="mt-3 text-sm text-muted-foreground">Values are sent over HTTPS to the site's private database and are never shown again. Only whether each one is set.</p>
+
+    <form id="f" class="mt-8 grid gap-4" autocomplete="off">
+      <label class="grid gap-1 text-sm">Admin PIN
+        <input id="pin" type="password" required class="rounded-xl border border-input bg-background/60 px-4 py-3 outline-none" />
+      </label>
+      <label class="grid gap-1 text-sm">Gmail address (SMTP_USER)
+        <input id="SMTP_USER" type="email" class="rounded-xl border border-input bg-background/60 px-4 py-3 outline-none" />
+      </label>
+      <label class="grid gap-1 text-sm">Gmail app password (SMTP_PASS)
+        <input id="SMTP_PASS" type="password" class="rounded-xl border border-input bg-background/60 px-4 py-3 outline-none" />
+      </label>
+      <label class="grid gap-1 text-sm">Send token (NEWSLETTER_SEND_TOKEN)
+        <input id="NEWSLETTER_SEND_TOKEN" type="password" class="rounded-xl border border-input bg-background/60 px-4 py-3 outline-none" />
+      </label>
+      <p class="text-xs text-muted-foreground">Leave a field empty to keep what is already saved.</p>
+      <button class="h-12 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground" type="submit">Save and check</button>
+    </form>
+    <p id="msg" class="mt-4 text-sm" role="status"></p>
+    <ul id="status" class="mt-2 grid gap-1 font-mono text-sm"></ul>
+  </section>
+</Base>
+
+<script>
+  const $ = <T extends HTMLInputElement>(s: string) => document.querySelector<T>(s)!;
+  const names = ['SMTP_USER', 'SMTP_PASS', 'NEWSLETTER_SEND_TOKEN'];
+  $('#f').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = document.querySelector('#msg')!;
+    const settings = Object.fromEntries(names.map((n) => [n, $('#' + n).value]));
+    msg.textContent = 'Saving…';
+    try {
+      const r = await fetch('/api/admin-settings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pin: $('#pin').value, settings }) });
+      if (r.status === 401) return void (msg.textContent = 'Wrong PIN.');
+      if (r.status === 429) return void (msg.textContent = 'Too many tries. Wait a bit.');
+      const d = await r.json();
+      if (!d.ok) return void (msg.textContent = 'Could not save.');
+      names.forEach((n) => ($('#' + n).value = ''));
+      msg.textContent = d.ready ? 'Saved. Email sending is ready.' : 'Saved, but the Gmail address and app password are not both set yet.';
+      document.querySelector('#status')!.replaceChildren(...names.map((n) => { const li = document.createElement('li'); li.textContent = `${n}: ${d.status[n]}`; return li; }));
+    } catch { msg.textContent = 'Network error.'; }
+  });
+</script>

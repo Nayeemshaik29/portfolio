@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import { configured, redis, limited, clean, readJson, sha } from './_lib.js';
-import { mailConfigured, sendMessages, confirmEmail, missingSettings, SITE } from './_mail.js';
+import { mailConfigured, sendMessages, confirmEmail, missingSettings, loadSettings, SITE } from './_mail.js';
 
 const EMAIL = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[a-z]{2,}$/i;
 
@@ -9,6 +9,7 @@ const EMAIL = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[a-z]{2,}$/i;
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
+  await loadSettings();
   if (!configured() || !mailConfigured()) return res.status(503).json({ ok: false, error: 'not-configured', missing: missingSettings() });
 
   const body = await readJson(req);

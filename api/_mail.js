@@ -1,4 +1,22 @@
 import nodemailer from 'nodemailer';
+import { configured, redis } from './_lib.js';
+
+// Settings come from Vercel env vars first, then from the private `cfg` hash in Redis
+// (saved through /admin-settings). Call `await loadSettings()` before using anything below.
+export const SETTING_NAMES = ['SMTP_USER', 'SMTP_PASS', 'NEWSLETTER_SEND_TOKEN'];
+let stored = {}, storedAt = 0;
+export async function loadSettings() {
+  if (Date.now() - storedAt < 15000 || !configured()) return;
+  try {
+    const [flat] = await redis([['HGETALL', 'cfg']]);
+    const o = {};
+    for (let i = 0; Array.isArray(flat) && i < flat.length; i += 2) o[flat[i]] = flat[i + 1];
+    stored = o;
+  } catch { /* keep the last good copy */ }
+  storedAt = Date.now();
+}
+export const setting = (name) => process.env[name] || (SETTING_NAMES.includes(name) ? stored[name] : '') || '';
+export const forgetSettings = () => { storedAt = 0; smtp = undefined; };
 
 // Mail goes out through Resend (RESEND_API_KEY + NEWSLETTER_FROM) or any SMTP account
 // (SMTP_USER + SMTP_PASS, e.g. Gmail with an app password). NEWSLETTER_DRY_RUN=1 only logs.
@@ -7,18 +25,19 @@ export const SITE = (process.env.SITE_URL || 'https://nayeem-shaik.vercel.app').
 export const mailConfigured = () =>
   process.env.NEWSLETTER_DRY_RUN === '1' ||
   Boolean(process.env.RESEND_API_KEY && process.env.NEWSLETTER_FROM) ||
-  Boolean(process.env.SMTP_USER && process.env.SMTP_PASS);
+  Boolean(setting('SMTP_USER') && setting('SMTP_PASS'));
 
 const fromAddress = () =>
-  process.env.NEWSLETTER_FROM || `The Agentic Times <${process.env.SMTP_USER}>`;
+  process.env.NEWSLETTER_FROM || `The Agentic Times <${setting('SMTP_USER')}>`;
 
-let smtp;
+let smtp, smtpKey;
 const transport = () =>
-  (smtp ??= nodemailer.createTransport({
+  (smtpKey !== setting('SMTP_USER') + '\n' + setting('SMTP_PASS') && (smtp = undefined, smtpKey = setting('SMTP_USER') + '\n' + setting('SMTP_PASS')),
+  smtp ??= nodemailer.createTransport({
     host: process.env.SMTP_HOST || 'smtp.gmail.com',
     port: Number(process.env.SMTP_PORT) || 465,
     secure: (Number(process.env.SMTP_PORT) || 465) === 465,
-    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+    auth: { user: setting('SMTP_USER'), pass: setting('SMTP_PASS') },
   }));
 
 // messages = [{ to, subject, html, text, headers }]. Returns { sent, failed }.
@@ -105,9 +124,9 @@ export const missingSettings = ({ needSendToken = false } = {}) => {
   if (!(e.UPSTASH_REDIS_REST_URL || e.KV_REST_API_URL)) miss.push('KV_REST_API_URL');
   if (!(e.UPSTASH_REDIS_REST_TOKEN || e.KV_REST_API_TOKEN)) miss.push('KV_REST_API_TOKEN');
   if (e.NEWSLETTER_DRY_RUN !== '1' && !(e.RESEND_API_KEY && e.NEWSLETTER_FROM)) {
-    if (!e.SMTP_USER) miss.push('SMTP_USER');
-    if (!e.SMTP_PASS) miss.push('SMTP_PASS');
+    if (!setting('SMTP_USER')) miss.push('SMTP_USER');
+    if (!setting('SMTP_PASS')) miss.push('SMTP_PASS');
   }
-  if (needSendToken && !e.NEWSLETTER_SEND_TOKEN) miss.push('NEWSLETTER_SEND_TOKEN');
+  if (needSendToken && !setting('NEWSLETTER_SEND_TOKEN')) miss.push('NEWSLETTER_SEND_TOKEN');
   return miss;
 };
