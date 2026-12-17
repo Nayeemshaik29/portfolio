@@ -1,4 +1,4 @@
-import { configured, redis, limited, safeEqual, readJson } from './_lib.js';
+import { configured, redis, limited, safeEqual, readJson, sha } from './_lib.js';
 import { SETTING_NAMES, forgetSettings, setting, loadSettings } from './_mail.js';
 
 // Private: needs ADMIN_PIN. Saves the newsletter mail settings into Redis when they are not
@@ -35,7 +35,7 @@ export default async function handler(req, res) {
     const [names] = await redis([['HKEYS', 'cfg']]);
     return res.status(200).json({
       ok: true,
-      status: Object.fromEntries(SETTING_NAMES.map((n) => [n, process.env[n] ? 'vercel' : names.includes(n) ? 'saved' : 'missing'])),
+      status: Object.fromEntries(SETTING_NAMES.map((n) => [n, process.env[n] ? 'vercel' : names.includes(n) ? `saved · fingerprint ${n === 'SMTP_PASS' ? '(hidden)' : sha(setting(n)).slice(0, 6)}` : 'missing'])),
       ready: Boolean(setting('SMTP_USER') && setting('SMTP_PASS')),
     });
   } catch (e) {
