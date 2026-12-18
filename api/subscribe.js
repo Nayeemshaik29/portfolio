@@ -30,9 +30,12 @@ export default async function handler(req, res) {
     await redis([['SET', `pend:${sha(token)}`, email, 'EX', 172800]]);
     const m = confirmEmail(`${SITE}/api/confirm?t=${token}`);
     const r = await sendMessages([{ to: email, ...m }]);
-    if (r.sent !== 1) return res.status(502).json({ ok: false, error: 'mail' });
+    if (r.sent !== 1) {
+      await redis([['DEL', `cool:${sha(email)}`, `pend:${sha(token)}`]]).catch(() => {});
+      return res.status(502).json({ ok: false, error: 'mail', detail: r.err || '' });
+    }
     return res.status(200).json({ ok: true });
-  } catch {
-    return res.status(500).json({ ok: false });
+  } catch (e) {
+    return res.status(500).json({ ok: false, detail: String((e && e.message) || '').slice(0, 120) });
   }
 }

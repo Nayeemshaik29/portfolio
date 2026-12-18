@@ -68,7 +68,7 @@ export async function sendMessages(messages) {
     try {
       await transport().sendMail({ from: fromAddress(), to: m.to, subject: m.subject, html: m.html, text: m.text, headers: m.headers });
       out.sent++;
-    } catch { out.failed++; }
+    } catch (e) { out.failed++; out.err = [e && e.code, e && e.responseCode, String((e && e.response) || (e && e.message) || '').slice(0, 120)].filter(Boolean).join(' | '); }
   }
   return out;
 }
