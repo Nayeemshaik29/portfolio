@@ -28,7 +28,7 @@ const { id = 'subscribe' } = Astro.props;
         const r = await fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, website: f.get('website') }) });
         if (r.status === 429) msg.textContent = 'Too many tries. Please wait a bit and try again.';
         else if (r.status === 503) msg.textContent = 'Subscriptions are not switched on yet. Please check back soon.';
-        else if (!r.ok) msg.textContent = 'Something went wrong. Please try again in a moment.';
+        else if (!r.ok) { const j = await r.json().catch(() => ({})); msg.textContent = 'Something went wrong. Please try again in a moment.' + (j.detail ? ' (' + j.detail + ')' : ''); }
         else { msg.textContent = 'Almost done! Check your inbox and click the confirmation link (look in spam too).'; form.reset(); }
       } catch { msg.textContent = 'Network error. Please try again.'; }
       btn.disabled = false;
