@@ -31,7 +31,7 @@ export const clientKey = (req) => {
 // Allows `max` calls per hour per visitor for the given bucket.
 export async function limited(req, bucket, max) {
   const key = `rl:${bucket}:${clientKey(req)}`;
-  const [n] = await redis([['INCR', key], ['EXPIRE', key, 3600]]);
+  const [n] = await redis([['INCR', key], ['EXPIRE', key, 3600, 'NX']]);
   return n > max;
 }
 

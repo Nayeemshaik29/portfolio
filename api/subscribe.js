@@ -19,7 +19,7 @@ export default async function handler(req, res) {
   if (!EMAIL.test(email)) return res.status(400).json({ ok: false, error: 'email' });
 
   try {
-    if (await limited(req, 'sub', 6)) return res.status(429).json({ ok: false, error: 'slow-down' });
+    if (await limited(req, 'sub2', 10)) return res.status(429).json({ ok: false, error: 'slow-down' });
     const [exists, cooled] = await redis([
       ['HEXISTS', 'subs', email],
       ['SET', `cool:${sha(email)}`, '1', 'NX', 'EX', 600], // one email per address per 10 minutes
