@@ -55,7 +55,7 @@ import Base from '../layouts/Base.astro';
       const d = await r.json();
       if (!d.ok) return void (msg.textContent = 'Could not save: ' + (d.error || 'unknown error'));
       names.forEach((n) => ($('#' + n).value = ''));
-      msg.textContent = d.ready ? 'Saved. Email sending is ready.' : 'Saved, but the Gmail address and app password are not both set yet.';
+      msg.textContent = d.ready ? 'Saved. Emails will be sent through ' + d.provider + '.' : 'Saved, but the Gmail address and app password are not both set yet.';
       document.querySelector('#status')!.replaceChildren(...names.map((n) => { const li = document.createElement('li'); li.textContent = `${n}: ${d.status[n]}`; return li; }));
     } catch { msg.textContent = 'Network error.'; }
   });

@@ -40,6 +40,7 @@ export default async function handler(req, res) {
       ok: true,
       status: Object.fromEntries(SETTING_NAMES.map((n) => [n, process.env[n] ? 'vercel' : names.includes(n) ? `saved · fingerprint ${['SMTP_PASS','RESEND_API_KEY'].includes(n) ? '(hidden)' : sha(setting(n)).slice(0, 6)}` : 'missing'])),
       ...(fresh ? { token: fresh } : {}),
+      provider: setting('RESEND_API_KEY') ? 'Resend' : (setting('SMTP_USER') && setting('SMTP_PASS')) ? 'Gmail (SMTP)' : 'none',
       ready: Boolean(setting('RESEND_API_KEY') || (setting('SMTP_USER') && setting('SMTP_PASS'))),
     });
   } catch (e) {
