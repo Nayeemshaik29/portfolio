@@ -38,9 +38,9 @@ export default async function handler(req, res) {
     const [names] = await redis([['HKEYS', 'cfg']]);
     return res.status(200).json({
       ok: true,
-      status: Object.fromEntries(SETTING_NAMES.map((n) => [n, process.env[n] ? 'vercel' : names.includes(n) ? `saved · fingerprint ${n === 'SMTP_PASS' ? '(hidden)' : sha(setting(n)).slice(0, 6)}` : 'missing'])),
+      status: Object.fromEntries(SETTING_NAMES.map((n) => [n, process.env[n] ? 'vercel' : names.includes(n) ? `saved · fingerprint ${['SMTP_PASS','RESEND_API_KEY'].includes(n) ? '(hidden)' : sha(setting(n)).slice(0, 6)}` : 'missing'])),
       ...(fresh ? { token: fresh } : {}),
-      ready: Boolean(setting('SMTP_USER') && setting('SMTP_PASS')),
+      ready: Boolean(setting('RESEND_API_KEY') || (setting('SMTP_USER') && setting('SMTP_PASS'))),
     });
   } catch (e) {
     return res.status(500).json({ ok: false, error: String(e.message || 'error').slice(0, 140) });

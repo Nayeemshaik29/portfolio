@@ -18,6 +18,12 @@ import Base from '../layouts/Base.astro';
       <label class="grid gap-1 text-sm">Gmail app password (SMTP_PASS)
         <input id="SMTP_PASS" type="password" class="rounded-xl border border-input bg-background/60 px-4 py-3 outline-none" />
       </label>
+      <label class="grid gap-1 text-sm">Resend API key (RESEND_API_KEY, optional, used instead of Gmail)
+        <input id="RESEND_API_KEY" type="password" class="rounded-xl border border-input bg-background/60 px-4 py-3 outline-none" />
+      </label>
+      <label class="grid gap-1 text-sm">Sender (NEWSLETTER_FROM, optional, e.g. The Agentic Times &lt;news@yourdomain.com&gt;)
+        <input id="NEWSLETTER_FROM" type="text" class="rounded-xl border border-input bg-background/60 px-4 py-3 outline-none" />
+      </label>
       <label class="grid gap-1 text-sm">Send token (NEWSLETTER_SEND_TOKEN)
         <input id="NEWSLETTER_SEND_TOKEN" type="password" class="rounded-xl border border-input bg-background/60 px-4 py-3 outline-none" />
       </label>
@@ -36,7 +42,7 @@ import Base from '../layouts/Base.astro';
 
 <script>
   const $ = <T extends HTMLInputElement>(s: string) => document.querySelector<T>(s)!;
-  const names = ['SMTP_USER', 'SMTP_PASS', 'NEWSLETTER_SEND_TOKEN'];
+  const names = ['SMTP_USER', 'SMTP_PASS', 'NEWSLETTER_SEND_TOKEN', 'RESEND_API_KEY', 'NEWSLETTER_FROM'];
   $('#f').addEventListener('submit', async (e) => {
     e.preventDefault();
     const msg = document.querySelector('#msg')!;

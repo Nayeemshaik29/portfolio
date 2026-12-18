@@ -3,7 +3,7 @@ import { configured, redis } from './_lib.js';
 
 // Settings come from Vercel env vars first, then from the private `cfg` hash in Redis
 // (saved through /admin-settings). Call `await loadSettings()` before using anything below.
-export const SETTING_NAMES = ['SMTP_USER', 'SMTP_PASS', 'NEWSLETTER_SEND_TOKEN'];
+export const SETTING_NAMES = ['SMTP_USER', 'SMTP_PASS', 'NEWSLETTER_SEND_TOKEN', 'RESEND_API_KEY', 'NEWSLETTER_FROM'];
 let stored = {}, storedAt = 0;
 export async function loadSettings() {
   if (Date.now() - storedAt < 15000 || !configured()) return;
@@ -24,11 +24,11 @@ export const SITE = (process.env.SITE_URL || 'https://nayeem-shaik.vercel.app').
 
 export const mailConfigured = () =>
   process.env.NEWSLETTER_DRY_RUN === '1' ||
-  Boolean(process.env.RESEND_API_KEY && process.env.NEWSLETTER_FROM) ||
+  Boolean(setting('RESEND_API_KEY')) ||
   Boolean(setting('SMTP_USER') && setting('SMTP_PASS'));
 
 const fromAddress = () =>
-  process.env.NEWSLETTER_FROM || `The Agentic Times <${setting('SMTP_USER')}>`;
+  setting('NEWSLETTER_FROM') || (setting('RESEND_API_KEY') ? 'The Agentic Times <onboarding@resend.dev>' : `The Agentic Times <${setting('SMTP_USER')}>`);
 
 let smtp, smtpKey;
 const transport = () =>
@@ -48,7 +48,7 @@ export async function sendMessages(messages) {
     out.sent = messages.length;
     return out;
   }
-  if (process.env.RESEND_API_KEY && process.env.NEWSLETTER_FROM) {
+  if (setting('RESEND_API_KEY')) {
     for (let i = 0; i < messages.length; i += 50) {
       const chunk = messages.slice(i, i + 50).map((m) => ({
         from: fromAddress(), to: [m.to], subject: m.subject, html: m.html, text: m.text, headers: m.headers,
@@ -56,10 +56,10 @@ export async function sendMessages(messages) {
       try {
         const r = await fetch('https://api.resend.com/emails/batch', {
           method: 'POST',
-          headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+          headers: { Authorization: `Bearer ${setting('RESEND_API_KEY')}`, 'Content-Type': 'application/json' },
           body: JSON.stringify(chunk),
         });
-        if (r.ok) out.sent += chunk.length; else out.failed += chunk.length;
+        if (r.ok) out.sent += chunk.length; else { out.failed += chunk.length; out.err = `resend ${r.status} ` + (await r.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 140); }
       } catch { out.failed += chunk.length; }
     }
     return out;
@@ -123,7 +123,7 @@ export const missingSettings = ({ needSendToken = false } = {}) => {
   const e = process.env, miss = [];
   if (!(e.UPSTASH_REDIS_REST_URL || e.KV_REST_API_URL)) miss.push('KV_REST_API_URL');
   if (!(e.UPSTASH_REDIS_REST_TOKEN || e.KV_REST_API_TOKEN)) miss.push('KV_REST_API_TOKEN');
-  if (e.NEWSLETTER_DRY_RUN !== '1' && !(e.RESEND_API_KEY && e.NEWSLETTER_FROM)) {
+  if (e.NEWSLETTER_DRY_RUN !== '1' && !setting('RESEND_API_KEY')) {
     if (!setting('SMTP_USER')) miss.push('SMTP_USER');
     if (!setting('SMTP_PASS')) miss.push('SMTP_PASS');
   }
