@@ -1,0 +1,76 @@
+{
+  "edition": 2,
+  "date": "2026-12-18",
+  "title": "Google Puts MCP Between Agents and Gmail, Gemini and Claude Ship Proactive Agents",
+  "tagline": "Your daily brief on agents, MCP and the people who ship them",
+  "lead": {
+    "kicker": "Protocols & Platforms",
+    "headline": "From February 1, 2027, outside AI agents must reach Gmail and Drive through Google's MCP servers",
+    "dek": "Google is turning MCP from a convenient option into a gate: third-party agents will have to use its Workspace MCP servers or command-line tool instead of calling the REST APIs directly.",
+    "body": [
+      "Secondary coverage of a Google Workspace Updates post from November 24, 2026 says that from February 1, 2027, AI agents built by outside companies must access Gmail, Drive, Calendar and other Workspace data through Google's own MCP servers or its Workspace CLI. The rules sit in a document called the Workspace AI Tools Addendum.",
+      "Reports say ordinary use is untouched: a person reading Gmail in a browser sees no change, and the regular Gmail and Drive APIs stay open for ordinary, non-agent apps. Reports also mention a 30-day retention cap on things derived from Workspace data, such as embeddings, memory indexes and profiles, and paid MCP billing that starts on April 1, 2027. One outlet says a free allowance of 5,000 requests a day applies before that date, while another says some plans are billed from the first request, so the pricing details are not settled in our sources.",
+      "Why it matters: a single front door gives Google one place to apply permissions, logging and limits to agent traffic. For builders it means an agent that scrapes mail through REST calls today will need a rewrite onto MCP tools before the deadline. It is also a strong sign that MCP is becoming the default way big platforms expose data to agents.",
+      "Caveat: every account of the rule we found comes from blogs and news sites rather than Google's own page, so read the official Workspace Updates post and the addendum before changing anything."
+    ],
+    "diagram": "workspace-mcp",
+    "caption": "Fig. 1: Three dates for third-party agents touching Workspace data, as reported by secondary coverage. Check Google's own post for exact terms.",
+    "sources": [
+      { "label": "PPC Land: Google forces outside AI agents onto Workspace servers", "url": "https://ppc.land/google-forces-outside-ai-agents-onto-its-workspace-servers-from-february-1/" },
+      { "label": "AI Weekly: agents must use MCP from Feb 1", "url": "https://aiweekly.co/alerts/google-mandates-mcp-server-access-for-third-party-ai-agents-touching-workspace" },
+      { "label": "DEV Community: Workspace MCP rule for startups", "url": "https://dev.to/kunalvohra/google-workspace-mcp-rule-february-1-2027-ai-agents-must-stop-calling-the-gmail-and-drive-apis-33ke" },
+      { "label": "Airlock: what changes on 1 February", "url": "https://www.air-lock.ai/blog/google-workspace-ai-agent-rules/" }
+    ]
+  },
+  "stories": [
+    {
+      "kicker": "Agents",
+      "headline": "Google starts rolling out a free Gemini agent, with human approval before purchases",
+      "body": [
+        "Google announced a new Gemini agent on its own blog, and outlets report the launch began on December 14. It is free to eligible users in the US, Canada, Australia and South Korea, with more countries promised early next year.",
+        "According to coverage, the agent sits under an Agent tab in the Gemini app, can use Gmail, Calendar, Drive and Photos if the user turns on the optional Personal Intelligence feature, browses the web in isolated cloud virtual machines, and can phone businesses for quotes or bookings. Payments and calls are limited to the US at launch.",
+        "The design point worth noting is control: reports describe a live Activity view where you can take over at any moment, and a one-tap or voice confirmation before it buys something or sends a message. Separately, a Workspace rollout of team agents ('minis') with their own work email addresses is in preview; one outlet notes Google's posts do not say whether those inboxes can receive mail from outside senders."
+      ],
+      "diagram": "gemini-agent",
+      "caption": "Fig. 2: The approval loop described for the Gemini agent. Simplified from press coverage.",
+      "sources": [
+        { "label": "Google blog: Meet the new Gemini agent", "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/" },
+        { "label": "OODAloop: free Gemini agent for emails and errands", "url": "https://oodaloop.com/briefs/cyber/google-launches-free-gemini-ai-agent-to-manage-emails-schedules-and-everyday-errands/" },
+        { "label": "Tech Times: Workspace minis and the unanswered inbox question", "url": "https://www.techtimes.com/articles/332442/20261210/gemini-agent-rollout-gives-ai-team-minis-work-email-googles-posts-dont-say-who-can-email-them.htm" }
+      ]
+    },
+    {
+      "kicker": "Agents",
+      "headline": "Anthropic opens Claude Duet, a proactive work agent, to paid plans",
+      "body": [
+        "Several outlets report that Anthropic removed the waitlist for Claude Duet around December 10. It watches connected email, calendars and work tools, and starts tasks without waiting for a prompt. We could not find Anthropic's own announcement in our search, so the details below are as reported by those outlets.",
+        "Reported access: included in Pro, Max, Ultra and Team plans within existing usage limits, available in roughly 150 countries, with Team organisations switched on automatically on December 17 unless an admin opts out. Enterprise customers stay in a private beta, and billing regions in the EEA, UK and Switzerland are excluded for now. One outlet says it runs on Claude Opus 5.5 by default.",
+        "A single outlet reports a $1,000 per-purchase cap with approval required; no other source we saw confirms it, so treat it as unverified. If you administer a Team plan, the opt-out date has already passed, so check the setting now."
+      ],
+      "sources": [
+        { "label": "Yahoo Tech: Anthropic releases Claude Duet into general availability", "url": "https://tech.yahoo.com/ai/claude/articles/anthropic-releases-claude-duet-general-172429034.html" },
+        { "label": "DEV Community: Anthropic opens Claude Duet access", "url": "https://dev.to/jimclydegm/anthropic-opens-claude-duet-access-drops-waitlist-1l11" },
+        { "label": "Journal Arta: Anthropic ends the wait-list", "url": "https://journalarta.com/en/2026/12/12/anthropic-finally-ends-wait-list-claude-duet/" }
+      ]
+    }
+  ],
+  "briefs": [
+    { "text": "Follow-up to edition 1: reports now say the next MCP spec release moved from December 2026 to March 30, 2027, via proposal SEP-3398, which one source says was accepted on October 14, with releases then coming every six months. Still sourced from secondary write-ups; the current spec remains 2026-07-28.", "source": { "label": "MCP Trends, December 2026", "url": "https://blog.mean.ceo/mcp-trends-december-2026/" } },
+    { "text": "MCP adoption numbers disagree: a December 14 press release says Anthropic announced over 400 million monthly SDK downloads in July, while Wikipedia gives a far lower figure of over 97 million per month. Treat both as unverified.", "source": { "label": "Wikipedia: Model Context Protocol", "url": "https://en.wikipedia.org/wiki/Model_Context_Protocol" } },
+    { "text": "A roundup reports Cognition released SWE-2.1 for its Devin coding agent. We found only the aggregator, not Cognition's own post.", "source": { "label": "botsdothat: AI news this week", "url": "https://botsdothat.com/news/" } },
+    { "text": "Naver is reportedly preparing a standalone personal agent called Bird, possibly launching as early as next week, and Careem has started beta-testing AskCareem for rides, food and support, per a weekly agent roundup.", "source": { "label": "AI Agent News This Week", "url": "https://aiagentstore.ai/ai-agent-news/this-week" } },
+    { "text": "Security: our search found no new MCP advisories or CVEs dated this week. The standing advice from recent research is unchanged: give agents least privilege, vet tool descriptions for hidden instructions, and monitor unusual tool calls.", "source": { "label": "Microsoft: protecting against indirect injection in MCP", "url": "https://developer.microsoft.com/blog/protecting-against-indirect-injection-attacks-mcp/" } }
+  ],
+  "glossary": [
+    { "term": "Workspace CLI", "meaning": "Google's command-line tool for reaching Workspace data, named alongside MCP as an allowed route for third-party agents." },
+    { "term": "Proactive agent", "meaning": "An agent that watches your tools and starts tasks on its own instead of waiting for a prompt." },
+    { "term": "Human-in-the-loop", "meaning": "A design where the agent must get a person's approval before risky actions such as paying or sending." },
+    { "term": "Tool poisoning", "meaning": "Hiding malicious instructions inside an MCP tool's description so the model follows them." },
+    { "term": "SEP", "meaning": "Specification Enhancement Proposal: the formal way changes to MCP are proposed and accepted." }
+  ],
+  "watch": [
+    "Google's official Workspace Updates post and addendum: do they match the secondary reports on dates, retention and pricing?",
+    "Whether Anthropic publishes its own Claude Duet documentation and extends it to Enterprise and the EEA, UK and Switzerland.",
+    "The MCP Apps working group on Dec 23 and any confirmation of the March 30, 2027 spec date."
+  ]
+}

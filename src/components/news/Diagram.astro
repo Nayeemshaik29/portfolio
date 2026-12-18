@@ -65,6 +65,33 @@ const { name } = Astro.props;
   <text x="20" y="196" class="s">Bar widths are to scale. Source: AWS, vendor-reported.</text>
 </svg>
 )}
+{name === 'workspace-mcp' && (
+<svg viewBox="0 0 720 240" role="img" aria-label="Timeline: today agents can call Workspace REST APIs; from 1 Feb 2027 third-party agents must use Google MCP servers or CLI; from 1 Apr 2027 paid MCP billing starts." class="dg">
+  <text x="20" y="26" class="h">Third-party agents and Workspace data</text>
+  <line x1="40" y1="110" x2="680" y2="110" class="ln"/>
+  <circle cx="110" cy="110" r="7" class="box"/><circle cx="360" cy="110" r="7" class="box hot"/><circle cx="610" cy="110" r="7" class="box hot"/>
+  <text x="110" y="82" class="b" text-anchor="middle">Today</text>
+  <text x="360" y="82" class="b" text-anchor="middle">1 Feb 2027</text>
+  <text x="610" y="82" class="b" text-anchor="middle">1 Apr 2027</text>
+  <rect x="30" y="140" width="160" height="62" class="box"/><text x="110" y="164" class="t sm" text-anchor="middle">Agents may call</text><text x="110" y="182" class="t sm" text-anchor="middle">Gmail/Drive REST</text>
+  <rect x="270" y="140" width="180" height="62" class="box hot"/><text x="360" y="164" class="t sm" text-anchor="middle">Must use Google MCP</text><text x="360" y="182" class="t sm" text-anchor="middle">servers or Workspace CLI</text>
+  <rect x="520" y="140" width="180" height="62" class="box hot"/><text x="610" y="164" class="t sm" text-anchor="middle">Paid MCP billing</text><text x="610" y="182" class="t sm" text-anchor="middle">starts (as reported)</text>
+</svg>
+)}
+{name === 'gemini-agent' && (
+<svg viewBox="0 0 720 200" role="img" aria-label="Gemini agent loop: you ask, agent works in cloud sandbox, shows live activity, asks for confirmation, then acts." class="dg">
+  <defs><marker id="ah2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
+  <text x="20" y="26" class="h">Approval loop (as reported)</text>
+  {[['You give','a task'],['Agent works','in cloud VM'],['Live activity','you can take over'],['You confirm','buy / send'],['Action','completes']].map((l, i) => (
+    <g>
+      <rect x={10 + i * 142} y="64" width="124" height="64" class={i === 3 ? 'box hot' : 'box'}/>
+      <text x={72 + i * 142} y="92" class="t sm" text-anchor="middle">{l[0]}</text><text x={72 + i * 142} y="110" class="t sm" text-anchor="middle">{l[1]}</text>
+      {i < 4 && <line x1={134 + i * 142} y1="96" x2={152 + i * 142} y2="96" class="ln" marker-end="url(#ah2)"/>}
+    </g>
+  ))}
+  <text x="360" y="170" class="s" text-anchor="middle">Risky steps (payments, messages) pause for a human tap or voice confirmation.</text>
+</svg>
+)}
 <style>
   .dg { width: 100%; height: auto; display: block; color: #1a1a1a; font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
   .box { fill: #fbf7ec; stroke: #1a1a1a; stroke-width: 1.5; }
