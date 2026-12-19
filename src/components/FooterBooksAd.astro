@@ -1,0 +1,52 @@
+---
+// Footer banner that pops in when the visitor reaches the bottom of the page.
+import Icon from './Icon.astro';
+import { books } from '../data/books';
+---
+<aside id="books-ad" aria-label="Featured books" class="container-x pt-14 pb-2">
+  <div class="books-ad relative border-[3px] border-[#111] p-6 sm:p-10">
+    <span class="ad-tag"><Icon name="sparkles" size={13} /> Featured books</span>
+    <div class="grid items-center gap-8 md:grid-cols-[1.2fr_1fr]">
+      <div>
+        <h2 class="ad-title">Books for Gen Z,<br /><mark>made by Gen Z.</mark></h2>
+        <p class="mt-4 max-w-md text-base font-medium text-[#111]">Java and Spring Boot in plain English. Real code that runs, ten interview questions per chapter and a Hollywood joke where it helps. Read a free 10-page preview first.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="https://bashanayeem.gumroad.com" target="_blank" rel="noopener" class="bg-primary inline-flex h-12 items-center gap-2 px-6 font-bold text-primary-foreground">See the books <Icon name="arrow" size={16} /></a>
+          <a href="/books/spring-boot-no-way-home-preview.pdf" target="_blank" rel="noopener" class="ad-ghost inline-flex h-12 items-center gap-2 border-[3px] border-[#111] bg-white px-6 font-bold text-[#111]"><Icon name="file" size={15} /> Free previews</a>
+        </div>
+      </div>
+      <div class="ad-covers relative mx-auto flex h-60 w-full max-w-xs items-center justify-center sm:h-72" aria-hidden="true">
+        {books.map((b, i) => (
+          <img src={b.cover} alt="" width="160" height="227" loading="lazy" data-i={i} class="ad-cover absolute h-52 w-auto border-[3px] border-[#111] sm:h-60" />
+        ))}
+      </div>
+    </div>
+  </div>
+</aside>
+<style>
+  .books-ad { background: #ffe14d; box-shadow: 8px 8px 0 #111; opacity: 0; transform: translateY(50px) rotate(-1.2deg); transition: opacity .5s ease, transform .6s cubic-bezier(.2,1.2,.3,1); }
+  .books-ad.on { opacity: 1; transform: rotate(-0.4deg); }
+  .ad-tag { position: absolute; top: -17px; left: 22px; display: inline-flex; align-items: center; gap: 6px; background: #ff7aa8; color: #111; border: 3px solid #111; box-shadow: 3px 3px 0 #111; padding: 3px 12px; font: 700 11px/1.6 var(--font-mono, ui-monospace, monospace); letter-spacing: .12em; text-transform: uppercase; }
+  .ad-title { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.02; font-weight: 800; letter-spacing: -.03em; color: #111; }
+  .ad-title mark { background: #fff; color: #111; padding: 0 .2em; box-shadow: 4px 4px 0 #111; border: 3px solid #111; display: inline-block; margin-top: .15em; }
+  .ad-covers .ad-cover { background: #fff; box-shadow: 5px 5px 0 #111; opacity: 0; transform: translateY(40px) scale(.7); transition: transform .65s cubic-bezier(.2,1.4,.3,1), opacity .4s ease; }
+  .books-ad.on .ad-cover { opacity: 1; }
+  .books-ad.on .ad-cover[data-i='0'] { transform: translateX(-92px) rotate(-9deg); transition-delay: .15s; }
+  .books-ad.on .ad-cover[data-i='1'] { transform: translateY(-8px); z-index: 1; transition-delay: .3s; }
+  .books-ad.on .ad-cover[data-i='2'] { transform: translateX(92px) rotate(9deg); transition-delay: .45s; }
+  .books-ad.on .ad-covers .ad-cover:hover { transform: translateY(-14px) rotate(0) scale(1.05); z-index: 2; transition-delay: 0s; }
+  @media (prefers-reduced-motion: reduce) { .books-ad, .ad-cover { transition: none; } }
+</style>
+<script>
+  const ad = document.querySelector<HTMLElement>('.books-ad');
+  if (ad) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) ad.classList.add('on');
+    else {
+      const io = new IntersectionObserver((es) => {
+        for (const e of es) if (e.isIntersecting) { ad.classList.add('on'); io.disconnect(); }
+      }, { threshold: 0.25 });
+      io.observe(ad);
+    }
+  }
+</script>

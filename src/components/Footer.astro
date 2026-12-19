@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import FooterBooksAd from './FooterBooksAd.astro';
 import { profile } from '../data/profile';
 const cols = [
   { title: 'Site', links: [['Home', '/'], ['Work', '/#projects'], ['Blog', '/blog'], ['Resume', '/resume.pdf']] },
@@ -7,6 +8,7 @@ const cols = [
 ];
 ---
 <footer class="relative mt-10 overflow-hidden border-t">
+  <FooterBooksAd />
   <div class="container-x grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
     <div>
       <a href="/" class="inline-flex min-h-11 items-center gap-2.5">
