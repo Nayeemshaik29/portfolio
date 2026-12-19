@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import { configured, redis, limited, clean, readJson, sha } from './_lib.js';
-import { mailConfigured, sendMessages, confirmEmail, missingSettings, loadSettings, setting, SITE } from './_mail.js';
+import { mailConfigured, sendMessages, confirmEmail, missingSettings, loadSettings, setting, SETTING_NAMES, SITE } from './_mail.js';
 
 const EMAIL = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[a-z]{2,}$/i;
 
@@ -32,7 +32,7 @@ export default async function handler(req, res) {
     const r = await sendMessages([{ to: email, ...m }]);
     if (r.sent !== 1) {
       await redis([['DEL', `cool:${sha(email)}`, `pend:${sha(token)}`]]).catch(() => {});
-      return res.status(502).json({ ok: false, error: 'mail', detail: (r.err || '').slice(0, 200) });
+      return res.status(502).json({ ok: false, error: 'mail', detail: (r.err || '').slice(0, 60) + ` [stored: ${SETTING_NAMES.filter((n) => setting(n)).join(',') || 'none'}]` });
     }
     return res.status(200).json({ ok: true });
   } catch (e) {
