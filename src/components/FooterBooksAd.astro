@@ -15,7 +15,7 @@ import { books } from '../data/books';
           <a href="/books/spring-boot-no-way-home-preview.pdf" target="_blank" rel="noopener" class="ad-ghost inline-flex h-12 items-center gap-2 border-[3px] border-[#111] bg-white px-6 font-bold text-[#111]"><Icon name="file" size={15} /> Free previews</a>
         </div>
       </div>
-      <div class="ad-covers relative mx-auto flex h-60 w-full max-w-xs items-center justify-center sm:h-72" aria-hidden="true">
+      <div class="ad-covers relative mx-auto flex h-60 w-full max-w-sm items-center justify-center sm:h-72" aria-hidden="true">
         {books.map((b, i) => (
           <img src={b.cover} alt="" width="160" height="227" loading="lazy" data-i={i} class="ad-cover absolute h-52 w-auto border-[3px] border-[#111] sm:h-60" />
         ))}
@@ -31,10 +31,13 @@ import { books } from '../data/books';
   .ad-title mark { background: #fff; color: #111; padding: 0 .2em; box-shadow: 4px 4px 0 #111; border: 3px solid #111; display: inline-block; margin-top: .15em; }
   .ad-covers .ad-cover { background: #fff; box-shadow: 5px 5px 0 #111; opacity: 0; transform: translateY(40px) scale(.7); transition: transform .65s cubic-bezier(.2,1.4,.3,1), opacity .4s ease; }
   .books-ad.on .ad-cover { opacity: 1; }
-  .books-ad.on .ad-cover[data-i='0'] { transform: translateX(-92px) rotate(-9deg); transition-delay: .15s; }
-  .books-ad.on .ad-cover[data-i='1'] { transform: translateY(-8px); z-index: 1; transition-delay: .3s; }
-  .books-ad.on .ad-cover[data-i='2'] { transform: translateX(92px) rotate(9deg); transition-delay: .45s; }
-  .books-ad.on .ad-covers .ad-cover:hover { transform: translateY(-14px) rotate(0) scale(1.05); z-index: 2; transition-delay: 0s; }
+  .ad-covers { --st: 44px; }
+  @media (min-width: 640px) { .ad-covers { --st: 82px; } }
+  .books-ad.on .ad-cover[data-i='0'] { transform: translateX(calc(var(--st) * -1.5)) rotate(-10deg); transition-delay: .15s; z-index: 1; }
+  .books-ad.on .ad-cover[data-i='1'] { transform: translateX(calc(var(--st) * -0.5)) translateY(-6px) rotate(-3deg); transition-delay: .3s; z-index: 2; }
+  .books-ad.on .ad-cover[data-i='2'] { transform: translateX(calc(var(--st) * 0.5)) translateY(-6px) rotate(3deg); transition-delay: .45s; z-index: 3; }
+  .books-ad.on .ad-cover[data-i='3'] { transform: translateX(calc(var(--st) * 1.5)) rotate(10deg); transition-delay: .6s; z-index: 4; }
+  .books-ad.on .ad-covers .ad-cover:hover { transform: translateY(-14px) rotate(0) scale(1.05); z-index: 9; transition-delay: 0s; }
   @media (prefers-reduced-motion: reduce) { .books-ad, .ad-cover { transition: none; } }
 </style>
 <script>

@@ -36,6 +36,17 @@ export const books: Book[] = [
     buy: [{ label: 'Buy the book', price: '$6', href: g('hcwbfp') }],
   },
   {
+    slug: 'prompt-to-production',
+    title: 'Prompt to Production',
+    subtitle: 'AI Engineering for Freshers',
+    blurb: 'How AI apps really work, from the API call to RAG, agents and MCP, with Python you can run on a free local model.',
+    cover: '/books/book3.webp',
+    pages: '169 pages',
+    preview: g('prompt-to-production-preview'),
+    previewPage: g('prompt-to-production-preview'),
+    buy: [{ label: 'Buy the book', price: '$9', href: g('prompt-to-production') }],
+  },
+  {
     slug: 'spring-boot-no-way-home',
     title: 'Spring Boot: No Way Home',
     subtitle: 'Plain Notes of a Fresher Who Built 11 Services',
