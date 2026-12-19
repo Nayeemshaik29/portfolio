@@ -92,6 +92,36 @@ const { name } = Astro.props;
   <text x="360" y="170" class="s" text-anchor="middle">Risky steps (payments, messages) pause for a human tap or voice confirmation.</text>
 </svg>
 )}
+{name === 'model-split' && (
+<svg viewBox="0 0 720 200" role="img" aria-label="Two agent model releases compared as reported: GPT-6.3 Astra and DeepSeek V4.1 Flash 1214." class="dg">
+  <text x="20" y="26" class="h">Two releases, two bets (as reported)</text>
+  <rect x="20" y="44" width="330" height="120" class="box"/>
+  <text x="185" y="70" class="t" text-anchor="middle">GPT-6.3 Astra (Dec 11)</text>
+  <text x="185" y="96" class="t sm" text-anchor="middle">$8 in / $40 out per M tokens</text>
+  <text x="185" y="116" class="t sm" text-anchor="middle">Audio + video, day-long mode</text>
+  <text x="185" y="136" class="t sm" text-anchor="middle">Ahead on agent benchmarks</text>
+  <rect x="370" y="44" width="330" height="120" class="box hot"/>
+  <text x="535" y="70" class="t" text-anchor="middle">DeepSeek V4.1 Flash (Dec 14)</text>
+  <text x="535" y="96" class="t sm" text-anchor="middle">MIT licence, 1M context</text>
+  <text x="535" y="116" class="t sm" text-anchor="middle">Many tool calls, fast, cheaper</text>
+  <text x="535" y="136" class="t sm" text-anchor="middle">Computer-use focus</text>
+  <text x="20" y="188" class="s">Figures come from secondary coverage and comparison sites.</text>
+</svg>
+)}
+{name === 'mcp-injection' && (
+<svg viewBox="0 0 720 200" role="img" aria-label="Indirect prompt injection: attacker plants text in data, MCP server returns it, model treats it as a command." class="dg">
+  <defs><marker id="ah3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
+  <text x="20" y="26" class="h">Indirect prompt injection via MCP</text>
+  {[['Attacker','plants text'],['Log / header','holds the text'],['MCP server','returns it'],['Model','obeys it?']].map((l, i) => (
+    <g>
+      <rect x={10 + i * 178} y="64" width="140" height="64" class={i === 3 ? 'box hot' : 'box'}/>
+      <text x={80 + i * 178} y="92" class="t sm" text-anchor="middle">{l[0]}</text><text x={80 + i * 178} y="110" class="t sm" text-anchor="middle">{l[1]}</text>
+      {i < 3 && <line x1={150 + i * 178} y1="96" x2={186 + i * 178} y2="96" class="ln" marker-end="url(#ah3)"/>}
+    </g>
+  ))}
+  <text x="360" y="170" class="s" text-anchor="middle">Fix: treat tool output as data, limit token scope, ask a human before risky actions.</text>
+</svg>
+)}
 <style>
   .dg { width: 100%; height: auto; display: block; color: #1a1a1a; font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
   .box { fill: #fbf7ec; stroke: #1a1a1a; stroke-width: 1.5; }

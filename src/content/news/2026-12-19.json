@@ -1,0 +1,138 @@
+{
+  "edition": 3,
+  "date": "2026-12-19",
+  "title": "GPT-6.3 Astra and DeepSeek Flash Land Days Apart, While Prompt Injection Keeps Hitting MCP Servers",
+  "tagline": "Your daily brief on agents, MCP and the people who ship them",
+  "lead": {
+    "kicker": "Models",
+    "headline": "OpenAI's GPT-6.3 Astra and DeepSeek's V4.1 Flash 1214 both target long-running agent work",
+    "dek": "Two releases within three days push in different directions: a pricier flagship that can run for a day, and an open-licensed model aimed at cheap, tool-heavy agent loops.",
+    "body": [
+      "Secondary coverage says OpenAI released GPT-6.3 Astra on December 11, 2026, in ChatGPT, Codex and the API. Reports give an unchanged API price of $8 per million input tokens and $40 per million output tokens, native audio and video understanding, and a persistent mode that can keep working for about a day. One source lists a context window of roughly 1.05 million tokens.",
+      "DeepSeek is reported to have shipped V4.1 Flash 1214 on December 14 under its existing deepseek-flash API name, with pricing and calling method reportedly unchanged. Coverage describes an MIT licence, up to one million tokens of context, and a focus on long-horizon agent tasks including computer-use tool calls.",
+      "Comparison sites favour Astra on agent benchmarks (one reports 68.2% versus 57.0% on Terminal-Bench), but sites disagree on other scores: the Coding Agent Index figure for Flash appears as 49.0 on one site and 55.0 on another. One test reportedly found Flash made far more tool calls than Astra yet ran faster and cheaper with similar accuracy. Treat every number as unverified until you read the vendors' own release notes.",
+      "Why it matters: for agent builders the choice is becoming a cost-versus-reliability trade rather than a single leaderboard. Because both models are used through tool calls, the same MCP servers can sit behind either, which makes swapping models per task practical."
+    ],
+    "diagram": "model-split",
+    "caption": "Fig. 1: How the two releases are described in secondary coverage. Figures are reported, not verified.",
+    "sources": [
+      {
+        "label": "TechNode: DeepSeek V4.1 Flash 1214 vs GPT-6.3 Astra",
+        "url": "https://technode.com/2026/12/15/deepseek-v4-1-flash-1214-vs-gpt-6-3-astra-are-ai-models-evolving-along-two-different-paths/"
+      },
+      {
+        "label": "AI Weekly: GPT-6.3 Astra, DeepSeek Flash and Agent Tools",
+        "url": "https://amdatalakehouse.substack.com/p/ai-weekly-gpt-63-astra-deepseek-flash"
+      },
+      {
+        "label": "Yotta Labs: GPT-6.3 Astra release, pricing, benchmarks",
+        "url": "https://www.yottalabs.ai/post/gpt-6-3-astra-release-date-pricing-benchmarks"
+      },
+      {
+        "label": "BenchLeader: DeepSeek V4.1 Flash 1214 vs GPT-6.3 Astra",
+        "url": "https://www.benchleader.com/compare/deepseek-v4-1-flash-1214-vs-gpt-6-3-astra"
+      }
+    ]
+  },
+  "stories": [
+    {
+      "kicker": "Security",
+      "headline": "Two more MCP servers patched for prompt injection through data they read",
+      "body": [
+        "Reports say Okta's open-source MCP server had an indirect prompt injection flaw, tracked as CVE-2026-135413, where text inside system log fields could be treated as instructions by a connected model. The advice is to upgrade to version 1.1.9 or later. The CVE is reported as published on December 15.",
+        "Noma Labs is reported to have disclosed CVE-2026-13341 on December 9 for Kong's Konnect MCP server: instructions planted in web request headers could surface through analytics to an AI assistant. Coverage says the fix shipped earlier, in version 1.0.0.",
+        "The pattern is the same in both: the server faithfully returns data an attacker can influence, and the model cannot tell data from commands. Practical defences are least-privilege tokens, treating tool output as untrusted, and human approval before sensitive actions. Dates and details come from news aggregators; check the CVE records before relying on them."
+      ],
+      "diagram": "mcp-injection",
+      "caption": "Fig. 2: Indirect prompt injection through an MCP tool result, simplified.",
+      "sources": [
+        {
+          "label": "Okta MCP server CVE-2026-135413 (OffSeq Radar)",
+          "url": "https://radar.offseq.com/threat/cve-2026-135413-cwe-1427-improper-neutralization-of-input-used-for-llm-prompting-in-okta-okta-mcp-6199dfc8e026cd25"
+        },
+        {
+          "label": "Mallory: Kong MCP flaw enabled prompt-injection theft of gateway secrets",
+          "url": "https://mallory.ai/stories/01a25b90-0ab9-730e-a486-8446f245eb9c"
+        },
+        {
+          "label": "DEV Community: Agent Security Index #1",
+          "url": "https://dev.to/kielltampubolon/agent-security-index-1-15-agent-and-mcp-incidents-from-1-10-dec-2026-scored-528a"
+        }
+      ]
+    },
+    {
+      "kicker": "Enterprise",
+      "headline": "ICE begins a controlled release of MCP connectors for mortgage systems",
+      "body": [
+        "A press release dated December 17 says Intercontinental Exchange has started a controlled release of MCP connectors for its Encompass loan origination and MSP mortgage servicing systems, so lenders can let AI agents reach those systems through a standard interface.",
+        "We only saw the press release listing, not ICE's full text, so scope and availability are unconfirmed. It still fits the trend from last edition: regulated, data-heavy industries are adopting MCP as the way to expose systems to agents, with the controls that implies."
+      ],
+      "sources": [
+        {
+          "label": "ICE announces controlled release of MCP (Stockhouse)",
+          "url": "https://stockhouse.com/news/press-releases/2026/12/17/ice-announces-controlled-release-of-model-context-protocol-allowing-lenders-and"
+        }
+      ]
+    }
+  ],
+  "briefs": [
+    {
+      "text": "A roundup says the MCP Swift SDK became a Tier 1 SDK on December 17, and that the TypeScript SDK shipped releases with experimental Events and Tasks extensions. Verify on the MCP blog.",
+      "source": {
+        "label": "Releasebot: MCP release notes",
+        "url": "https://releasebot.io/updates/modelcontextprotocol"
+      }
+    },
+    {
+      "text": "A2A and AGENTS.md: no new announcement from the Agentic AI Foundation this week that we could find. A2A joined the foundation in August (sources disagree on the exact date), and a roundup names A2A 1.1 as the next milestone.",
+      "source": {
+        "label": "Tobira: A2A and MCP now share a home",
+        "url": "https://blog.tobira.ai/a2a-mcp-agentic-ai-foundation/"
+      }
+    },
+    {
+      "text": "Reports describe Apache projects writing rules for AI-generated contributions into their repositories, with the Iceberg community debating how to handle them.",
+      "source": {
+        "label": "DEV Community: MCP and AGENTS.md new home",
+        "url": "https://dev.to/shubhampalriwala/mcp-and-agentsmd-find-a-new-home-inside-the-agentic-ai-foundation-launch-16n4"
+      }
+    },
+    {
+      "text": "A report lists a ServiceNow AI Platform sandbox escape (CVE-2026-138442) disclosed December 17, and an unauthenticated access flaw in mcp-atlassian (CVE-2026-152979). Neither is confirmed by us beyond the aggregator.",
+      "source": {
+        "label": "GBHackers: critical ServiceNow flaw",
+        "url": "https://gbhackers.com/critical-servicenow-flaw"
+      }
+    },
+    {
+      "text": "Forward-deployed engineering: we found no new December news, only commentary. One InfoWorld piece argues most FDE time goes to discovery and writing down business rules, which could be partly automated.",
+      "source": {
+        "label": "InfoWorld: the most expensive job in enterprise AI",
+        "url": "https://www.infoworld.com/article/4258884/the-most-expensive-job-in-enterprise-ai-is-about-to-be-automated.html"
+      }
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Indirect prompt injection",
+      "meaning": "Hiding instructions in data an agent later reads, such as logs or headers, so the model obeys the attacker."
+    },
+    {
+      "term": "Tier 1 SDK",
+      "meaning": "The MCP project's top support level for a language SDK."
+    },
+    {
+      "term": "Persistent mode",
+      "meaning": "An agent setting that lets a model keep working on a task for hours instead of one reply."
+    },
+    {
+      "term": "Controlled release",
+      "meaning": "A limited rollout to selected customers before general availability."
+    }
+  ],
+  "watch": [
+    "Vendor release notes from OpenAI and DeepSeek to confirm prices, context sizes and benchmark claims.",
+    "Official CVE records for the Okta and Kong issues.",
+    "The MCP Apps working group on Dec 23 and any A2A 1.1 news."
+  ]
+}
