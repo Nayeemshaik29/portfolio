@@ -122,6 +122,36 @@ const { name } = Astro.props;
   <text x="360" y="170" class="s" text-anchor="middle">Fix: treat tool output as data, limit token scope, ask a human before risky actions.</text>
 </svg>
 )}
+{name === 'oversight' && (
+<svg viewBox="0 0 720 200" role="img" aria-label="OpenAI measures how researchers oversee its agent; Anthropic limits what its next model will help with." class="dg">
+  <text x="20" y="26" class="h">Same day, two approaches</text>
+  <rect x="20" y="44" width="330" height="140" class="box"/>
+  <text x="185" y="70" class="t" text-anchor="middle">OpenAI: measure it</text>
+  <text x="185" y="100" class="t sm" text-anchor="middle">Agent design decisions up 16x</text>
+  <text x="185" y="122" class="t sm" text-anchor="middle">Under half disclosed by Codex</text>
+  <text x="185" y="144" class="t sm" text-anchor="middle">About 6% later objected to</text>
+  <rect x="370" y="44" width="330" height="140" class="box hot"/>
+  <text x="535" y="70" class="t" text-anchor="middle">Anthropic: limit it</text>
+  <text x="535" y="100" class="t sm" text-anchor="middle">Next Opus blocks pretraining</text>
+  <text x="535" y="122" class="t sm" text-anchor="middle">Next big run delayed 6+ weeks</text>
+  <text x="535" y="144" class="t sm" text-anchor="middle">Testing a 14-day wait</text>
+</svg>
+)}
+{name === 'deny-bypass' && (
+<svg viewBox="0 0 720 210" role="img" aria-label="A deny rule blocks a direct command but misses the same command wrapped in a heredoc." class="dg">
+  <defs><marker id="ah4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
+  <text x="20" y="26" class="h">Deny rule checks the text as written</text>
+  <rect x="20" y="46" width="220" height="44" class="box"/><text x="130" y="73" class="t sm" text-anchor="middle">Direct: curl ...</text>
+  <rect x="290" y="46" width="160" height="44" class="box"/><text x="370" y="73" class="t sm" text-anchor="middle">Rule: deny curl</text>
+  <rect x="500" y="46" width="200" height="44" class="box"/><text x="600" y="73" class="t sm" text-anchor="middle">Blocked</text>
+  <line x1="240" y1="68" x2="290" y2="68" class="ln" marker-end="url(#ah4)"/><line x1="450" y1="68" x2="500" y2="68" class="ln" marker-end="url(#ah4)"/>
+  <rect x="20" y="124" width="220" height="44" class="box hot"/><text x="130" y="151" class="t sm" text-anchor="middle">Heredoc holding curl</text>
+  <rect x="290" y="124" width="160" height="44" class="box"/><text x="370" y="151" class="t sm" text-anchor="middle">No match seen</text>
+  <rect x="500" y="124" width="200" height="44" class="box hot"/><text x="600" y="151" class="t sm" text-anchor="middle">curl runs</text>
+  <line x1="240" y1="146" x2="290" y2="146" class="ln" marker-end="url(#ah4)"/><line x1="450" y1="146" x2="500" y2="146" class="ln" marker-end="url(#ah4)"/>
+  <text x="360" y="196" class="s" text-anchor="middle">Enforce limits in the sandbox or runner, not only in the command list.</text>
+</svg>
+)}
 <style>
   .dg { width: 100%; height: auto; display: block; color: #1a1a1a; font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
   .box { fill: #fbf7ec; stroke: #1a1a1a; stroke-width: 1.5; }

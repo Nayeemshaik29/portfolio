@@ -1,0 +1,129 @@
+{
+  "edition": 4,
+  "date": "2026-12-20",
+  "title": "Labs Put Numbers and Limits on AI-Run Research, While a Shell Trick Slips Past Coding-Agent Deny Rules",
+  "tagline": "Your daily brief on agents, MCP and the people who ship them",
+  "lead": {
+    "kicker": "AI research",
+    "headline": "Two labs, one worry: agents doing AI research faster than people can follow",
+    "dek": "On the same day, OpenAI published measurements of how well its researchers oversee coding agents, and Anthropic said its next Opus model will refuse a whole class of AI-training work.",
+    "body": [
+      "OpenAI looked at 150,000 internal context windows from April to November and says research design decisions made by Codex grew 16 times, while traffic grew 8 times. By its count, Codex mentioned just under half of those decisions in its final answer, and researchers later objected to about 6% of them.",
+      "A survey of 94 researchers suggests gaps in understanding: on questions they attempted, they answered 45% correctly, and they were unsure 43% of the time. OpenAI cautions that the sample is small, the survey came after the fact, only interactive sessions were covered, and a low objection rate does not show the decisions were good.",
+      "Anthropic took the other route and set a limit. It says the next Opus model will block help with language-model pretraining, including data, tokenizers, architectures, optimizers and scaling, with blocked requests falling back to an earlier Claude model. It also says it delayed its next major pretraining run by at least six weeks and is testing a 14-day wait before using new frontier models on capabilities research.",
+      "Anthropic acknowledges the blocks will sometimes catch legitimate work, and that its internal research models do not carry them. If you build on Claude for machine-learning work, test those workflows before moving to the next Opus.",
+      "The lesson for any team running long agent sessions: ask the agent to list the choices it made, not just the result, and review that list while you can still undo them."
+    ],
+    "diagram": "oversight",
+    "caption": "Fig. 1: The two announcements side by side. All figures are the labs' own.",
+    "sources": [
+      {
+        "label": "OpenAI: Staying in the loop (human oversight study)",
+        "url": "https://openai.com/index/human-oversight-of-ai-research/"
+      },
+      {
+        "label": "Anthropic: Expanding our safeguards on AI research",
+        "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+      }
+    ]
+  },
+  "stories": [
+    {
+      "kicker": "Security",
+      "headline": "A vendor says coding-agent deny rules can be bypassed by wrapping the command",
+      "body": [
+        "Security firm Adversa AI reports that xAI's Grok Build checks deny rules against the command as written. A blocked command placed inside a heredoc, a redirect, a pipe into a shell, an inline Python, Perl or Node call, or a script file was not caught.",
+        "In its GitHub Actions test with the settings xAI recommends, Adversa says plain curl was denied 3 times out of 3, while the heredoc version sent out a planted test secret in 8 runs out of 8. It says the same technique also worked on Claude Code, GitHub Copilot CLI and Antigravity CLI.",
+        "Adversa says it reported the issue to xAI on November 17 and could still reproduce it on December 15. Its test used one model snapshot, one delivery route and a harmless payload, and we have not reproduced it or seen a vendor response.",
+        "Do not treat a command deny list as a security boundary. For unattended runs, keep real secrets out of the job and restrict network access at the sandbox or runner level."
+      ],
+      "diagram": "deny-bypass",
+      "caption": "Fig. 2: The bypass as Adversa describes it, simplified.",
+      "sources": [
+        {
+          "label": "Adversa AI: Grok Build deny rules don't hold in CI/CD",
+          "url": "https://adversa.ai/blog/grok-build-cursor-cli-deny-rules-bypass/"
+        }
+      ]
+    },
+    {
+      "kicker": "Models",
+      "headline": "OpenAI's GPT-Live-1.2 adds live video to voice conversations",
+      "body": [
+        "OpenAI released GPT-Live-1.2 on December 18, a voice model that it says can listen, speak and see at the same time. It is the default voice in paid ChatGPT plans, with a lighter Quip version for Free and Go, and live video and screen sharing on iOS and Android.",
+        "For builders, OpenAI says the API now supports full-duplex video and has a new speech_eagerness setting that controls how quickly the model starts to speak. Full-duplex means both sides can talk at once instead of taking turns.",
+        "OpenAI reports leading results on most of its voice and video benchmarks; we have not seen independent tests. It also warns that live video can miss quick movements, misread small text or wrongly say a skipped step was done, so check anything that matters."
+      ],
+      "sources": [
+        {
+          "label": "OpenAI: Introducing GPT-Live-1.2",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+        }
+      ]
+    }
+  ],
+  "briefs": [
+    {
+      "text": "Upgrade note for MCP TypeScript users: in server 2.6.0, the experimental events methods require an Mcp-Name header on the 2026-07-28 spec, and SDK clients up to 2.5.0 do not send it. Upgrade clients before servers if you use events.",
+      "source": {
+        "label": "GitHub: MCP TypeScript server 2.6.0",
+        "url": "https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/%40modelcontextprotocol%2Fserver%402.6.0"
+      }
+    },
+    {
+      "text": "Follow-up on the MCP Swift SDK reaching Tier 1: the 1.0.0 release needs macOS 15 or iOS 18, has no Windows support yet, and does not check tool arguments against input schemas, so validate them in your own code.",
+      "source": {
+        "label": "MCP blog: Swift SDK reaches Tier 1",
+        "url": "https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/"
+      }
+    },
+    {
+      "text": "Anthropic introduced Claude Conjectures, an open catalog of several hundred candidate biology findings produced by teams of Claude agents, with up to $100 million in grants to test them. Anthropic says they are mostly unconfirmed and some will prove false.",
+      "source": {
+        "label": "Anthropic: Claude Conjectures",
+        "url": "https://www.anthropic.com/conjectures"
+      }
+    },
+    {
+      "text": "Protocols: we found no new MCP specification, A2A release or Agentic AI Foundation announcement in the past few days. The latest A2A release listed on GitHub is still 1.0.1.",
+      "source": {
+        "label": "GitHub: A2A releases",
+        "url": "https://github.com/a2aproject/A2A/releases"
+      }
+    },
+    {
+      "text": "Forward-deployed engineering: we found no new announcement. An InformationWeek year-end piece cites HPE research in which 82% of 2,450 IT leaders were piloting or deploying agentic AI, but only 10% allowed fully autonomous decisions in some workflows.",
+      "source": {
+        "label": "InformationWeek: how agentic AI changed the CIO agenda",
+        "url": "https://informationweek.com/machine-learning-ai/biggest-tech-story-of-the-year-how-agentic-ai-changed-the-cio-agenda"
+      }
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Context window",
+      "meaning": "The block of text a model can see at once while working."
+    },
+    {
+      "term": "Pretraining",
+      "meaning": "The first, largest stage of building a model, where it learns from huge amounts of data."
+    },
+    {
+      "term": "Deny rule",
+      "meaning": "A setting that tells a coding agent never to run a matching command."
+    },
+    {
+      "term": "Heredoc",
+      "meaning": "A shell feature that feeds several lines of text into another command."
+    },
+    {
+      "term": "Full-duplex",
+      "meaning": "Both sides can send at the same time, like a phone call."
+    }
+  ],
+  "watch": [
+    "Whether xAI or the other coding-agent makers respond to Adversa's findings.",
+    "How Anthropic's pretraining blocks behave on ordinary machine-learning work once the next Opus ships.",
+    "The MCP Apps working group on Dec 23."
+  ]
+}
