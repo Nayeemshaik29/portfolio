@@ -1,0 +1,124 @@
+---
+// Helper chat with ready-made answers. No AI model and no server: nothing typed here leaves the page.
+import { getCollection } from 'astro:content';
+import { helpTopics, contactLinks } from '../data/help';
+import { profile } from '../data/profile';
+
+const projects = (await getCollection('projects'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((p) => ({ slug: p.id, title: p.data.title, tagline: p.data.tagline }));
+const topics = helpTopics(projects);
+const rules = topics.map(({ id, keys, context, phrases, boost }) => ({ id, keys, context, phrases, boost }));
+const cvLinks = [{ label: 'Resume (PDF)', href: '/resume.pdf' }, { label: 'LinkedIn', href: profile.links.linkedin }, ...contactLinks];
+const answers = [
+  ...topics,
+  { id: 'hello', text: 'Hi! Ask about Nayeem: skills, projects, books, freelance services or how to get in touch.', links: [], items: undefined },
+  { id: 'thanks', text: 'You are welcome. Ask anything else about Nayeem, or reach him directly.', links: contactLinks, items: undefined },
+  { id: 'bot', text: 'I am not an AI. I show ready-made answers about Nayeem.', links: [], items: undefined },
+  { id: 'cv', text: 'Here is Nayeem\'s resume.', links: cvLinks, items: undefined },
+  { id: 'open', text: 'Yes. Nayeem is open to backend roles and freelance work, based in Hyderabad, India.', links: cvLinks, items: undefined },
+  { id: 'other', text: 'I can only answer questions about Nayeem, such as skills, projects, books and freelance services. Pick a question below, or ask him directly.', links: contactLinks, items: undefined },
+];
+const external = (href: string) => href.startsWith('http');
+---
+<div id="helpbot" class="print:hidden">
+  <button type="button" class="hb-open" aria-expanded="false" aria-controls="hb-panel">Ask about me</button>
+
+  <section id="hb-panel" class="hb-panel" role="dialog" aria-labelledby="hb-title" hidden>
+    <header class="hb-head">
+      <h2 id="hb-title">Ask about Nayeem</h2>
+      <button type="button" class="hb-close" aria-label="Close">×</button>
+    </header>
+    <div class="hb-log" role="log" aria-live="polite">
+      <div class="hb-msg">Hi! I answer questions about Nayeem only. Pick one below or type your own.</div>
+    </div>
+    <div class="hb-chips">
+      {topics.map((t) => <button type="button" data-topic={t.id}>{t.q}</button>)}
+    </div>
+    <form class="hb-form">
+      <label class="sr-only" for="hb-input">Your question</label>
+      <input id="hb-input" type="text" maxlength="200" autocomplete="off" placeholder="Ask about skills, books…" />
+      <button type="submit">Ask</button>
+    </form>
+  </section>
+
+  {answers.map((a) => (
+    <template data-answer={a.id}>
+      <div class="hb-msg">
+        <p>{a.text}</p>
+        {a.items && <ul>{a.items.map((i) => <li>{i}</li>)}</ul>}
+        {a.links.length > 0 && (
+          <p class="hb-links">
+            {a.links.map((l) => <a href={l.href} target={external(l.href) ? '_blank' : undefined} rel={external(l.href) ? 'noopener' : undefined}>{l.label}</a>)}
+          </p>
+        )}
+      </div>
+    </template>
+  ))}
+  <template data-user><div class="hb-msg hb-user"></div></template>
+  <script type="application/json" data-rules set:html={JSON.stringify(rules).replace(/</g, '\\u003c')} />
+</div>
+
+<style>
+  .hb-open { position: fixed; left: 1rem; bottom: 1rem; z-index: 55; background: #ffe14d; color: #111; border: 3px solid #111; box-shadow: 4px 4px 0 #111; border-radius: 9999px; padding: .65rem 1.1rem; font-weight: 800; font-size: .9rem; }
+  .hb-panel { position: fixed; left: 1rem; bottom: 1rem; z-index: 66; display: flex; flex-direction: column; width: min(23rem, calc(100vw - 2rem)); height: min(34rem, calc(100dvh - 6rem)); background: #fff6e5; color: #111; border: 3px solid #111; box-shadow: 6px 6px 0 #111; }
+  .hb-panel[hidden] { display: none; }
+  .hb-head { display: flex; align-items: center; justify-content: space-between; background: #ffe14d; border-bottom: 3px solid #111; padding: .55rem .8rem; }
+  .hb-head h2 { font-size: 1rem; font-weight: 800; color: #111; }
+  .hb-close { width: 2rem; height: 2rem; background: #fff; color: #111; border: 2px solid #111; font-size: 1.2rem; line-height: 1; font-weight: 700; }
+  .hb-log { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: .8rem; display: flex; flex-direction: column; gap: .7rem; }
+  .hb-msg { background: #fff; border: 2px solid #111; padding: .6rem .7rem; font-size: .85rem; line-height: 1.45; max-width: 95%; align-self: flex-start; overflow-wrap: anywhere; flex: none; }
+  .hb-user { background: #ff7aa8; align-self: flex-end; font-weight: 700; }
+  .hb-msg ul { margin: .4rem 0 0; padding-left: 1.1rem; list-style: disc; }
+  .hb-msg li { margin-top: .25rem; }
+  .hb-links { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
+  .hb-links a { border: 2px solid #111; background: #ffe14d; color: #111; padding: .15rem .55rem; font-weight: 700; font-size: .78rem; text-decoration: none; }
+  .hb-chips { display: flex; gap: .4rem; overflow-x: auto; padding: .55rem .8rem; border-top: 3px solid #111; flex: none; }
+  .hb-chips button { flex: none; background: #fff; color: #111; border: 2px solid #111; padding: .25rem .6rem; font-size: .76rem; font-weight: 700; }
+  .hb-form { display: flex; gap: .4rem; padding: 0 .8rem .8rem; }
+  .hb-form input { flex: 1; min-width: 0; background: #fff; color: #111; border: 2px solid #111; padding: .45rem .6rem; font-size: 16px; }
+  .hb-form button { background: #111; color: #fff; border: 2px solid #111; padding: .45rem .9rem; font-weight: 800; }
+  #helpbot :is(button, input, a):focus-visible { outline: 3px solid #111; outline-offset: 2px; }
+</style>
+
+<script>
+  import { match, type MatchTopic } from '../lib/help-match';
+
+  const root = document.getElementById('helpbot')!;
+  const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+  const openBtn = $<HTMLButtonElement>('.hb-open');
+  const panel = $<HTMLElement>('.hb-panel');
+  const log = $<HTMLElement>('.hb-log');
+  const input = $<HTMLInputElement>('#hb-input');
+  const rules: MatchTopic[] = JSON.parse($('[data-rules]').textContent!);
+
+  const clone = (sel: string) => $<HTMLTemplateElement>(sel).content.firstElementChild!.cloneNode(true) as HTMLElement;
+
+  function ask(question: string, id: string) {
+    const mine = clone('[data-user]');
+    mine.textContent = question; // text only, never HTML
+    const reply = clone(`[data-answer="${id}"]`);
+    log.append(mine, reply);
+    log.scrollTop += mine.getBoundingClientRect().top - log.getBoundingClientRect().top - 8;
+  }
+
+  function toggle(open: boolean) {
+    panel.hidden = !open;
+    openBtn.hidden = open;
+    openBtn.setAttribute('aria-expanded', String(open));
+    (open ? input : openBtn).focus({ preventScroll: true });
+  }
+
+  openBtn.addEventListener('click', () => toggle(true));
+  $('.hb-close').addEventListener('click', () => toggle(false));
+  panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
+  root.querySelectorAll<HTMLButtonElement>('[data-topic]').forEach((b) =>
+    b.addEventListener('click', () => ask(b.textContent!.trim(), b.dataset.topic!)));
+  $('.hb-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = input.value.trim();
+    if (!q) return;
+    ask(q, match(q, rules) ?? 'other');
+    input.value = '';
+  });
+</script>
