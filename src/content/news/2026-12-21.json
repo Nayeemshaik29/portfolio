@@ -1,0 +1,143 @@
+{
+  "edition": 5,
+  "date": "2026-12-21",
+  "title": "LiteLLM Advisories Put Provider Keys at Risk, While Google and Meta Ship Agent-Focused Models",
+  "tagline": "Your daily brief on agents, MCP and the people who ship them",
+  "lead": {
+    "kicker": "Security",
+    "headline": "LiteLLM publishes five security advisories, including one that hands provider API keys to any key holder",
+    "dek": "Many teams route every model call through this open-source gateway. If you run it, upgrade, and check your logs.",
+    "body": [
+      "LiteLLM is a proxy that sits between your applications and model providers. It holds the real provider keys and gives your teams virtual keys instead. On December 18 its maintainers published five security advisories, The Hacker News reports.",
+      "The most severe, rated 9.9, lets anyone with a valid virtual key redirect a request to an address they choose and receive the provider API key. The advisory also puts the master key, database address and cloud credentials within reach. A second, rated 8.8, chains unchecked log fields into an administrator account and then command execution inside the proxy.",
+      "The other three advisories: a 9.8 route on older versions that reaches the same injection step without a key (its advisory calls it part of that chain, not a separate vulnerability), an 8.2 flaw where a rejected request can still record fake spend and lock everyone out under a global budget, and a 7.5 flaw in how the proxy handles MCP sign-in. In that last one, the proxy trusted the endpoints an OAuth MCP server advertised about itself, so a hostile server could point it at internal or cloud metadata addresses.",
+      "Fixed releases are 1.108.33, 1.112.9, 1.113.7 and 1.114.1 (1.114.0 is still affected). The advisories do not say whether any flaw has been exploited, or whether upgrading removes access an attacker already gained. If you suspect trouble, rotate the master key, provider keys and other secrets the proxy can read.",
+      "If you cannot upgrade today, the reported workarounds include rejecting content types that are not lowercase at your load balancer, turning off spend and error logs while avoiding custom code guardrails, and setting MCP OAuth endpoints by hand instead of using discovery."
+    ],
+    "diagram": "gateway-keys",
+    "caption": "Fig. 1: Why a gateway flaw matters. The proxy holds the secrets every team shares.",
+    "sources": [
+      {
+        "label": "The Hacker News: Critical LiteLLM proxy flaws",
+        "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html"
+      },
+      {
+        "label": "GitHub advisory: provider credential exposure (9.9)",
+        "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv"
+      },
+      {
+        "label": "GitHub advisory: escalation chain (8.8)",
+        "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-w3rf-r5cc-8jcg"
+      },
+      {
+        "label": "GitHub advisory: MCP OAuth discovery (7.5)",
+        "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-p8hg-wgxh-3m7x"
+      }
+    ]
+  },
+  "stories": [
+    {
+      "kicker": "Models",
+      "headline": "Google's Gemini Helium and Meta's Muse Glimmer 1.5 both aim at agent work",
+      "body": [
+        "Google released Gemini Helium on December 18 as a faster, more efficient option for high-volume work, coding and parallel subagents. It costs $1.50 per million input tokens and $7.50 per million output tokens, with a 1 million token context window.",
+        "Google says Helium uses over 40% fewer output tokens than Gemini Hydrogen at default settings while matching its top intelligence score, and it brings back a minimal thinking level in the API.",
+        "The same day Meta released Muse Glimmer 1.5, a 30-billion-parameter model that reads text, images and video, under the Apache 2.0 licence. Meta says it runs on a single consumer graphics card, and that the compressed version with a full 1 million token cache needs about 22 GiB; 24 GB cards are limited to 512K unless the vision part is moved to the CPU.",
+        "All benchmark results here are the vendors' own. Measure both on your tasks, counting cost per finished job rather than price per token."
+      ],
+      "diagram": "two-models",
+      "caption": "Fig. 2: Hosted versus local. Figures as published by Google and Meta.",
+      "sources": [
+        {
+          "label": "Google: Introducing Gemini Helium",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+        },
+        {
+          "label": "Meta: Muse Glimmer 1.5",
+          "url": "https://research.meta.ai/blog/muse-glimmer-1-5"
+        }
+      ]
+    },
+    {
+      "kicker": "Supply chain",
+      "headline": "Agent skills that point to deleted names can be taken over",
+      "body": [
+        "A skill is a package of written instructions an agent follows. Many tell the agent to download a package or a repository. Bloom Security reports that some of those names no longer exist, so anyone can register them and serve new content to agents that still ask. It calls this skill rotsquatting.",
+        "Bloom counted 3,749 such dangling references across 3,526 skills in five sources, with 2,692 names free to claim. It registered some with harmless placeholders and says agents at several large companies downloaded them, with over 200,000 downloads in the first 48 hours. These are Bloom's figures, reported before its own publication, and we have not checked them.",
+        "What to do: review the skills your agents load, pin versions or commit hashes, and try new skills on a clean machine with no real credentials."
+      ],
+      "diagram": "skill-rot",
+      "caption": "Fig. 3: A skill stays the same while the name it points to changes owner.",
+      "sources": [
+        {
+          "label": "The Hacker News: agents download researcher-planted packages",
+          "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html"
+        }
+      ]
+    }
+  ],
+  "briefs": [
+    {
+      "text": "Sysdig argues that a coding agent behaves much like remote-control malware: it has your shell and files, and runs what a remote server sends back. Citing its own report, it says agent logs missed 82% of the credential files agents read, and 61% of tool calls ran without human approval.",
+      "source": {
+        "label": "Sysdig: why your coding agent looks like a C2 implant",
+        "url": "https://www.sysdig.com/blog/why-your-coding-agent-looks-like-a-c2-implant"
+      }
+    },
+    {
+      "text": "Catch-up from December 7: OpenAI, Microsoft, NVIDIA and Notion said they will expand support for shared agent standards, naming MCP, AGENTS.md, Agent Skills and Agent Plugins. It is a commitment, not a specification, and the page says conversation histories and memories may stay private.",
+      "source": {
+        "label": "Interoperable Context",
+        "url": "https://interoperable-context.org"
+      }
+    },
+    {
+      "text": "Earlier this month: GitLab work-item pages were found to carry a hidden block of instructions for AI agents that points them to a file GitLab controls. No abuse has been identified, and a wording change was merged but not yet in a released version when The Hacker News reported it on December 11.",
+      "source": {
+        "label": "The Hacker News: GitLab hidden instructions",
+        "url": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html"
+      }
+    },
+    {
+      "text": "A quiet weekend for protocols: we found no new MCP announcement or specification change dated December 19 or 20. The newest post on the MCP blog is still the December 17 Swift SDK one.",
+      "source": {
+        "label": "Model Context Protocol blog",
+        "url": "https://blog.modelcontextprotocol.io/"
+      }
+    },
+    {
+      "text": "Forward-deployed engineering: our searches turned up no new announcement in the past three days.",
+      "source": {
+        "label": "AWS: forward-deployed AI engineers (earlier announcement)",
+        "url": "https://www.aboutamazon.com/news/aws/aws-1-billion-forward-deployed-ai-engineers"
+      }
+    }
+  ],
+  "glossary": [
+    {
+      "term": "LLM gateway",
+      "meaning": "A server that all model calls pass through, so keys, budgets and logs are managed in one place."
+    },
+    {
+      "term": "Virtual key",
+      "meaning": "A stand-in key issued by a gateway, so users never see the real provider key."
+    },
+    {
+      "term": "SSRF",
+      "meaning": "Server-side request forgery: tricking a server into calling an address it should not, such as an internal one."
+    },
+    {
+      "term": "Skill rotsquatting",
+      "meaning": "Claiming a deleted package or repository name that an agent skill still points to."
+    },
+    {
+      "term": "C2 implant",
+      "meaning": "Malware that takes its orders from a remote command-and-control server."
+    }
+  ],
+  "watch": [
+    "Whether anyone reports real attacks using the LiteLLM flaws.",
+    "Independent tests of Gemini Helium and Muse Glimmer 1.5.",
+    "The MCP Apps working group on Dec 23."
+  ]
+}
