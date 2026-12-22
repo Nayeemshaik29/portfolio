@@ -192,6 +192,37 @@ const { name } = Astro.props;
   <text x="360" y="222" class="s" text-anchor="middle">Pin versions or commit hashes, and test skills without real credentials.</text>
 </svg>
 )}
+{name === 'sandbox-escape' && (
+<svg viewBox="0 0 720 250" role="img" aria-label="A tenant sandbox stop triggers a Sysbox manager write that follows a symlink onto the host, giving root on the runner, whose API token can lead to a GPU runner." class="dg">
+  <defs><marker id="ah7" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
+  <text x="20" y="26" class="h">SyncJack: from one sandbox to the host</text>
+  <rect x="20" y="50" width="150" height="56" class="box"/><text x="95" y="73" class="t sm" text-anchor="middle">Tenant sandbox</text><text x="95" y="91" class="t sm" text-anchor="middle">plants a symlink</text>
+  <rect x="285" y="50" width="150" height="56" class="box"/><text x="360" y="73" class="t sm" text-anchor="middle">Sandbox stops;</text><text x="360" y="91" class="t sm" text-anchor="middle">manager writes</text>
+  <rect x="550" y="50" width="150" height="56" class="box hot"/><text x="625" y="73" class="t sm" text-anchor="middle">Write lands on</text><text x="625" y="91" class="t sm" text-anchor="middle">the host</text>
+  <line x1="170" y1="78" x2="285" y2="78" class="ln" marker-end="url(#ah7)"/>
+  <line x1="435" y1="78" x2="550" y2="78" class="ln" marker-end="url(#ah7)"/>
+  <rect x="550" y="148" width="150" height="56" class="box hot"/><text x="625" y="171" class="t sm" text-anchor="middle">Root on the</text><text x="625" y="189" class="t sm" text-anchor="middle">CPU runner</text>
+  <rect x="285" y="148" width="150" height="56" class="box"/><text x="360" y="171" class="t sm" text-anchor="middle">Runner API token</text><text x="360" y="189" class="t sm" text-anchor="middle">readable</text>
+  <rect x="20" y="148" width="150" height="56" class="box"/><text x="95" y="171" class="t sm" text-anchor="middle">GPU runner</text><text x="95" y="189" class="t sm" text-anchor="middle">reached</text>
+  <line x1="625" y1="106" x2="625" y2="148" class="ln" marker-end="url(#ah7)"/>
+  <line x1="550" y1="176" x2="435" y2="176" class="ln" marker-end="url(#ah7)"/>
+  <line x1="285" y1="176" x2="170" y2="176" class="ln" marker-end="url(#ah7)"/>
+  <text x="360" y="232" class="s" text-anchor="middle">Chain as described by CodeAnt, the researchers who reported it.</text>
+</svg>
+)}
+{name === 'agent-pace' && (
+<svg viewBox="0 0 720 210" role="img" aria-label="Timeline: Citrix bulletin December 10, then Defused Cyber reports a six-hour intrusion on December 15." class="dg">
+  <defs><marker id="ah8" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
+  <text x="20" y="26" class="h">Patch window, as reported</text>
+  <rect x="20" y="50" width="180" height="60" class="box"/><text x="110" y="75" class="t sm" text-anchor="middle">Dec 10</text><text x="110" y="93" class="t sm" text-anchor="middle">Citrix bulletin</text>
+  <rect x="270" y="50" width="180" height="60" class="box"/><text x="360" y="75" class="t sm" text-anchor="middle">Public exploit</text><text x="360" y="93" class="t sm" text-anchor="middle">code exists</text>
+  <rect x="520" y="50" width="180" height="60" class="box hot"/><text x="610" y="75" class="t sm" text-anchor="middle">Dec 15 report</text><text x="610" y="93" class="t sm" text-anchor="middle">6-hour intrusion</text>
+  <line x1="200" y1="80" x2="270" y2="80" class="ln" marker-end="url(#ah8)"/>
+  <line x1="450" y1="80" x2="520" y2="80" class="ln" marker-end="url(#ah8)"/>
+  <text x="360" y="150" class="s" text-anchor="middle">The AI label is Defused Cyber's own assessment.</text>
+  <text x="360" y="170" class="s" text-anchor="middle">Fix the build and keep the management interface off untrusted networks.</text>
+</svg>
+)}
 <style>
   .dg { width: 100%; height: auto; display: block; color: #1a1a1a; font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
   .box { fill: #fbf7ec; stroke: #1a1a1a; stroke-width: 1.5; }

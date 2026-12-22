@@ -1,0 +1,73 @@
+{
+  "edition": 6,
+  "date": "2026-12-22",
+  "title": "Researchers Reach Root on an AI Sandbox Cloud, and a Suspected AI Agent Works a Citrix Flaw",
+  "tagline": "Your daily brief on agents, MCP and the people who ship them",
+  "lead": {
+    "kicker": "Security",
+    "headline": "CodeAnt says two Sysbox bugs gave it root on Daytona's agent sandbox servers",
+    "dek": "Agent platforms run strangers' code in sandboxes. This report shows what happens when the wall around one leaks.",
+    "body": [
+      "Daytona runs sandboxes in which AI agents execute code, many customers sharing the same servers. On December 21 the security firm CodeAnt AI published a write-up called SyncJack, tracked as CVE-2026-138002, describing how it chained two bugs in Sysbox, the container runtime Daytona uses, to get root access.",
+      "In CodeAnt's account, the manager process in Sysbox followed symbolic links without checking that a path stayed inside the container. A tenant could plant a link, stop the sandbox, and have the manager write to the host instead. CodeAnt says this reached root on seven CPU runners. A separate issue let a tenant read a runner's API token, which CodeAnt says led to a GPU runner.",
+      "The press coverage differs on details. The Next Web says the servers are shared by over 100 organisations. Reports disagree on when the bugs were first reported to the Sysbox maintainers (late September or October 2). Daytona said on December 18 that all its servers run the fixed Sysbox release, and SC World says patches came out in November.",
+      "CodeAnt advises customers to rotate any secret passed to a sandbox before October 5. That advice is CodeAnt's own, not Daytona's. The facts here come from CodeAnt and news coverage of it; we found no independent confirmation and no further Daytona statement.",
+      "The lesson for anyone running agents: a sandbox is only as strong as the runtime under it, so keep real credentials out of sandboxes and update the runtime."
+    ],
+    "diagram": "sandbox-escape",
+    "caption": "Fig. 1: The SyncJack chain as CodeAnt describes it.",
+    "sources": [
+      { "label": "CodeAnt AI: SyncJack write-up", "url": "https://codeant.ai/security-research/syncjack-daytona-sysbox-container-escape" },
+      { "label": "SiliconANGLE: Sysbox vulnerabilities gave researchers root", "url": "https://siliconangle.com/2026/12/21/sysbox-vulnerabilities-gave-codeant-ai-researchers-root-access-to-daytonas-ai-agent-cloud/" },
+      { "label": "The Next Web: One Daytona account gave researchers root", "url": "https://thenextweb.com/news/daytona-sandbox-exploit-syncjack-sysbox-root-codeant" },
+      { "label": "SC World: Daytona vulnerabilities", "url": "https://www.scworld.com/brief/security-researchers-uncover-critical-vulnerabilities-in-daytona-ai-agent-cloud" }
+    ]
+  },
+  "stories": [
+    {
+      "kicker": "Security",
+      "headline": "Defused Cyber says a suspected AI agent worked a fresh Citrix flaw for six hours",
+      "body": [
+        "Citrix disclosed CVE-2026-141110 on December 10: an authentication bypass in NetScaler SVM, rated 9.4, reachable by someone who can get to the management interface. Fixed builds are 14.1-73.64 and 13.1-64.43.",
+        "On December 15 Defused Cyber reported that a single suspected AI agent, rotating across three addresses, ran a public proof-of-concept against its decoy, then spent about six hours on reconnaissance, configuration theft and other probing. Field Effect says the captured request differed from the public exploit's format, which suggests it was modified.",
+        "Treat the AI label with care. It is Defused Cyber's assessment; the Cloud Security Alliance note says Defused has not explained its basis, and Citrix has not commented in what we found. The practical advice does not depend on it: patch, and keep management interfaces off untrusted networks."
+      ],
+      "diagram": "agent-pace",
+      "caption": "Fig. 2: Timeline as reported. The agent attribution is unconfirmed.",
+      "sources": [
+        { "label": "The Hacker News: suspected AI agent exploits NetScaler", "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html" },
+        { "label": "Cloud Security Alliance research note", "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-netscaler-svm-cve-2026-141110-agentic-expl/" },
+        { "label": "Field Effect analysis", "url": "https://fieldeffect.com/blog/ai-driven-exploit-of-citrix-netscaler-vulnerability" }
+      ]
+    }
+  ],
+  "briefs": [
+    {
+      "text": "Follow-up on skill rotsquatting: a Cloud Security Alliance note from December 18 says Bloom's blog and its GitHub repository give different totals, so treat the headline counts from yesterday's edition as provisional.",
+      "source": { "label": "CSA: Skill Rotsquatting note", "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-skill-rotsquatting-agent-supply-chain-2026/" }
+    },
+    {
+      "text": "MCP: we found no new specification change or announcement dated December 21 or 22. The MCP blog's newest post we saw is still the December 17 Swift SDK one.",
+      "source": { "label": "Model Context Protocol blog", "url": "https://blog.modelcontextprotocol.io/" }
+    },
+    {
+      "text": "Models: our searches found no new official release from the big labs since the December 18 Gemini Helium and Muse Glimmer launches; roundup sites disagree on OpenAI model names, so we are waiting for primary sources.",
+      "source": { "label": "Google: Introducing Gemini Helium", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" }
+    },
+    {
+      "text": "Forward-deployed engineering: nothing new found in the past three days.",
+      "source": { "label": "AWS: forward-deployed AI engineers (earlier announcement)", "url": "https://www.aboutamazon.com/news/aws/aws-1-billion-forward-deployed-ai-engineers" }
+    }
+  ],
+  "glossary": [
+    { "term": "Sandbox escape", "meaning": "Breaking out of an isolated environment to reach the machine underneath." },
+    { "term": "Symlink", "meaning": "A file that points to another path; a program that follows it blindly can be sent somewhere unintended." },
+    { "term": "Runner", "meaning": "A server that hosts many customers' sandboxes." },
+    { "term": "Auth bypass", "meaning": "A flaw that lets someone use a protected function without signing in." }
+  ],
+  "watch": [
+    "A statement from Daytona or the Sysbox maintainers on CodeAnt's timeline.",
+    "Any evidence behind the AI-agent label on the Citrix intrusion.",
+    "The MCP Apps working group on Dec 23."
+  ]
+}
