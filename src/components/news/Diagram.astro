@@ -223,6 +223,21 @@ const { name } = Astro.props;
   <text x="360" y="170" class="s" text-anchor="middle">Fix the build and keep the management interface off untrusted networks.</text>
 </svg>
 )}
+{name === 'things-mcp' && (
+<svg viewBox="0 0 720 230" role="img" aria-label="An AI assistant reaches Things tasks through either a local MCP server on the Mac or a hosted MCP server in Things Cloud." class="dg">
+  <defs><marker id="ah9" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
+  <text x="20" y="26" class="h">Two ways in, as the article describes them</text>
+  <rect x="20" y="80" width="150" height="56" class="box"/><text x="95" y="103" class="t sm" text-anchor="middle">AI assistant</text><text x="95" y="121" class="t sm" text-anchor="middle">(MCP client)</text>
+  <rect x="290" y="46" width="170" height="56" class="box"/><text x="375" y="69" class="t sm" text-anchor="middle">Local server</text><text x="375" y="87" class="t sm" text-anchor="middle">needs the Mac on</text>
+  <rect x="290" y="130" width="170" height="56" class="box hot"/><text x="375" y="153" class="t sm" text-anchor="middle">Hosted server</text><text x="375" y="171" class="t sm" text-anchor="middle">in Things Cloud</text>
+  <rect x="560" y="80" width="140" height="56" class="box"/><text x="630" y="103" class="t sm" text-anchor="middle">Your tasks</text><text x="630" y="121" class="t sm" text-anchor="middle">and projects</text>
+  <line x1="170" y1="100" x2="290" y2="76" class="ln" marker-end="url(#ah9)"/>
+  <line x1="170" y1="116" x2="290" y2="156" class="ln" marker-end="url(#ah9)"/>
+  <line x1="460" y1="76" x2="560" y2="100" class="ln" marker-end="url(#ah9)"/>
+  <line x1="460" y1="156" x2="560" y2="116" class="ln" marker-end="url(#ah9)"/>
+  <text x="360" y="215" class="s" text-anchor="middle">Public beta in Things 3.26, per the article. Not yet checked against the vendor.</text>
+</svg>
+)}
 <style>
   .dg { width: 100%; height: auto; display: block; color: #1a1a1a; font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
   .box { fill: #fbf7ec; stroke: #1a1a1a; stroke-width: 1.5; }

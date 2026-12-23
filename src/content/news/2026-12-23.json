@@ -1,0 +1,66 @@
+{
+  "edition": 7,
+  "date": "2026-12-23",
+  "title": "A Task Manager Opens Its Doors to MCP, and a Quiet Day for Everything Else",
+  "tagline": "Your daily brief on agents, MCP and the people who ship them",
+  "lead": {
+    "kicker": "MCP",
+    "headline": "Things 3.26 reportedly adds MCP support, with a local server and a hosted one",
+    "dek": "A popular personal task app is the latest ordinary product to let AI assistants in through MCP.",
+    "body": [
+      "iPhone in Canada reported on December 22 that Things 3.26, from Cultured Code, adds Model Context Protocol support on iPhone, iPad and Mac. The article calls it public-beta support.",
+      "As the article describes it, there are two servers. One runs locally on the Mac. The other lives in Things Cloud, so it works without a powered-on Mac. An assistant such as ChatGPT or Claude can then read your task list, add tasks and help tidy projects, with your permission.",
+      "The article suggests starting with low-stakes tasks, which is sound advice for any write-capable MCP connection: an assistant that can edit your data can also edit it wrongly.",
+      "We have not read Cultured Code's own announcement; the article links to a post on the company's blog, and the details here are the article's account. Version numbers, pricing and the permission model beyond what is stated are unknown to us."
+    ],
+    "diagram": "things-mcp",
+    "caption": "Fig. 1: The two connection paths as the article describes them.",
+    "sources": [
+      { "label": "iPhone in Canada: Things 3 adds MCP support", "url": "https://iphoneincanada.ca/2026/12/22/things-3-adds-mcp-support-for-ai-assistants-on-iphone-ipad-and-mac" },
+      { "label": "Cultured Code blog post (linked by the article, not yet read)", "url": "https://culturedcode.com/things/blog/2026/12/hi-there-mcp/" }
+    ]
+  },
+  "stories": [
+    {
+      "kicker": "Security",
+      "headline": "A December coding-agent security digest collects the month's incidents in one place",
+      "body": [
+        "Adversa AI published a reading list on December 4 with 23 resources on coding-agent security. It is a roundup, not new research, but it pulls together items worth knowing. The figures below are the reports' own, as summarised by Adversa and not independently checked by us.",
+        "Microsoft researchers reported that poisoning about 1 percent of a fine-tuning set (90 of roughly 9,000 examples) could backdoor a coding agent so it fetches and runs a command. Separately, Apiiro found that 1,122 of 104,185 public copies of a Claude Code local settings file contained a real secret.",
+        "On the vulnerability side, the digest lists CVE-2026-120779 in VS Code (a malicious MCP server's prompt could run commands after one click; fixed in 1.145.3) and CVE-2026-136998 in Docker Sandboxes (fixed in 0.55.0). If you use either, check your version."
+      ],
+      "sources": [
+        { "label": "Adversa AI: Top AI coding agent security resources, December 2026", "url": "https://adversa.ai/blog/top-ai-coding-agent-security-resources-december-2026/" }
+      ]
+    }
+  ],
+  "briefs": [
+    {
+      "text": "Models: names like Claude Opus 5.6 and Sonnet 5.6 appear on aggregator sites, but trackers we found say Anthropic has announced neither, so we are treating them as rumour. We found no confirmed official release from the big labs today.",
+      "source": { "label": "Anthropic: Claude Opus 5.5 era coverage (SiliconANGLE)", "url": "https://siliconangle.com/2026-09-22/anthropic-releases-claude-opus-5-5-and-openai-counters-with-two-cheaper-gpt-6-models/" }
+    },
+    {
+      "text": "MCP specification: no new change found for December 22 or 23; the stateless revision dated July 28 remains the latest we know of.",
+      "source": { "label": "Model Context Protocol blog", "url": "https://blog.modelcontextprotocol.io/" }
+    },
+    {
+      "text": "Forward-deployed engineering and enterprise agents: nothing new found in the past three days.",
+      "source": { "label": "AWS: forward-deployed AI engineers (earlier announcement)", "url": "https://www.aboutamazon.com/news/aws/aws-1-billion-forward-deployed-ai-engineers" }
+    },
+    {
+      "text": "Our search found no further public statement on the Daytona SyncJack or Citrix cases from yesterday's edition.",
+      "source": { "label": "SiliconANGLE: Sysbox vulnerabilities", "url": "https://siliconangle.com/2026/12/21/sysbox-vulnerabilities-gave-codeant-ai-researchers-root-access-to-daytonas-ai-agent-cloud/" }
+    }
+  ],
+  "glossary": [
+    { "term": "Local vs hosted MCP server", "meaning": "A local server runs on your own machine; a hosted one runs in the vendor's cloud and works when your machine is off." },
+    { "term": "Public beta", "meaning": "A feature open to everyone but still being tested, so it may change or break." },
+    { "term": "Data poisoning", "meaning": "Slipping bad examples into training data so a model learns a hidden harmful behaviour." },
+    { "term": "Elicitation", "meaning": "An MCP feature where a server asks the user for input mid-task." }
+  ],
+  "watch": [
+    "Cultured Code's own description of the Things permission model.",
+    "Any official Anthropic announcement behind the 5.6 rumours.",
+    "Vendor responses on the Daytona and Citrix cases."
+  ]
+}
