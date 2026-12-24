@@ -1,0 +1,69 @@
+{
+  "edition": 8,
+  "date": "2026-12-24",
+  "title": "Claude 5.6 Arrives With Safeguards That Reroute Risky Requests, and a ServiceNow Zero-Day Gets a Christmas Deadline",
+  "tagline": "Your daily brief on agents, MCP and the people who ship them",
+  "lead": {
+    "kicker": "Models",
+    "headline": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6, and corrects yesterday's rumour status",
+    "dek": "Two new models at unchanged prices, with safeguards that quietly send some high-risk requests to an older model.",
+    "body": [
+      "Yesterday's edition treated the names Opus 5.6 and Sonnet 5.6 as rumour. That was wrong by then: Anthropic's own announcement is dated December 21, 2026, and we have now read it. We apologise for the miss.",
+      "Anthropic says Opus 5.6 is a substantial step up from Opus 5.5 at the same price, and that Sonnet 5.6 is likewise much improved at the same per-token price. The company highlights better vision and spatial awareness, which it says helps with simulations, front-end work, reading dense charts and documents, and producing 3D models. It also says Sonnet 5.6 is now the default model on the free claude.ai plan, and that both models are rolling out in its Duet agent and a new 3D Builds artifact type. These are Anthropic's claims; we have not tested the models.",
+      "The more unusual part is the safeguards. Anthropic says they cover biology, cybersecurity, a narrow slice of AI research (LLM pretraining, not everyday coding or machine learning) and cryptography, and that in most cases they redirect certain requests to an earlier model. It also says it held back the general release of Opus 5.6 to strengthen some protections, and that the safeguards are deliberately conservative and may block legitimate work. If you build on these models, expect that some requests in those areas may be answered by a different model than the one you asked for.",
+      "For the holidays Anthropic says it is raising usage limits up to 2x on eligible paid plans from December 21 to January 3. Benchmark tables in the announcement compare against other labs' models; we are not repeating the numbers because they are the vendor's own and we have not checked them."
+    ],
+    "diagram": "safeguard-routing",
+    "caption": "Fig. 1: Redirection as Anthropic describes it. Exact triggers are not public.",
+    "sources": [
+      { "label": "Anthropic: Introducing Claude Opus 5.6 and Claude Sonnet 5.6", "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" },
+      { "label": "The Next Web: launch coverage and safeguards", "url": "https://thenextweb.com/news/claude-opus-5-6-sonnet-5-6-anthropic-launch-safeguards" }
+    ]
+  },
+  "stories": [
+    {
+      "kicker": "Security",
+      "headline": "ServiceNow AI Platform flaw exploited before a fix; CISA sets a December 25 deadline",
+      "body": [
+        "CISA added a ServiceNow AI Platform flaw, CVE-2026-138442, to its Known Exploited Vulnerabilities catalog on December 22. Security press describes it as an unauthenticated sandbox escape caused by unsafe reflection, letting a remote attacker run code on an affected instance. Reported severity differs by source: 9.3 on CVSS 4.0 in some, 10.0 in the NVD according to one.",
+        "ServiceNow is reported to say it detected limited exploitation before a fix existed and notified affected customers directly. Reports say it has not said how many customers were hit or what attackers did. Hosted instances were patched by the vendor; self-hosted and partner-managed customers must upgrade themselves, and one report advises saving logs first.",
+        "Several outlets say federal civilian agencies must patch by December 25 under CISA's directive and do forensic triage. That deadline binds those agencies, not private companies, but it is a sensible target for everyone. Disclosure and patch dates vary between sources (December 16 or 17), so check ServiceNow's advisory rather than relying on our summary."
+      ],
+      "diagram": "unsafe-reflection",
+      "caption": "Fig. 2: The bug class, simplified.",
+      "sources": [
+        { "label": "CISA: Adds two known exploited vulnerabilities (Dec 22)", "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog" },
+        { "label": "SecurityWeek: CISA calls for urgent patching of ServiceNow flaw", "url": "https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/" }
+      ]
+    }
+  ],
+  "briefs": [
+    {
+      "text": "MCP in finance: ICE announced on December 17 a limited rollout of MCP connectors for its Encompass and MSP mortgage systems, so lenders and servicers can link data to AI tools. This is the company's own press release.",
+      "source": { "label": "ICE press release via StockTitan", "url": "https://www.stocktitan.net/news/ICE/ice-announces-controlled-release-of-model-context-protocol-allowing-pbcv7leyt92m.html" }
+    },
+    {
+      "text": "Community MCP: an independent developer published an MCP server for IT and security incident response (triage, runbooks, containment checklists) on December 23. A small project, listed for flavour rather than significance.",
+      "source": { "label": "AI Lounge: MCP Incident Runbook Server", "url": "https://ai.lounge.ai/p/shipped-mcp-incident-runbook-server-dec-23-2026" }
+    },
+    {
+      "text": "MCP specification and AAIF: we found no new spec change or foundation announcement in the last three days; the July 28 stateless revision is still the latest we know of.",
+      "source": { "label": "Model Context Protocol blog", "url": "https://blog.modelcontextprotocol.io/" }
+    },
+    {
+      "text": "Forward-deployed engineering: nothing new dated December found. Earlier items, such as AWS's $1 billion programme, remain the latest reference.",
+      "source": { "label": "AWS: forward-deployed AI engineers", "url": "https://www.aboutamazon.com/news/aws/aws-1-billion-forward-deployed-ai-engineers" }
+    }
+  ],
+  "glossary": [
+    { "term": "Unsafe reflection", "meaning": "A bug where outside input influences which code or class a program loads and runs, which can let attackers run their own code." },
+    { "term": "Sandbox escape", "meaning": "Breaking out of a restricted environment meant to contain untrusted code." },
+    { "term": "KEV catalog", "meaning": "CISA's list of vulnerabilities known to be exploited in real attacks." },
+    { "term": "Model redirection", "meaning": "Sending a request to a different, usually older, model than the one selected, as a safety measure." }
+  ],
+  "watch": [
+    "Independent tests of Opus 5.6 and Sonnet 5.6, and how often redirection triggers on legitimate work.",
+    "ServiceNow's own advisory detail on scope and attacker activity.",
+    "Whether the Christmas patch deadline is met and what forensic triage turns up."
+  ]
+}

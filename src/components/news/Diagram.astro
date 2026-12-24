@@ -238,6 +238,33 @@ const { name } = Astro.props;
   <text x="360" y="215" class="s" text-anchor="middle">Public beta in Things 3.26, per the article. Not yet checked against the vendor.</text>
 </svg>
 )}
+{name === 'safeguard-routing' && (
+<svg viewBox="0 0 720 230" role="img" aria-label="A request passes a safeguard check; most go to Opus 5.6 or Sonnet 5.6, while flagged requests in high-risk areas are redirected to an earlier model." class="dg">
+  <defs><marker id="ah10" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
+  <text x="20" y="26" class="h">How the safeguards work, per Anthropic</text>
+  <rect x="20" y="80" width="140" height="56" class="box"/><text x="90" y="103" class="t sm" text-anchor="middle">Your request</text><text x="90" y="121" class="t sm" text-anchor="middle">to the model</text>
+  <rect x="270" y="80" width="150" height="56" class="box hot"/><text x="345" y="103" class="t sm" text-anchor="middle">Safeguard</text><text x="345" y="121" class="t sm" text-anchor="middle">check</text>
+  <rect x="540" y="46" width="160" height="56" class="box"/><text x="620" y="69" class="t sm" text-anchor="middle">Opus 5.6 /</text><text x="620" y="87" class="t sm" text-anchor="middle">Sonnet 5.6</text>
+  <rect x="540" y="130" width="160" height="56" class="box"/><text x="620" y="153" class="t sm" text-anchor="middle">Earlier model</text><text x="620" y="171" class="t sm" text-anchor="middle">(flagged topics)</text>
+  <line x1="160" y1="108" x2="270" y2="108" class="ln" marker-end="url(#ah10)"/>
+  <line x1="420" y1="96" x2="540" y2="74" class="ln" marker-end="url(#ah10)"/>
+  <line x1="420" y1="120" x2="540" y2="158" class="ln dash" marker-end="url(#ah10)"/>
+  <text x="360" y="212" class="s" text-anchor="middle">Areas named: biology, cybersecurity, LLM pretraining research, cryptography.</text>
+</svg>
+)}
+{name === 'unsafe-reflection' && (
+<svg viewBox="0 0 720 230" role="img" aria-label="An unauthenticated request supplies input that steers which class the platform runs, escaping the script sandbox and running code on the instance." class="dg">
+  <defs><marker id="ah11" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
+  <text x="20" y="26" class="h">Unsafe reflection, in short</text>
+  <rect x="20" y="70" width="150" height="56" class="box"/><text x="95" y="93" class="t sm" text-anchor="middle">Remote request</text><text x="95" y="111" class="t sm" text-anchor="middle">no login needed</text>
+  <rect x="285" y="70" width="150" height="56" class="box"/><text x="360" y="93" class="t sm" text-anchor="middle">Input picks which</text><text x="360" y="111" class="t sm" text-anchor="middle">class gets used</text>
+  <rect x="550" y="70" width="150" height="56" class="box hot"/><text x="625" y="93" class="t sm" text-anchor="middle">Sandbox escaped,</text><text x="625" y="111" class="t sm" text-anchor="middle">code runs</text>
+  <line x1="170" y1="98" x2="285" y2="98" class="ln" marker-end="url(#ah11)"/>
+  <line x1="435" y1="98" x2="550" y2="98" class="ln" marker-end="url(#ah11)"/>
+  <text x="360" y="170" class="s" text-anchor="middle">Mechanism as described by news reports of the CVE record.</text>
+  <text x="360" y="190" class="s" text-anchor="middle">Hosted instances were patched by ServiceNow; self-hosted must upgrade.</text>
+</svg>
+)}
 <style>
   .dg { width: 100%; height: auto; display: block; color: #1a1a1a; font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
   .box { fill: #fbf7ec; stroke: #1a1a1a; stroke-width: 1.5; }
