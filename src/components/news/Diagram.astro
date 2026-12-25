@@ -265,6 +265,33 @@ const { name } = Astro.props;
   <text x="360" y="190" class="s" text-anchor="middle">Hosted instances were patched by ServiceNow; self-hosted must upgrade.</text>
 </svg>
 )}
+{name === 'voyager-gate' && (
+<svg viewBox="0 0 720 230" role="img" aria-label="An organisation applies to OpenAI's Voyager program, passes eligibility checks, and is then given access to GPT-Ada through Codex, the API or partner platforms; ordinary ChatGPT plans are not included." class="dg">
+  <defs><marker id="ah12" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
+  <text x="20" y="26" class="h">Gated access, per OpenAI</text>
+  <rect x="20" y="80" width="140" height="56" class="box"/><text x="90" y="103" class="t sm" text-anchor="middle">Organisation</text><text x="90" y="121" class="t sm" text-anchor="middle">applies</text>
+  <rect x="270" y="80" width="150" height="56" class="box hot"/><text x="345" y="103" class="t sm" text-anchor="middle">Voyager checks</text><text x="345" y="121" class="t sm" text-anchor="middle">and terms</text>
+  <rect x="540" y="46" width="160" height="56" class="box"/><text x="620" y="69" class="t sm" text-anchor="middle">GPT-Ada via Codex,</text><text x="620" y="87" class="t sm" text-anchor="middle">API, partners</text>
+  <rect x="540" y="130" width="160" height="56" class="box"/><text x="620" y="153" class="t sm" text-anchor="middle">Everyone else:</text><text x="620" y="171" class="t sm" text-anchor="middle">no access</text>
+  <line x1="160" y1="108" x2="270" y2="108" class="ln" marker-end="url(#ah12)"/>
+  <line x1="420" y1="96" x2="540" y2="74" class="ln" marker-end="url(#ah12)"/>
+  <line x1="420" y1="120" x2="540" y2="158" class="ln dash" marker-end="url(#ah12)"/>
+  <text x="360" y="212" class="s" text-anchor="middle">Not part of standard ChatGPT plans. Details from press coverage of the launch.</text>
+</svg>
+)}
+{name === 'service-agent-creds' && (
+<svg viewBox="0 0 720 230" role="img" aria-label="A user allowed to create custom training jobs picked a Google-provided image that was misconfigured; the job ran with the Vertex AI Service Agent's credentials instead of the chosen service account." class="dg">
+  <defs><marker id="ah13" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
+  <text x="20" y="26" class="h">Wrong identity at run time</text>
+  <rect x="20" y="70" width="150" height="56" class="box"/><text x="95" y="93" class="t sm" text-anchor="middle">User creates a</text><text x="95" y="111" class="t sm" text-anchor="middle">custom job</text>
+  <rect x="285" y="70" width="150" height="56" class="box"/><text x="360" y="93" class="t sm" text-anchor="middle">Misconfigured</text><text x="360" y="111" class="t sm" text-anchor="middle">Google image</text>
+  <rect x="550" y="70" width="150" height="56" class="box hot"/><text x="625" y="93" class="t sm" text-anchor="middle">Runs as Service</text><text x="625" y="111" class="t sm" text-anchor="middle">Agent, not caller</text>
+  <line x1="170" y1="98" x2="285" y2="98" class="ln" marker-end="url(#ah13)"/>
+  <line x1="435" y1="98" x2="550" y2="98" class="ln" marker-end="url(#ah13)"/>
+  <text x="360" y="170" class="s" text-anchor="middle">Simplified from the CVE record. Google says it fixed this server-side</text>
+  <text x="360" y="190" class="s" text-anchor="middle">on November 9, 2026, and that customers need not act.</text>
+</svg>
+)}
 <style>
   .dg { width: 100%; height: auto; display: block; color: #1a1a1a; font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
   .box { fill: #fbf7ec; stroke: #1a1a1a; stroke-width: 1.5; }
