@@ -1,0 +1,133 @@
+{
+  "edition": 10,
+  "date": "2026-12-26",
+  "title": "PaperCut Warns of AI-Built Attacks Ahead of Its Fix, and India Asks Who Answers for an Agent",
+  "tagline": "Your daily brief on agents, MCP and the people who ship them",
+  "lead": {
+    "kicker": "Security",
+    "headline": "PaperCut says AI-built attack chains are hitting its print servers, and the fix is not out yet",
+    "dek": "Internet-facing PaperCut NG and MF servers should be taken offline now; patched versions are due early on December 29 India time.",
+    "body": [
+      "Print management vendor PaperCut published an advance notice on December 24. It says it is aware of targeted exploitation of PaperCut NG and MF servers that can be reached from the internet, using attacks that are AI-generated, run in several steps and chain more than one vulnerability. It is holding back the CVE numbers until the patched release ships.",
+      "PaperCut says it was briefed by security intelligence groups and by Anthropic's security research lab. By its account, Anthropic's researchers noticed the malicious activity, used Claude to work out and reproduce likely exploits in their own lab, and passed the results to PaperCut through coordinated disclosure. PaperCut says it does not know who the attackers are.",
+      "Fixes are planned as versions 26.0.8 and 25.0.15 for 23:00 UTC on December 28, which is 04:30 on December 29 in India. Servers already on 26.0.7 or 25.0.14 need the update too. Version 24 and earlier will not get a backport.",
+      "Until then, PaperCut's advice is to remove public internet access and use a VPN if remote access is needed. It warns that a reverse proxy by itself is not protection. Also look for admin accounts you do not recognise, unexpected plugin files in the server's lib-ext folder, missing or edited logs, and unfamiliar outbound connections. If you suspect a break-in, the vendor advises securing backups, rebuilding the application server and following your incident process."
+    ],
+    "diagram": "papercut-window",
+    "caption": "Fig. 1: The gap between PaperCut's warning and its planned fix, with the steps it recommends.",
+    "sources": [
+      {
+        "label": "PaperCut: advance notice of the December 29 security update",
+        "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
+      },
+      {
+        "label": "The Hacker News: PaperCut warns of active exploitation",
+        "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html"
+      }
+    ]
+  },
+  "stories": [
+    {
+      "kicker": "Policy",
+      "headline": "India asks who is responsible when an AI agent pays, shares data or gives consent",
+      "body": [
+        "India's IT ministry, MeitY, released a draft consultation paper on AI regulation dated December 24. It is not a law or a decision. It asks whether existing laws are enough or whether India needs amendments, sector rules, a framework law, a full AI law, or a mix.",
+        "Agents get direct attention. One of its 26 questions asks how responsibility should be divided when an agent takes actions, reaches systems such as India's digital public infrastructure, shares data, makes transactions or gives consent. It asks whether safeguards should include agent identity, verifiable delegated authority, limited and revocable permissions, action logs, human approval for set actions and a way to suspend the agent.",
+        "The paper also says legal responsibility must stay traceable to whoever grants or uses that authority, and it argues against blanket liability for every harmful output. Comments are open until January 31, 2027, by email or on the MyGov portal. If you build agents that act for users, this list is a useful design checklist whatever the final rules say."
+      ],
+      "diagram": "agent-accountability",
+      "caption": "Fig. 2: The agent safeguards the paper asks about. They are questions, not requirements.",
+      "sources": [
+        {
+          "label": "MeitY: consultation paper (PDF)",
+          "url": "https://static.mygov.in/innovateindia/2026/12/24/mygov-10000000002087968705.pdf"
+        },
+        {
+          "label": "PPC Land: India asks who pays when an AI agent oversteps",
+          "url": "https://ppc.land/india-asks-who-pays-when-an-ai-agent-oversteps/"
+        }
+      ]
+    },
+    {
+      "kicker": "Tools",
+      "headline": "NVIDIA updates NOCA, its open computer-use agent, with a Codex harness",
+      "body": [
+        "NVIDIA's NOCA (NVIDIA Open Computer Agent) is an Apache-2.0 agent and command-line tool that works desktop, browser and terminal tasks on separate target machines. Version 0.0.2 is dated December 23 on GitHub, a week after 0.0.1. The release notes list a Codex harness, automatic model compatibility settings and incremental event polling. Codex users need to build a new local sandbox image.",
+        "The layout is worth studying. According to NVIDIA's documentation, the planning loop runs inside a sandbox on the operator's side, not in the command-line tool. The agent drives the target through separate HTTPS services for desktop, browser and terminal, each protected by a bearer token, while model traffic takes its own route through an inference router.",
+        "It is an early release. The documentation also notes that file access on the target uses that account's operating system permissions, so give it a disposable machine or a tightly limited account."
+      ],
+      "diagram": "noca-layout",
+      "caption": "Fig. 3: NOCA's parts, simplified from NVIDIA's documentation.",
+      "sources": [
+        {
+          "label": "GitHub: NVIDIA/NOCA releases",
+          "url": "https://github.com/NVIDIA/NOCA/releases"
+        },
+        {
+          "label": "NVIDIA docs: How NOCA works",
+          "url": "https://docs.nvidia.com/noca/docs/how-it-works"
+        }
+      ]
+    }
+  ],
+  "briefs": [
+    {
+      "text": "Cohere says it completed its business combination with Germany's Aleph Alpha on December 23 after regulatory approvals. The combined company operates under the Cohere name, and no deal value was given in the post.",
+      "source": {
+        "label": "Cohere: business combination complete",
+        "url": "https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination"
+      }
+    },
+    {
+      "text": "Forward-deployed engineering: TechNode reports that Baidu plans to train more than 10,000 forward-deployed engineers in 2027, announced alongside a new workplace assistant called Xiaoda. These are the company's own plans and figures.",
+      "source": {
+        "label": "TechNode: Baidu unveils proactive AI assistant",
+        "url": "https://technode.com/2026/12/25/baidu-unveils-proactive-ai-assistant-as-its-enterprise-agent-platform-reaches-7000-companies"
+      }
+    },
+    {
+      "text": "Open weights: Zhipu's GLM-5.4, a model of about 754 billion parameters, is now downloadable from Hugging Face. It uses a custom license, so read the terms before building on it.",
+      "source": {
+        "label": "Hugging Face: zai-org/GLM-5.4",
+        "url": "https://huggingface.co/zai-org/GLM-5.4"
+      }
+    },
+    {
+      "text": "Open weights: Ant Group's inclusionAI posted Ling-3.3-flash under the MIT license. The model card describes 560 billion total parameters with 25 billion active per token and a one-million-token context. Its benchmark claims are the vendor's.",
+      "source": {
+        "label": "Hugging Face: inclusionAI/Ling-3.3-flash",
+        "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+      }
+    },
+    {
+      "text": "MCP and A2A: we found no new MCP specification or A2A release today. The newest MCP blog post we saw is the December 17 Swift SDK note, and it is a holiday weekend.",
+      "source": {
+        "label": "Model Context Protocol blog",
+        "url": "https://blog.modelcontextprotocol.io/"
+      }
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Attack chain",
+      "meaning": "Several weaknesses used one after another, so that together they achieve what none could alone."
+    },
+    {
+      "term": "Indicator of compromise",
+      "meaning": "A sign, such as an unknown account or a strange file, suggesting a system may already have been broken into."
+    },
+    {
+      "term": "Delegated authority",
+      "meaning": "The permission a person or organisation gives an agent to act for them, ideally limited and revocable."
+    },
+    {
+      "term": "Harness",
+      "meaning": "The software around a model that runs its task loop and gives it tools."
+    }
+  ],
+  "watch": [
+    "Whether PaperCut ships 26.0.8 and 25.0.15 on time, and which CVEs it then discloses.",
+    "Feedback on India's consultation paper before the January 31, 2027 deadline.",
+    "Independent tests of Ling-3.3-flash and GLM-5.4."
+  ]
+}

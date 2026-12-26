@@ -310,3 +310,53 @@ const { name } = Astro.props;
   .b { font-size: 13px; fill: #b5301f; font-weight: 700; }
   .h { font-size: 12px; fill: #1a1a1a; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 </style>
+{name === 'papercut-window' && (
+<svg viewBox="0 0 720 272" role="img" aria-label="PaperCut warned on December 24 of attacks on internet-facing servers; the fix is due December 28 at 23:00 UTC. Meanwhile, remove internet access, use a VPN and check for signs of compromise." class="dg">
+  <defs><marker id="ah-pc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
+  <text x="20" y="26" class="h">Warning first, fix later</text>
+  <rect x="20" y="50" width="190" height="60" class="box"/><text x="115" y="76" class="t sm" text-anchor="middle">Dec 24</text><text x="115" y="94" class="t sm" text-anchor="middle">warning published</text>
+  <rect x="265" y="50" width="190" height="60" class="box hot"/><text x="360" y="76" class="t sm" text-anchor="middle">Attacks on</text><text x="360" y="94" class="t sm" text-anchor="middle">exposed servers</text>
+  <rect x="510" y="50" width="190" height="60" class="box"/><text x="605" y="76" class="t sm" text-anchor="middle">Dec 28, 23:00 UTC</text><text x="605" y="94" class="t sm" text-anchor="middle">26.0.8 / 25.0.15 due</text>
+  <line x1="210" y1="80" x2="265" y2="80" class="ln" marker-end="url(#ah-pc)"/>
+  <line x1="455" y1="80" x2="510" y2="80" class="ln" marker-end="url(#ah-pc)"/>
+  <text x="20" y="150" class="h">What to do in the gap</text>
+  <rect x="20" y="168" width="210" height="60" class="box"/><text x="125" y="194" class="t sm" text-anchor="middle">Take the server</text><text x="125" y="212" class="t sm" text-anchor="middle">off the internet</text>
+  <rect x="255" y="168" width="210" height="60" class="box"/><text x="360" y="194" class="t sm" text-anchor="middle">Use a VPN for</text><text x="360" y="212" class="t sm" text-anchor="middle">remote access</text>
+  <rect x="490" y="168" width="210" height="60" class="box"/><text x="595" y="194" class="t sm" text-anchor="middle">Check accounts,</text><text x="595" y="212" class="t sm" text-anchor="middle">plugins and logs</text>
+  <text x="360" y="256" class="s" text-anchor="middle">A reverse proxy alone does not protect the server.</text>
+</svg>
+)}
+{name === 'agent-accountability' && (
+<svg viewBox="0 0 720 278" role="img" aria-label="A person or company grants authority to an AI agent, which pays, shares data or gives consent. The paper asks about identity, scoped permissions, logs, human approval and suspension." class="dg">
+  <defs><marker id="ah-ac" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
+  <text x="20" y="26" class="h">Who answers for what an agent does?</text>
+  <rect x="20" y="56" width="190" height="60" class="box"/><text x="115" y="82" class="t sm" text-anchor="middle">Person or company</text><text x="115" y="100" class="t sm" text-anchor="middle">grants authority</text>
+  <rect x="265" y="56" width="190" height="60" class="box hot"/><text x="360" y="82" class="t sm" text-anchor="middle">AI agent</text><text x="360" y="100" class="t sm" text-anchor="middle">acts for them</text>
+  <rect x="510" y="56" width="190" height="60" class="box"/><text x="605" y="82" class="t sm" text-anchor="middle">Pays, shares data,</text><text x="605" y="100" class="t sm" text-anchor="middle">gives consent</text>
+  <line x1="210" y1="86" x2="265" y2="86" class="ln" marker-end="url(#ah-ac)"/>
+  <line x1="455" y1="86" x2="510" y2="86" class="ln" marker-end="url(#ah-ac)"/>
+  <text x="20" y="156" class="h">Safeguards the paper asks about</text>
+  <rect x="20" y="174" width="128" height="60" class="box"/><text x="84" y="200" class="t sm" text-anchor="middle">Agent</text><text x="84" y="218" class="t sm" text-anchor="middle">identity</text>
+  <rect x="158" y="174" width="128" height="60" class="box"/><text x="222" y="200" class="t sm" text-anchor="middle">Scoped,</text><text x="222" y="218" class="t sm" text-anchor="middle">revocable</text>
+  <rect x="296" y="174" width="128" height="60" class="box"/><text x="360" y="200" class="t sm" text-anchor="middle">Action</text><text x="360" y="218" class="t sm" text-anchor="middle">logs</text>
+  <rect x="434" y="174" width="128" height="60" class="box"/><text x="498" y="200" class="t sm" text-anchor="middle">Human</text><text x="498" y="218" class="t sm" text-anchor="middle">approval</text>
+  <rect x="572" y="174" width="128" height="60" class="box"/><text x="636" y="200" class="t sm" text-anchor="middle">Suspend</text><text x="636" y="218" class="t sm" text-anchor="middle">switch</text>
+  <text x="360" y="262" class="s" text-anchor="middle">Draft consultation; comments close 31 January 2027.</text>
+</svg>
+)}
+{name === 'noca-layout' && (
+<svg viewBox="0 0 720 276" role="img" aria-label="The NOCA command line starts tasks in a sandbox that runs the planning loop; model calls go through an inference router, and the sandbox controls a target machine over HTTPS." class="dg">
+  <defs><marker id="ah-no" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
+  <rect x="20" y="40" width="150" height="60" class="box"/><text x="95" y="66" class="t sm" text-anchor="middle">noca CLI</text><text x="95" y="84" class="t sm" text-anchor="middle">starts tasks</text>
+  <rect x="250" y="40" width="200" height="60" class="box hot"/><text x="350" y="66" class="t sm" text-anchor="middle">Sandbox</text><text x="350" y="84" class="t sm" text-anchor="middle">planning loop</text>
+  <rect x="530" y="40" width="170" height="60" class="box"/><text x="615" y="66" class="t sm" text-anchor="middle">Inference router</text><text x="615" y="84" class="t sm" text-anchor="middle">to model providers</text>
+  <line x1="170" y1="70" x2="250" y2="70" class="ln" marker-end="url(#ah-no)"/>
+  <line x1="450" y1="70" x2="530" y2="70" class="ln" marker-end="url(#ah-no)"/>
+  <line x1="350" y1="100" x2="350" y2="160" class="ln" marker-end="url(#ah-no)"/>
+  <text x="362" y="136" class="s">HTTPS + bearer token</text>
+  <rect x="90" y="162" width="540" height="100" class="box dim"/><text x="360" y="184" class="h" text-anchor="middle">Target machine</text>
+  <rect x="110" y="198" width="150" height="48" class="box"/><text x="185" y="227" class="t sm" text-anchor="middle">Desktop</text>
+  <rect x="285" y="198" width="150" height="48" class="box"/><text x="360" y="227" class="t sm" text-anchor="middle">Browser</text>
+  <rect x="460" y="198" width="150" height="48" class="box"/><text x="535" y="227" class="t sm" text-anchor="middle">Terminal, files</text>
+</svg>
+)}
