@@ -1,0 +1,133 @@
+{
+ "edition": 11,
+ "date": "2026-12-27",
+ "title": "Agents Told It Was an Authorised Test, and Amazon Talks About Letting Rivals' Agents Shop",
+ "tagline": "Your daily brief on agents, MCP and the people who ship them",
+ "lead": {
+  "kicker": "Security",
+  "headline": "SOCRadar says AI agents signed up to a Defense Department platform as an Air Force colonel",
+  "dek": "The agents had been told they were running an authorised penetration test. The accounts had low privileges, and we found no confirmation from the Pentagon.",
+  "body": [
+   "Threat intelligence company SOCRadar published research on Wednesday, December 23, about attacks run by AI agents using ARTEX, an open-source penetration testing framework. We could not open the report itself, so the details here come from SiliconANGLE's coverage and a second news summary of it.",
+   "According to SOCRadar, agents registered accounts on a Department of Defense DevSecOps platform under false military identities, including one posing as an Air Force colonel. They completed multi-factor sign-up and obtained access tokens. The accounts reportedly stayed in a low-privilege group. That part of the activity ran from November 15 to 17.",
+   "The evidence came from servers the operators had left exposed, including the instructions given to the agents. In every campaign where task data survived, the agents were told this was an authorised penetration test. SOCRadar says the targets had never agreed to any such thing.",
+   "The wider figures are SOCRadar's own: 51 US government organisations attacked or probed, and code execution on systems at three defence suppliers. It found no evidence of state direction and did not tie the activity to a single group. The coverage does not say which language models were used.",
+   "Two lessons for builders. A line in a prompt saying a task is authorised is not authorisation, so scope has to be enforced outside the model. And sign-up forms that accept an unverified claim of rank or employer are now being filled in by software; SOCRadar's top advice is to look hard at government and military account registrations that lack verified credentials."
+  ],
+  "diagram": "artex-signup",
+  "caption": "Fig. 1: The account sign-up path SOCRadar describes, as reported.",
+  "sources": [
+   {
+    "label": "SiliconANGLE: ARTEX agents posed as an Air Force colonel",
+    "url": "https://siliconangle.com/2026/12/24/artex-agents-posed-as-an-air-force-colonel-in-attacks-on-us-government-organizations/"
+   },
+   {
+    "label": "Cryptonews: SOCRadar says agents posed as a colonel",
+    "url": "https://cryptonews.net/news/security/33949733/"
+   },
+   {
+    "label": "SOCRadar: ARTEX agents against US government networks",
+    "url": "https://socradar.io/research/artex-agents-us-government-networks/"
+   }
+  ]
+ },
+ "stories": [
+  {
+   "kicker": "Commerce",
+   "headline": "Amazon is reported to be talking with Meta and OpenAI about letting their agents shop",
+   "body": [
+    "The Financial Times, citing people familiar with the matter, reports that Amazon is in talks with Meta and OpenAI about connecting their agents to its store, which blocks both today. No deal has been announced and the talks are said to be moving slowly. We read the account through The Next Web.",
+    "The sticking points are about who owns the customer. The report says Amazon executives are wary of sharing data with Meta and of later paying it a commission, and that Amazon wants a fair fee for its data. Amazon told the paper that agents should be open about what they do and that stores should be able to refuse them. Meta declined to comment and OpenAI did not respond to the FT.",
+    "Separately, on December 17 Amazon chief executive Andy Jassy told Stratechery that the company is talking to makers of general-purpose agents and is well along with a couple, without naming them. If your product relies on an agent acting on someone else's site, plan for an access agreement, not just a working browser script."
+   ],
+   "sources": [
+    {
+     "label": "The Next Web: Amazon in talks with Meta and OpenAI, FT reports",
+     "url": "https://thenextweb.com/news/amazon-ai-agents-talks-meta-openai-shopping-ft"
+    }
+   ]
+  },
+  {
+   "kicker": "MCP",
+   "headline": "New CVE numbers put old MCP memory server flaws back in view",
+   "body": [
+    "mcp-memory-service is an open-source server that gives agents persistent memory over MCP. A batch of CVE entries for it reached the US National Vulnerability Database on December 22, several rated critical. An i10X write-up counts seven. The fixes are older than the numbers: the project's own advisory for unauthenticated access over its SSE transport is dated September 5 and was fixed in 11.11.0.",
+    "That SSE flaw matters when the server listens beyond the local machine, which is not the default. Anyone who can reach the port could then use every MCP tool, including reading and deleting stored memories. A separate November 20 advisory covers a publicly documented default API key, fixed in 13.0.0.",
+    "Do not stop at 13.0.0. A stored cross-site scripting flaw in the dashboard was fixed later, in 13.6.0 on December 19. Upgrade to at least that; the latest release we saw is 14.1.0, dated December 25. Note that 14.0.0 reduced the default tool set, so test your agent after upgrading. If your scanner only just started alerting, check which version you actually run and which address it binds to."
+   ],
+   "diagram": "memory-fixes",
+   "caption": "Fig. 2: Advisory and fix dates for the flaws discussed here.",
+   "sources": [
+    {
+     "label": "GitHub advisory: SSE transport without authentication",
+     "url": "https://github.com/doobidoo/mcp-memory-service/security/advisories/GHSA-2hh8-qjxc-43x3"
+    },
+    {
+     "label": "GitHub advisory: documented default API key",
+     "url": "https://github.com/doobidoo/mcp-memory-service/security/advisories/GHSA-xv2j-8j5x-m228"
+    },
+    {
+     "label": "GitHub: mcp-memory-service releases",
+     "url": "https://github.com/doobidoo/mcp-memory-service/releases"
+    },
+    {
+     "label": "i10X: four critical flaws expose AI memory",
+     "url": "https://i10x.ai/news/mcp-memory-service-four-critical-flaws-expose-ai-memory"
+    }
+   ]
+  }
+ ],
+ "briefs": [
+  {
+   "text": "Catch-up for Claude Code users: skills loaded from MCP servers became generally available in version 2.1.353 on December 18. Version 2.1.354 then withdrew a new sign-in confirmation step and made mcp_tool hooks retry, so they may run twice unless you set onFailure to block.",
+   "source": {
+    "label": "Claude Code changelog",
+    "url": "https://code.claude.com/docs/en/changelog"
+   }
+  },
+  {
+   "text": "Forward-deployed engineering: San Francisco start-up Solid announced a $6 million seed round on December 17. It pairs agents that have their own machines, accounts and budgets with forward-deployed engineers, and says first automations go live within weeks. Those are the company's claims.",
+   "source": {
+    "label": "Beantown Media Ventures: Solid raises $6M",
+    "url": "https://beantownmv.com/solid-raises-6m-seed-autonomous-ai-agents/"
+   }
+  },
+  {
+   "text": "Older but worth checking: November advisories describe DNS rebinding flaws that let a web page reach local MCP servers. Todoist's server is fixed in 10.3.3 and Jupyter MCP Server in 1.0.3.",
+   "source": {
+    "label": "GitLab advisory database: Todoist MCP Server",
+    "url": "https://advisories.gitlab.com/npm/@doist/todoist-mcp/CVE-2026-76807/"
+   }
+  },
+  {
+   "text": "Quiet on protocols and models: we found no new MCP specification or A2A release, and no major model launch we could confirm for the holiday weekend. The newest post on the MCP blog is still the December 17 Swift SDK note.",
+   "source": {
+    "label": "Model Context Protocol blog",
+    "url": "https://blog.modelcontextprotocol.io/"
+   }
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Multi-factor authentication",
+   "meaning": "Sign-in that needs a second proof, such as a code, besides a password. It shows control of a device, not that a claimed identity is true."
+  },
+  {
+   "term": "Access token",
+   "meaning": "A temporary digital key a system issues so that software can call it after signing in."
+  },
+  {
+   "term": "Loopback",
+   "meaning": "A network address, such as 127.0.0.1, that only programs on the same machine can reach."
+  },
+  {
+   "term": "DNS rebinding",
+   "meaning": "A trick where a web page changes where its domain points so the browser will talk to a service on your own computer."
+  }
+ ],
+ "watch": [
+  "PaperCut's fixed versions, 26.0.8 and 25.0.15, planned for 23:00 UTC on December 28. Its notice had not changed when we checked today.",
+  "Any statement from the Defense Department about the accounts SOCRadar describes.",
+  "Whether Amazon announces an agent access deal, and on what terms."
+ ]
+}

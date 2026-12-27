@@ -360,3 +360,33 @@ const { name } = Astro.props;
   <rect x="460" y="198" width="150" height="48" class="box"/><text x="535" y="227" class="t sm" text-anchor="middle">Terminal, files</text>
 </svg>
 )}
+{name === 'artex-signup' && (
+<svg viewBox="0 0 720 250" role="img" aria-label="Operators tell an agent it is running an authorised test; the agent registers with a false identity, completes multi-factor sign-up and receives a token for a low-privilege account." class="dg">
+  <defs><marker id="ah-ax" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
+  <text x="20" y="28" class="h">Sign-up path, as SOCRadar describes it</text>
+  <rect x="10" y="60" width="130" height="66" class="box"/><text x="75" y="88" class="t sm" text-anchor="middle">Operator says</text><text x="75" y="108" class="t sm" text-anchor="middle">"authorised test"</text>
+  <rect x="155" y="60" width="125" height="66" class="box hot"/><text x="217" y="88" class="t sm" text-anchor="middle">AI agent</text><text x="217" y="108" class="t sm" text-anchor="middle">(ARTEX)</text>
+  <rect x="295" y="60" width="130" height="66" class="box"/><text x="360" y="88" class="t sm" text-anchor="middle">Registers with</text><text x="360" y="108" class="t sm" text-anchor="middle">false identity</text>
+  <rect x="440" y="60" width="125" height="66" class="box"/><text x="502" y="88" class="t sm" text-anchor="middle">Completes</text><text x="502" y="108" class="t sm" text-anchor="middle">MFA sign-up</text>
+  <rect x="580" y="60" width="130" height="66" class="box hot"/><text x="645" y="88" class="t sm" text-anchor="middle">Token, low</text><text x="645" y="108" class="t sm" text-anchor="middle">privilege</text>
+  <line x1="140" y1="93" x2="155" y2="93" class="ln" marker-end="url(#ah-ax)"/>
+  <line x1="280" y1="93" x2="295" y2="93" class="ln" marker-end="url(#ah-ax)"/>
+  <line x1="425" y1="93" x2="440" y2="93" class="ln" marker-end="url(#ah-ax)"/>
+  <line x1="565" y1="93" x2="580" y2="93" class="ln" marker-end="url(#ah-ax)"/>
+  <text x="20" y="178" class="s">Where to stop it: verify who is signing up, not only that they can receive a code.</text>
+  <text x="20" y="204" class="s">A claim of authorisation inside a prompt grants nothing on the target system.</text>
+</svg>
+)}
+{name === 'memory-fixes' && (
+<svg viewBox="0 0 720 240" role="img" aria-label="Timeline: SSE authentication advisory on 5 September, default key advisory on 20 November, dashboard fix on 19 December, CVE entries on 22 December." class="dg">
+  <text x="20" y="26" class="h">mcp-memory-service: fixes came before the CVE entries (2026)</text>
+  <line x1="40" y1="100" x2="680" y2="100" class="ln"/>
+  <circle cx="90" cy="100" r="7" class="box hot"/><circle cx="270" cy="100" r="7" class="box hot"/><circle cx="450" cy="100" r="7" class="box hot"/><circle cx="630" cy="100" r="7" class="box"/>
+  <text x="90" y="72" class="b" text-anchor="middle">5 Sep</text><text x="270" y="72" class="b" text-anchor="middle">20 Nov</text><text x="450" y="72" class="b" text-anchor="middle">19 Dec</text><text x="630" y="72" class="b" text-anchor="middle">22 Dec</text>
+  <rect x="15" y="130" width="150" height="66" class="box"/><text x="90" y="158" class="t sm" text-anchor="middle">SSE auth gap</text><text x="90" y="178" class="t sm" text-anchor="middle">fix: 11.11.0</text>
+  <rect x="195" y="130" width="150" height="66" class="box"/><text x="270" y="158" class="t sm" text-anchor="middle">Default API key</text><text x="270" y="178" class="t sm" text-anchor="middle">fix: 13.0.0</text>
+  <rect x="375" y="130" width="150" height="66" class="box hot"/><text x="450" y="158" class="t sm" text-anchor="middle">Dashboard XSS</text><text x="450" y="178" class="t sm" text-anchor="middle">fix: 13.6.0</text>
+  <rect x="555" y="130" width="150" height="66" class="box dim"/><text x="630" y="158" class="t sm" text-anchor="middle">CVE entries</text><text x="630" y="178" class="t sm" text-anchor="middle">reach NVD</text>
+  <text x="20" y="224" class="s">Spacing is not to scale.</text>
+</svg>
+)}
