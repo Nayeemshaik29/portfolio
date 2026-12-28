@@ -390,3 +390,32 @@ const { name } = Astro.props;
   <text x="20" y="224" class="s">Spacing is not to scale.</text>
 </svg>
 )}
+{name === 'jupyter-fixes' && (
+<svg viewBox="0 0 720 240" role="img" aria-label="Release ladder: 2.1.3 closed the Host header bypass, 2.2.6 turned the connect tool off by default, 2.2.7 fixed the notebook path flaw and, by our reading, requires a token for connect and stop." class="dg">
+  <text x="20" y="26" class="h">Jupyter MCP Server: what each release closed</text>
+  <line x1="40" y1="100" x2="680" y2="100" class="ln"/>
+  <circle cx="90" cy="100" r="7" class="box"/><circle cx="270" cy="100" r="7" class="box"/><circle cx="450" cy="100" r="7" class="box hot"/><circle cx="630" cy="100" r="7" class="box dim"/>
+  <text x="90" y="72" class="b" text-anchor="middle">2.1.3</text><text x="270" y="72" class="b" text-anchor="middle">2.2.6</text><text x="450" y="72" class="b" text-anchor="middle">2.2.7</text><text x="630" y="72" class="b" text-anchor="middle">2.3.2</text>
+  <rect x="15" y="130" width="150" height="66" class="box"/><text x="90" y="158" class="t sm" text-anchor="middle">Host header</text><text x="90" y="178" class="t sm" text-anchor="middle">bypass closed</text>
+  <rect x="195" y="130" width="150" height="66" class="box"/><text x="270" y="158" class="t sm" text-anchor="middle">Connect tool off</text><text x="270" y="178" class="t sm" text-anchor="middle">by default</text>
+  <rect x="375" y="130" width="150" height="66" class="box hot"/><text x="450" y="158" class="t sm" text-anchor="middle">Path flaw fixed;</text><text x="450" y="178" class="t sm" text-anchor="middle">token needed*</text>
+  <rect x="555" y="130" width="150" height="66" class="box dim"/><text x="630" y="158" class="t sm" text-anchor="middle">Latest release</text><text x="630" y="178" class="t sm" text-anchor="middle">we saw</text>
+  <text x="20" y="224" class="s">* For the connect and stop routes. Our reading of the code. Spacing is not to scale.</text>
+</svg>
+)}
+{name === 'muse-review' && (
+<svg viewBox="0 0 720 240" role="img" aria-label="A message from another person's agent goes to a reading agent, which can only propose a reply; a separate AI reviewer checks it against your sharing rules before it is sent." class="dg">
+  <defs><marker id="ah-mu" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
+  <text x="20" y="28" class="h">Replying to another person's agent</text>
+  <rect x="10" y="60" width="150" height="66" class="box"/><text x="85" y="88" class="t sm" text-anchor="middle">Their Muse</text><text x="85" y="108" class="t sm" text-anchor="middle">sends a message</text>
+  <rect x="200" y="60" width="140" height="66" class="box hot"/><text x="270" y="88" class="t sm" text-anchor="middle">Your reader</text><text x="270" y="108" class="t sm" text-anchor="middle">proposes reply</text>
+  <rect x="380" y="60" width="140" height="66" class="box"/><text x="450" y="88" class="t sm" text-anchor="middle">AI reviewer</text><text x="450" y="108" class="t sm" text-anchor="middle">checks reply</text>
+  <rect x="560" y="60" width="150" height="66" class="box"/><text x="635" y="88" class="t sm" text-anchor="middle">Approved reply</text><text x="635" y="108" class="t sm" text-anchor="middle">is sent</text>
+  <rect x="380" y="150" width="140" height="66" class="box dim"/><text x="450" y="178" class="t sm" text-anchor="middle">Your sharing</text><text x="450" y="198" class="t sm" text-anchor="middle">rules</text>
+  <line x1="160" y1="93" x2="200" y2="93" class="ln" marker-end="url(#ah-mu)"/>
+  <line x1="340" y1="93" x2="380" y2="93" class="ln" marker-end="url(#ah-mu)"/>
+  <line x1="520" y1="93" x2="560" y2="93" class="ln" marker-end="url(#ah-mu)"/>
+  <line x1="450" y1="150" x2="450" y2="126" class="ln" marker-end="url(#ah-mu)"/>
+  <text x="20" y="182" class="s">Treat incoming text as untrusted.</text>
+</svg>
+)}

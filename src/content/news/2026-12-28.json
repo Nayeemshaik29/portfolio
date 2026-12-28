@@ -1,0 +1,145 @@
+{
+ "edition": 12,
+ "date": "2026-12-28",
+ "title": "Check Your Jupyter MCP Server Version, and Gemini Draws a Line at Breaking Encryption",
+ "tagline": "Your daily brief on agents, MCP and the people who ship them",
+ "lead": {
+  "kicker": "MCP security",
+  "headline": "A new Jupyter MCP Server CVE points to 2.2.6, but you should go at least one release further",
+  "dek": "CVE-2026-160650 was published today. A later flaw was fixed in 2.2.7, and this corrects the version we gave yesterday.",
+  "body": [
+   "Jupyter MCP Server lets an agent read, edit and run Jupyter notebooks. A CVE entry published today, December 28, says versions from 0.22.1 up to but not including 2.2.6 expose a tool called connect_to_jupyter without an authorisation check. Anyone able to call the server's tools could point it at a different Jupyter server, so that code and notebook traffic goes there instead.",
+   "The entry is new but the problem is not. The project's own advisory and the 2.2.6 release both date from November 17. In the 2.2.6 source we checked, the tool is off by default and has to be switched on with the jupyter.connect capability. The project rates its advisory critical; the CVE entry scores it 7.1, or high.",
+   "Stopping at 2.2.6 is not enough. An advisory published on December 26 says that when the server runs as a Jupyter extension, an absolute notebook path could slip past the check and let cell tools read, rewrite or run notebooks outside the server's root folder. It is rated medium and fixed in 2.2.7.",
+   "A third issue, rated high and published on December 16, concerns servers behind a local proxy or tunnel, where every remote visitor looks local. That advisory lists no patched version. Our own reading of the code is that from 2.2.7 the connect and stop routes are refused unless the server has an access token. Treat that as our reading, not the project's statement. The newest release we saw is 2.3.2, from December 27.",
+   "Correction: yesterday's edition said the DNS rebinding flaw in this server was fixed in 1.0.3. A later advisory showed that fix could be bypassed with a forged Host header, and the bypass was closed in 2.1.3. Upgrade to 2.2.7 or later, start the server with a token, and leave jupyter.connect off unless you need it."
+  ],
+  "diagram": "jupyter-fixes",
+  "caption": "Fig. 1: Which release closed which problem, and why 2.2.7 is the minimum we suggest.",
+  "sources": [
+   {
+    "label": "NVD: CVE-2026-160650",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160650"
+   },
+   {
+    "label": "GitHub advisory: connect_to_jupyter bypass",
+    "url": "https://github.com/datalayer/jupyter-mcp-server/security/advisories/GHSA-rvjm-7hvp-f868"
+   },
+   {
+    "label": "GitHub advisory: notebook path outside the root folder",
+    "url": "https://github.com/datalayer/jupyter-mcp-server/security/advisories/GHSA-wm9g-55r6-qgxx"
+   },
+   {
+    "label": "GitHub advisory: loopback trust behind a proxy",
+    "url": "https://github.com/datalayer/jupyter-mcp-server/security/advisories/GHSA-7mw6-qj8c-mjw2"
+   },
+   {
+    "label": "GitHub advisory: Host header bypass of the 1.0.3 fix",
+    "url": "https://github.com/datalayer/jupyter-mcp-server/security/advisories/GHSA-f8rf-rcrx-h6r9"
+   },
+   {
+    "label": "Source code at 2.2.7: route checks",
+    "url": "https://github.com/datalayer/jupyter-mcp-server/blob/v2.2.7/jupyter_mcp_server/server.py"
+   },
+   {
+    "label": "GitHub: releases",
+    "url": "https://github.com/datalayer/jupyter-mcp-server/releases"
+   }
+  ]
+ },
+ "stories": [
+  {
+   "kicker": "AI safety",
+   "headline": "Google says Gemini will now refuse help with breaking widely used encryption",
+   "body": [
+    "In a post dated December 27, Google DeepMind says it has started rolling out safeguards on its latest Gemini models, which it names as Carbon and Neon, to stop them being used to break widely used cryptography. It also says it will update its Generative AI Prohibited Use Policy to spell this out.",
+    "Google's reasoning is that AI and quantum computers are making attacks on some common schemes more realistic. It points to a December 2 advisory from US agencies urging a faster move to post-quantum encryption.",
+    "Google says defensive work carries on: porting code to post-quantum cryptography, using cryptographic libraries, security reviews, textbook study and mathematical proofs. It also admits that guardrails like this can sometimes refuse things they should not. If your product sends cryptography questions to Gemini, run your own test prompts again."
+   ],
+   "sources": [
+    {
+     "label": "Google DeepMind: cryptanalysis safeguards for Gemini",
+     "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+    }
+   ]
+  },
+  {
+   "kicker": "Agents",
+   "headline": "Catch-up: Meta lets one person's Muse agent talk to another's",
+   "body": [
+    "We had not yet covered this one. On December 21, Meta announced Muse Network, which connects your Muse agent to the agents of people you choose, so they can compare calendars, pass on information and handle follow-ups.",
+    "The design choice worth studying is how Meta handles hostile input. As Clash Report describes it, the agent that reads an incoming message can only propose a reply, and a separate AI reviewer checks that reply against your sharing rules. Meta also says messages travel encrypted between the agents' virtual machines and that its backend cannot read them. We found no independent test of those claims.",
+    "Meta itself says that, without extra safeguards, every such conversation would combine private data, untrusted content and a way to send data out, which is what makes prompt injection dangerous. It also said to assume the other side might try to mislead your agent and could sometimes succeed. Anyone building agent-to-agent features should plan on the same basis."
+   ],
+   "diagram": "muse-review",
+   "caption": "Fig. 2: The reply path Meta describes, as reported.",
+   "sources": [
+    {
+     "label": "Clash Report: Meta launches Muse Network",
+     "url": "https://clashreport.com/world/articles/meta-launches-muse-network-letting-ai-agents-plan-with-each-other-7hb30j4ffdr"
+    },
+    {
+     "label": "Business Standard: how Muse Network works",
+     "url": "https://www.business-standard.com/technology/tech-news/meta-s-muse-network-lets-ai-agents-coordinate-plans-and-tasks-for-users-126122200514_1.html"
+    }
+   ]
+  }
+ ],
+ "briefs": [
+  {
+   "text": "PaperCut: fixed versions 26.0.8 and 25.0.15 are due at 23:00 UTC today, December 28 (December 29 in eastern Australia). They had not arrived when we checked this morning. The company advises considering whether to take internet-facing servers offline until then.",
+   "source": {
+    "label": "PaperCut: advance notice of the security update",
+    "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
+   }
+  },
+  {
+   "text": "Research: Epoch AI estimates that since January 2024, the best open-weight models small enough for a 48GB MacBook Pro have taken 11.2 months on average to match the frontier on its capability index.",
+   "source": {
+    "label": "Epoch AI: laptop-sized open models",
+    "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+   }
+  },
+  {
+   "text": "Policy catch-up: the TRACE Act, a bipartisan US House bill introduced on December 9, would make platforms such as Hugging Face and GitHub register people who upload or download certain AI models and tools originating from foreign entities of concern. It is a proposal, not law.",
+   "source": {
+    "label": "Biometric Update: ID checks for some model downloads",
+    "url": "https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models"
+   }
+  },
+  {
+   "text": "Quiet on protocols: we saw no new MCP specification or A2A release. The newest post on the MCP blog is still the December 17 Swift SDK note. We also found no notable new forward-deployed engineering announcement over the weekend.",
+   "source": {
+    "label": "Model Context Protocol blog",
+    "url": "https://blog.modelcontextprotocol.io/"
+   }
+  }
+ ],
+ "glossary": [
+  {
+   "term": "CVE",
+   "meaning": "A public ID number for a specific security flaw. The number can arrive well after the fix."
+  },
+  {
+   "term": "Reverse proxy",
+   "meaning": "A server that sits in front of another and forwards requests to it. The app behind may see every visitor as coming from the proxy's address."
+  },
+  {
+   "term": "Path traversal",
+   "meaning": "Tricking a program into opening files outside the folder it is meant to stay in."
+  },
+  {
+   "term": "Cryptanalysis",
+   "meaning": "The study of how to break codes and encryption."
+  },
+  {
+   "term": "Post-quantum cryptography",
+   "meaning": "Encryption designed to stay secure even against quantum computers."
+  }
+ ],
+ "watch": [
+  "PaperCut's 26.0.8 and 25.0.15 releases tonight, and the CVE details it plans to publish with them.",
+  "Whether the Jupyter MCP Server advisories are updated with patched versions where none is listed.",
+  "Google's updated Prohibited Use Policy, and whether users report refusals on defensive work."
+ ]
+}
