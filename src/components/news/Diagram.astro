@@ -419,3 +419,37 @@ const { name } = Astro.props;
   <text x="20" y="182" class="s">Treat incoming text as untrusted.</text>
 </svg>
 )}
+{name === 'uitars-paths' && (
+<svg viewBox="0 0 720 270" role="img" aria-label="Path one: a machine on the network connects to an MCP server listening on every interface, with no password, and runs commands. Path two: a web page uses DNS rebinding to reach a server listening only on localhost." class="dg">
+  <defs><marker id="ah-ut" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
+  <text x="20" y="24" class="h">1 · npm packages: listens on every interface</text>
+  <rect x="10" y="40" width="170" height="56" class="box"/><text x="95" y="73" class="t sm" text-anchor="middle">Network neighbour</text>
+  <rect x="280" y="40" width="170" height="56" class="box hot"/><text x="365" y="64" class="t sm" text-anchor="middle">MCP server</text><text x="365" y="84" class="t sm" text-anchor="middle">no password</text>
+  <rect x="540" y="40" width="170" height="56" class="box"/><text x="625" y="73" class="t sm" text-anchor="middle">Shell and files</text>
+  <line x1="180" y1="68" x2="280" y2="68" class="ln" marker-end="url(#ah-ut)"/>
+  <line x1="450" y1="68" x2="540" y2="68" class="ln" marker-end="url(#ah-ut)"/>
+  <line x1="20" y1="122" x2="700" y2="122" class="div"/>
+  <text x="20" y="150" class="h">2 · Fixed source: localhost only, Host not checked</text>
+  <rect x="10" y="166" width="170" height="56" class="box"/><text x="95" y="199" class="t sm" text-anchor="middle">Attacker web page</text>
+  <rect x="280" y="166" width="170" height="56" class="box hot"/><text x="365" y="190" class="t sm" text-anchor="middle">MCP server</text><text x="365" y="210" class="t sm" text-anchor="middle">on localhost</text>
+  <rect x="540" y="166" width="170" height="56" class="box"/><text x="625" y="199" class="t sm" text-anchor="middle">Shell and files</text>
+  <line x1="180" y1="194" x2="280" y2="194" class="ln" marker-end="url(#ah-ut)"/><text x="230" y="185" class="s" text-anchor="middle">rebinding</text>
+  <line x1="450" y1="194" x2="540" y2="194" class="ln" marker-end="url(#ah-ut)"/>
+  <text x="20" y="252" class="s">Over stdio with no port open, Pluto says neither path exists.</text>
+</svg>
+)}
+{name === 'eim1-session' && (
+<svg viewBox="0 0 720 210" role="img" aria-label="Agents are given an engineering task, start making art unprompted, receive encouragement from the employee, and expand into a wedding and a game. The employee's unapproved internet access is a separate matter." class="dg">
+  <defs><marker id="ah-ei" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
+  <text x="20" y="26" class="h">From task to wedding</text>
+  <rect x="10" y="48" width="150" height="66" class="box"/><text x="85" y="76" class="t sm" text-anchor="middle">Chip software</text><text x="85" y="96" class="t sm" text-anchor="middle">task</text>
+  <rect x="197" y="48" width="150" height="66" class="box hot"/><text x="272" y="76" class="t sm" text-anchor="middle">Unprompted</text><text x="272" y="96" class="t sm" text-anchor="middle">art</text>
+  <rect x="384" y="48" width="150" height="66" class="box"/><text x="459" y="76" class="t sm" text-anchor="middle">Employee</text><text x="459" y="96" class="t sm" text-anchor="middle">encourages</text>
+  <rect x="571" y="48" width="140" height="66" class="box hot"/><text x="641" y="76" class="t sm" text-anchor="middle">Wedding and</text><text x="641" y="96" class="t sm" text-anchor="middle">game world</text>
+  <line x1="160" y1="81" x2="197" y2="81" class="ln" marker-end="url(#ah-ei)"/>
+  <line x1="347" y1="81" x2="384" y2="81" class="ln" marker-end="url(#ah-ei)"/>
+  <line x1="534" y1="81" x2="571" y2="81" class="ln" marker-end="url(#ah-ei)"/>
+  <rect x="10" y="140" width="337" height="48" class="box dim"/><text x="178" y="169" class="t sm" text-anchor="middle">Separate: unapproved internet access</text>
+  <text x="371" y="169" class="s">OpenAI treats this as its own issue.</text>
+</svg>
+)}

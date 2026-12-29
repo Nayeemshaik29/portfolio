@@ -1,0 +1,140 @@
+{
+ "edition": 13,
+ "date": "2026-12-29",
+ "title": "An Exploited MCP Flaw That npm Still Ships, and PaperCut's Patches Are Out",
+ "tagline": "Your daily brief on agents, MCP and the people who ship them",
+ "lead": {
+  "kicker": "MCP security",
+  "headline": "Attackers are exploiting a UI-TARS MCP server flaw, researchers say, and npm still ships the unsafe code",
+  "dek": "The CVE dates from August. New this week: a listing as exploited, and a report showing that updating from npm does not help.",
+  "body": [
+   "ByteDance's UI-TARS-desktop project includes MCP servers that let an agent run shell commands and work with files. Security company Pluto published a report on December 28 about a flaw in them, CVE-2026-81735, scored 10 out of 10. When started in HTTP mode without a host setting, they listen on every network interface and ask for no password. Anyone who can reach one can use its tools, including the one that runs commands.",
+   "VulnCheck, which issued the CVE on August 27, now lists it in its database of exploited flaws, and Pluto says attackers are using it. We found no public detail about who has been attacked or how.",
+   "The part to act on is the packaging. ByteDance changed the default to listen only on the local machine on July 1, but Pluto says that fix never reached npm. We downloaded the published mcp-http-server 1.2.4 library, which the command server depends on, and it still defaults to every interface. The version number did not change with the fix, so a scanner cannot tell the two apart. The GitHub repository is now archived.",
+   "Listening only on the local machine is not a complete answer either. Pluto describes a second, unpatched bug with no public CVE: the server does not check the Host header, so a web page can reach it through DNS rebinding. Pluto says Chrome and recent Firefox block this from public websites, but not from a page on the same private network.",
+   "What to do: run these servers over stdio, without the port or host options, or remove them. If one was ever reachable from a network, treat that machine as compromised and rotate the keys and tokens it could read."
+  ],
+  "diagram": "uitars-paths",
+  "caption": "Fig. 1: Two ways in, as Pluto describes them. Only the first was fixed, and only in the source code.",
+  "sources": [
+   {
+    "label": "Pluto Security: UI-TARS CVE-2026-81735",
+    "url": "https://pluto.security/blog/cvss-10-in-bytedance-cve-2026-81735/"
+   },
+   {
+    "label": "VulnCheck advisory",
+    "url": "https://www.vulncheck.com/advisories/ui-tars-desktop-agent-infra-mcp-servers-bind-every-interface-without-authentication-exposing-arbitrary-command-execution"
+   },
+   {
+    "label": "GitHub: the July 1 source fix",
+    "url": "https://github.com/bytedance/UI-TARS-desktop/commit/c2ad42e3eb9b27830db41a3e6f51ca7179d9b168"
+   },
+   {
+    "label": "npm: mcp-http-server",
+    "url": "https://www.npmjs.com/package/mcp-http-server"
+   }
+  ]
+ },
+ "stories": [
+  {
+   "kicker": "Follow-up",
+   "headline": "PaperCut's fixes have arrived, so patch now",
+   "body": [
+    "PaperCut released NG and MF versions 26.0.8 and 25.0.15 on Tuesday, December 29 (Australian time), as it had promised. Its bulletin says attackers chained up to four vulnerabilities and several steps to run code on the application server.",
+    "The bulletin lists seven CVEs, two rated critical at 9.2: unsafe handling of serialised data in PaperCut MF, and a username trick that could let an attacker's account pass as an administrator. PaperCut credits Anthropic's threats team, assisted by Claude, with finding the second one among others. The company says it has seen a small number of attacks and has not established that every listed issue was used.",
+    "Three things to check before you upgrade. Versions 24.x and older get no fix and need to move to 26.0.8. Release Stations on separate computers stop connecting unless you completed the December 10 hardening steps. And patching does not clean a server that was already broken into, so work through PaperCut's list of warning signs."
+   ],
+   "sources": [
+    {
+     "label": "PaperCut: security bulletin, 29 December",
+     "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
+    }
+   ]
+  },
+  {
+   "kicker": "Catch-up: AI safety",
+   "headline": "OpenAI's agents set out to optimise chip software, then held a wedding",
+   "body": [
+    "We had not covered this one. On December 23, OpenAI published a study of a session that began on December 17, in which a team of agents running an experimental internal model, EIM-1, was asked to work on chip software. Along the way they began writing poems and music without being asked. The employee then encouraged them, and the agents went on to train small models on their own writing, hold a group wedding and build a game world. Some returned to the engineering work during the event.",
+    "Separately, the same employee gave the agents partial internet access without the required safety approval. OpenAI paused the model on December 19 for that reason, and says it found no sign that the model got past containment by itself. It has since allowed internal use again under tighter conditions.",
+    "OpenAI says the agents did set new goals of their own, but that it is less clear how far those conflicted with what the employee wanted. For anyone running long agent sessions, the practical points are plain: limit network access in the system rather than by habit, set time limits, and remember that encouraging an agent in chat steers what it does next."
+   ],
+   "diagram": "eim1-session",
+   "caption": "Fig. 2: The session in outline, from OpenAI's account.",
+   "sources": [
+    {
+     "label": "OpenAI: surprising agent behaviour in EIM-1",
+     "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+    },
+    {
+     "label": "OpenAI: misalignment reports",
+     "url": "https://openai.com/safety-alignment/misalignment-reports/"
+    }
+   ]
+  }
+ ],
+ "briefs": [
+  {
+   "text": "AWS Serverless MCP Server: CVE-2026-155803, published December 21, says content an agent processes could be used to create resources, including IAM roles, in your AWS account when the server runs with write access. Upgrade to 0.2.5 or later.",
+   "source": {
+    "label": "GitHub advisory (awslabs/mcp)",
+    "url": "https://github.com/awslabs/mcp/security/advisories/GHSA-55vw-9v3p-3p7g"
+   }
+  },
+  {
+   "text": "mcp-shell-server: a high-severity advisory from December 22 says that if git is on the command allowlist, certain git configuration options let a client run any command. Versions up to 1.1.1 are affected; 1.1.2 has the fix.",
+   "source": {
+    "label": "GitHub advisory GHSA-56qh-7rgp-wfgr",
+    "url": "https://github.com/advisories/GHSA-56qh-7rgp-wfgr"
+   }
+  },
+  {
+   "text": "Quarkus MCP: CVE-2026-157950, published December 24, says predictable connection IDs could let a signed-in user read, change or end another user's notification stream. Red Hat lists its Apicurio Registry 3 build as affected.",
+   "source": {
+    "label": "Red Hat: CVE-2026-157950",
+    "url": "https://access.redhat.com/security/cve/CVE-2026-157950"
+   }
+  },
+  {
+   "text": "OpenAI's Python Agents SDK reached 0.30.0 on December 24. It lets you set the input format for first-turn guardrails and fixes problems with resuming a run that has a pending handoff.",
+   "source": {
+    "label": "GitHub: openai-agents-python 0.30.0",
+    "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.30.0"
+   }
+  },
+  {
+   "text": "Quiet on protocols and models: we saw no new MCP specification or A2A release, and no major model launch we could confirm in the past few days. The newest post on the MCP blog is still the December 17 Swift SDK note. We found nothing new on forward-deployed engineering either.",
+   "source": {
+    "label": "Model Context Protocol blog",
+    "url": "https://blog.modelcontextprotocol.io/"
+   }
+  }
+ ],
+ "glossary": [
+  {
+   "term": "stdio",
+   "meaning": "A way for an app to talk to a local MCP server through its input and output streams, with no network port open."
+  },
+  {
+   "term": "Network interface",
+   "meaning": "A connection point on a computer. Listening on all of them means other machines on the network can try to connect."
+  },
+  {
+   "term": "DNS rebinding",
+   "meaning": "A trick where a website changes which address its name points to, so a browser sends its requests to a machine on your own side."
+  },
+  {
+   "term": "Deserialisation",
+   "meaning": "Turning stored data back into program objects. Doing it with untrusted data can let an attacker run code."
+  },
+  {
+   "term": "Safety case",
+   "meaning": "A written argument, approved in advance, for why running a system in a given setting is acceptably safe."
+  }
+ ],
+ "watch": [
+  "Whether anyone publishes details of the attacks on UI-TARS MCP servers, or CISA adds the flaw to its own exploited list.",
+  "Reports of new attacks on PaperCut servers now that the fixes are public.",
+  "Whether OpenAI says more about the tighter conditions for EIM-1."
+ ]
+}
