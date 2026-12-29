@@ -17,11 +17,11 @@ export const profile = {
   },
   about: [
     "I'm an Associate Software Engineer at LTM in Hyderabad, building backend features with Java and Spring Boot — REST APIs, SQL and production debugging, day in and day out.",
-    'Outside work I design and ship complete microservice systems end to end: a banking platform that moves money safely with sagas and a transactional outbox, a dating backend with Kafka-driven notifications, and a LinkedIn-style network with tracing and centralized logging.',
+    'Outside work I design and ship complete microservice systems end to end: a dating backend with Kafka-driven notifications and a LinkedIn-style network with tracing and centralized logging.',
     'With a CEH v12 background, I care about security from the first line of code: JWT at the edge, no identity spoofing between services, and least-privilege everywhere.',
   ],
   stats: [
-    { value: '3', label: 'end-to-end microservice platforms' },
+    { value: '2', label: 'end-to-end microservice platforms' },
     { value: '40', label: 'public repositories' },
     { value: '8.85', label: 'B.Tech CGPA' },
   ],

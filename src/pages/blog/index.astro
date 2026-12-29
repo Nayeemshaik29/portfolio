@@ -15,7 +15,7 @@ const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
     <div class="container-x">
       <p class="eyebrow animate-in fade-in duration-700">Blog · {posts.length} posts</p>
       <h1 class="mt-6 max-w-3xl text-5xl font-semibold tracking-tighter text-balance sm:text-6xl animate-in fade-in slide-in-from-bottom-4 duration-700">Notes from <span class="text-metal">building things</span></h1>
-      <p class="lead animate-in fade-in slide-in-from-bottom-4 delay-150 duration-700 fill-mode-both">Write-ups of the hard parts: keeping money correct across services, event-driven design with Kafka, database performance and shipping with CI/CD.</p>
+      <p class="lead animate-in fade-in slide-in-from-bottom-4 delay-150 duration-700 fill-mode-both">Write-ups of the hard parts: event-driven design with Kafka, database performance and shipping with CI/CD.</p>
       <div class="mt-6 flex flex-wrap gap-2">{tags.map((t) => <span class="rounded-full border px-3 py-1 font-mono text-xs text-muted-foreground">#{t}</span>)}</div>
       <div class="mt-14 grid gap-5 md:grid-cols-2">
         {posts.map((p, i) => (

@@ -41,6 +41,31 @@ const date = d.date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric
         </section>
       ))}
 
+      {d.careers && (
+        <section class="careers">
+          <p class="kicker">Career Desk</p>
+          <h2>{d.careers.headline}</h2>
+          <p class="dek">{d.careers.intro}</p>
+          <div class="tracks">
+            {d.careers.tracks.map((t) => (
+              <div class="track">
+                <h3>{t.name}</h3>
+                <ul>
+                  {t.roles.map((r) => (
+                    <li><strong>{r.role}</strong> <span class={`tag tag-${r.tag}`}>{r.tag}</span><br />{r.note}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <div class="track prep">
+              <h3>What to prepare</h3>
+              <ol>{d.careers.prepare.map((x) => <li>{x}</li>)}</ol>
+            </div>
+          </div>
+          <p class="src">Sources: {d.careers.sources.map((x, i) => <><a href={x.url} target="_blank" rel="noopener noreferrer">{x.label}</a>{i < d.careers!.sources.length - 1 ? ' · ' : ''}</>)}</p>
+        </section>
+      )}
+
       <div class="bottom">
         <section>
           <h3>In Brief</h3>
@@ -95,5 +120,15 @@ const date = d.date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric
   .paper .bottom li { margin-bottom: .6rem; }
   .paper dt { font-weight: 700; font-size: .92rem; }
   .paper dd { margin: 0 0 .6rem; font-size: .88rem; color: #3d3a33; line-height: 1.45; }
+  .paper section.careers { padding: 1.6rem 0; border-bottom: 1px solid #1a1a1a; background: #efe7d2; margin: 0 -.5rem; padding-left: .5rem; padding-right: .5rem; }
+  .paper .tracks { display: grid; gap: 1.5rem; margin-top: 1rem; }
+  @media (min-width: 900px) { .paper .tracks { grid-template-columns: repeat(2, 1fr); } }
+  .paper .track ul, .paper .track ol { margin: 0; padding-left: 1.1rem; font-size: .93rem; line-height: 1.5; }
+  .paper .track li { margin-bottom: .7rem; }
+  .paper .tag { font: 700 .62rem ui-monospace, Menlo, monospace; text-transform: uppercase; letter-spacing: .08em; padding: .1rem .4rem; border: 1px solid #1a1a1a; margin-left: .3rem; vertical-align: middle; }
+  .paper .tag-hot { background: #8a2415; color: #f4efe3 !important; border-color: #8a2415; }
+  .paper .tag-rising { background: #1a1a1a; color: #f4efe3 !important; }
+  .paper .tag-new { background: #f1c232; }
+  .paper .track.prep { background: #fbf7ec; border: 2px solid #1a1a1a; padding: 1rem; }
   .paper .colophon { margin: 1.6rem 0 0; padding-top: .8rem; border-top: 4px double #1a1a1a; font: .72rem ui-monospace, Menlo, monospace; color: #3d3a33; text-align: center; }
 </style>

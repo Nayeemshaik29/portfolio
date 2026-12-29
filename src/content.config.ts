@@ -58,6 +58,16 @@ const news = defineCollection({
     briefs: z.array(z.object({ text: z.string(), source: link })),
     glossary: z.array(z.object({ term: z.string(), meaning: z.string() })),
     watch: z.array(z.string()).default([]),
+    careers: z.object({
+      headline: z.string(),
+      intro: z.string(),
+      tracks: z.array(z.object({
+        name: z.string(),
+        roles: z.array(z.object({ role: z.string(), note: z.string(), tag: z.enum(['hot', 'rising', 'steady', 'new']).default('steady') })),
+      })),
+      prepare: z.array(z.string()),
+      sources: z.array(link),
+    }).optional(),
   }),
 });
 

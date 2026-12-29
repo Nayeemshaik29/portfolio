@@ -75,7 +75,7 @@ export const services = [
       'Validation, error handling and unit tests',
       'Dockerized and deployed to AWS or a VPS',
     ],
-    proof: { label: 'SentinelBank', href: '/projects/sentinelbank' },
+    proof: { label: 'BookingBlock', href: '/projects/bookingblock' },
     featured: true,
   },
   {
@@ -91,7 +91,7 @@ export const services = [
       'Chat widget for your website or an API endpoint',
       'Handover guide to add new documents yourself',
     ],
-    proof: { label: 'SentinelBank AI assistant', href: '/projects/sentinelbank' },
+    proof: { label: 'NoScamBro', href: '/projects/noscambro' },
     featured: false,
   },
   {

@@ -6,7 +6,7 @@ tags: [kafka, microservices, spring-boot, resilience]
 project: softlaunch
 ---
 
-Kafka tutorials usually stop at "the producer sends, the consumer receives". In my projects — a dating backend (**SoftLaunch**), a professional network (**Skillora**) and a banking platform (**SentinelBank**) — the interesting work started right after that. Here's what I'd tell anyone adding Kafka to a Spring Boot system.
+Kafka tutorials usually stop at "the producer sends, the consumer receives". In my projects — a dating backend (**SoftLaunch**) and a professional network (**Skillora**) — the interesting work started right after that. Here's what I'd tell anyone adding Kafka to a Spring Boot system.
 
 ## 1. Choose REST or events per interaction, not per system
 
@@ -37,7 +37,7 @@ void send(MatchCreated e) {
 }
 ```
 
-For money (SentinelBank) I went one step further with a **transactional outbox**, because "after commit" still loses the event if the process dies right then. For notifications, after-commit is a sensible trade-off.
+For anything involving money, go one step further with a **transactional outbox**, because "after commit" still loses the event if the process dies right then. For notifications, after-commit is a sensible trade-off.
 
 ## 3. Assume every message arrives twice
 
@@ -79,7 +79,7 @@ The DLT isn't a bin — it's an inbox. Once the bug is fixed, those messages can
 
 ## 6. Key messages for the order you need
 
-Kafka only guarantees order within a partition, and the message key picks the partition. In SentinelBank I key transfer events by `accountId`, so one account's events are processed in sequence while different accounts run in parallel. In SoftLaunch, the same idea applies to `match.created` and `match.removed`: keying both by match ID keeps the events for one match in order.
+Kafka only guarantees order within a partition, and the message key picks the partition. In SoftLaunch, for example, this applies to `match.created` and `match.removed`: keying both by match ID keeps the events for one match in order.
 
 Choosing the key is choosing your ordering guarantee — make it a deliberate decision.
 
@@ -97,4 +97,4 @@ In Skillora, the moment I had five services and Kafka in between, "why didn't th
 - [ ] Is the message key giving me the ordering I need?
 - [ ] Can I trace one request across every service it touches?
 
-The code for these patterns is on GitHub: [SoftLaunch](https://github.com/Nayeemshaik29/softlaunch), [Skillora](https://github.com/Nayeemshaik29/Skillora) and [SentinelBank](https://github.com/Nayeemshaik29/SentinelBank).
+The code for these patterns is on GitHub: [SoftLaunch](https://github.com/Nayeemshaik29/softlaunch) and [Skillora](https://github.com/Nayeemshaik29/Skillora).

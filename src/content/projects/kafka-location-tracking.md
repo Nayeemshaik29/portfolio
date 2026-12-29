@@ -27,4 +27,4 @@ Kafka is easiest to understand with a concrete use case. Here a delivery partner
 | `deliveryboy` | Producer — publishes location updates | 8080 |
 | `enduser` | Consumer — listens for location updates | 8081 |
 
-This small project was the foundation for the event-driven parts of SentinelBank, Skillora and SoftLaunch.
+This small project was the foundation for the event-driven parts of Skillora and SoftLaunch.

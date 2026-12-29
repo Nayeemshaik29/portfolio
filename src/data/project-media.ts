@@ -3,17 +3,6 @@
 export type Shot = { src: string; alt: string; caption: string; kind: 'diagram' | 'phone' | 'wide' };
 
 export const projectMedia: Record<string, { cover: { src: string; alt: string; light: boolean }; shots: Shot[] }> = {
-  sentinelbank: {
-    cover: { src: '/projects/sentinelbank/banner.png', alt: 'SentinelBank banner: the transfer state machine with idempotency keys, outbox and saga', light: false },
-    shots: [
-      {
-        src: '/projects/sentinelbank/architecture.svg',
-        alt: 'SentinelBank architecture: clients, API gateway, nine Spring Boot services, Kafka, PostgreSQL, MongoDB and Ollama',
-        caption: 'Clients reach nine Spring Boot services through the API gateway. Services talk over Kafka and run on Docker Compose.',
-        kind: 'diagram',
-      },
-    ],
-  },
   softlaunch: {
     cover: { src: '/projects/softlaunch/demo.png', alt: 'SoftLaunch app screens: free video day, chat, incoming call, video call', light: false },
     shots: [

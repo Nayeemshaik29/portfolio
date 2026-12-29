@@ -19,6 +19,11 @@
     <button type="button" class="inline-flex h-12 items-center rounded-full border px-5 font-medium text-muted-foreground transition hover:bg-accent hover:text-foreground" data-reset>Start over</button>
   </div>
 
+  <div class="lab-track mt-6" data-track aria-hidden="true">
+    <span>Client</span><span class="lab-track-mid">API · key check</span><span>Database</span>
+    <i class="lab-rail"></i>
+  </div>
+
   <p class="mt-6 text-sm text-muted-foreground" data-summary>Press Send twice, quickly. Then switch the key off and try again.</p>
   <ol class="mt-4 grid min-h-[11.5rem] content-start gap-1.5 font-mono text-[13px]" data-log aria-live="polite"></ol>
 </div>
@@ -44,6 +49,14 @@
     }
     const money = (n: number) => '₹' + n.toLocaleString('en-IN');
 
+    const track = $('[data-track]');
+    function fly(tone: 'ok' | 'dup' | 'bad') {
+      const dot = document.createElement('b');
+      dot.className = 'lab-dot lab-dot-' + tone;
+      track.append(dot);
+      dot.addEventListener('animationend', () => dot.remove());
+    }
+
     function log(text: string, tone: 'ok' | 'dup' | 'bad') {
       const li = document.createElement('li');
       li.textContent = text;
@@ -65,16 +78,19 @@
       if (idemEl.checked) {
         if (keyUsed) {
           log(`#${requests}  key ${key}  duplicate, first result returned`, 'dup');
+          fly('dup');
         } else {
           keyUsed = true;
           balance -= amount;
           debits += 1;
           log(`#${requests}  key ${key}  committed ${money(amount)}`, 'ok');
+          fly('ok');
         }
       } else {
         balance -= amount;
         debits += 1;
         log(`#${requests}  no key  debited ${money(amount)}${debits > 1 ? ' again' : ''}`, debits > 1 ? 'bad' : 'ok');
+        fly(debits > 1 ? 'bad' : 'ok');
       }
       render();
     });
@@ -98,3 +114,16 @@
     render();
   }
 </script>
+
+<style is:global>
+  .lab-track { position: relative; display: flex; justify-content: space-between; font: 600 .7rem ui-monospace, Menlo, monospace; text-transform: uppercase; letter-spacing: .06em; color: var(--muted-foreground, #888); padding-bottom: 1.4rem; }
+  .lab-track-mid { position: absolute; left: 50%; transform: translateX(-50%); }
+  .lab-rail { position: absolute; left: 0; right: 0; bottom: .5rem; height: 2px; background: currentColor; opacity: .25; border-radius: 2px; }
+  .lab-dot { position: absolute; left: 0; bottom: .1rem; width: 12px; height: 12px; border-radius: 50%; }
+  .lab-dot-ok { background: #34d399; animation: lab-fly 0.9s ease-in-out forwards; }
+  .lab-dot-bad { background: #f87171; animation: lab-fly 0.9s ease-in-out forwards; box-shadow: 0 0 12px #f87171; }
+  .lab-dot-dup { background: #fbbf24; animation: lab-bounce 0.9s ease-in-out forwards; }
+  @keyframes lab-fly { from { left: 0; } to { left: calc(100% - 12px); } }
+  @keyframes lab-bounce { 0% { left: 0; } 50% { left: calc(50% - 6px); } 100% { left: 0; opacity: .2; } }
+  @media (prefers-reduced-motion: reduce) { .lab-dot-ok, .lab-dot-bad, .lab-dot-dup { animation-duration: .01s; } }
+</style>

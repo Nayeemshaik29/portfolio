@@ -1,0 +1,383 @@
+---
+import IdempotencyDemo from './IdempotencyDemo.astro';
+
+const tabs = [
+  { id: 'idem', label: 'Idempotency' },
+  { id: 'rate', label: 'Rate limiter' },
+  { id: 'cache', label: 'Caching' },
+  { id: 'breaker', label: 'Circuit breaker' },
+];
+
+const questions: Record<string, { q: string; points: string[] }> = {
+  idem: {
+    q: 'A mobile client retries a payment request after a timeout. How do you make sure the customer is charged once?',
+    points: [
+      'The client generates a unique key per user action and sends it in a header on every retry.',
+      'The server stores the key with the result in the same database transaction as the payment.',
+      'A repeated key returns the saved result instead of running the payment again. Keys expire after a day or so.',
+      'The same idea protects Kafka consumers: remember processed message IDs so a redelivery does nothing.',
+    ],
+  },
+  rate: {
+    q: 'Design a rate limiter that allows short bursts but caps the average request rate per user.',
+    points: [
+      'Token bucket: each user has a bucket of N tokens that refills at a steady rate. A request takes one token.',
+      'Empty bucket means reject with HTTP 429 and a Retry-After header.',
+      'Keep the counters in Redis so every app instance shares them, and make the take-a-token step atomic (a Lua script or INCR with expiry).',
+      'Decide what happens if Redis is down: fail open for most APIs, fail closed for login and payments.',
+    ],
+  },
+  cache: {
+    q: 'A read-heavy endpoint is slow because of the database. How do you speed it up without serving wrong data?',
+    points: [
+      'Cache-aside: check the cache first, on a miss read the database and store the result with a TTL.',
+      'On writes, update the database then delete the cache key, so the next read refills it.',
+      'Protect against a stampede when a hot key expires: a lock per key, or refresh a little before expiry.',
+      'Say out loud what staleness the product can accept. That decides the TTL.',
+    ],
+  },
+  breaker: {
+    q: 'A downstream service starts timing out. Your service threads pile up and you go down too. What do you do?',
+    points: [
+      'Put a timeout on every remote call so a slow service cannot hold your threads forever.',
+      'Add a circuit breaker: after a number of failures it opens and fails fast without calling the service.',
+      'After a cool-down it goes half-open and lets one trial request through. Success closes it, failure opens it again.',
+      'Return a fallback (cached value, default, or a clear error) and limit retries with backoff so you do not add load.',
+    ],
+  },
+};
+
+const bank = [
+  {
+    q: 'Design a URL shortener.',
+    a: 'Generate a short ID (base62 of a counter or a random 7 characters, checked for clashes). Store id to long URL in a key-value store. Reads are far more common than writes, so put a cache in front. Redirect with 301 or 302 (302 if you want click counts). Mention analytics through a queue and an expiry policy.',
+  },
+  {
+    q: 'How would you design a notification system?',
+    a: 'The API accepts an event and puts it on a queue. Workers per channel (email, push, SMS) read from it, apply user preferences and quiet hours, and call the provider. Add retries with backoff, a dead-letter queue, and deduplication so a retry does not send twice.',
+  },
+  {
+    q: 'SQL or NoSQL for a new service?',
+    a: 'Start from the access patterns. Relational data with transactions and joins (orders, payments) fits SQL. Huge write volume, flexible documents or simple key lookups can fit a document or key-value store. Many systems use both, and that is fine.',
+  },
+  {
+    q: 'How do you scale a database that has become the bottleneck?',
+    a: 'In order of effort: fix slow queries and add indexes, add caching, add read replicas, then partition or shard by a key that spreads load evenly. Each step adds complexity, so measure first.',
+  },
+  {
+    q: 'Monolith or microservices?',
+    a: 'A well-structured monolith is the right start for most teams. Split into services when teams or parts of the system need to scale or deploy independently, and accept the cost: network failures, distributed data and more operations work.',
+  },
+  {
+    q: 'How do two services stay consistent when there is no shared transaction?',
+    a: 'Use a saga: a sequence of local transactions, each with a compensating step to undo it. Publish events reliably with the transactional outbox pattern, and make every consumer idempotent.',
+  },
+  {
+    q: 'Kafka or a simple queue?',
+    a: 'A queue is enough for background jobs that one worker group handles. Kafka fits when many consumers read the same stream, you need replay, or ordering per key matters. It is heavier to run, so do not pick it by default.',
+  },
+  {
+    q: 'How do you find out why a request is slow across five services?',
+    a: 'Distributed tracing: pass a trace ID through every call (OpenTelemetry with Zipkin or Jaeger) and look at the span timings. Pair it with metrics for latency percentiles and logs searchable by trace ID.',
+  },
+];
+---
+<div class="lab reveal" data-lab>
+  <div class="lab-tabs" role="tablist" aria-label="System design demos">
+    {tabs.map((t, i) => (
+      <button type="button" role="tab" id={`lab-tab-${t.id}`} aria-controls={`lab-panel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={t.id}>
+        <span class="lab-tab-n">{String(i + 1).padStart(2, '0')}</span>{t.label}
+      </button>
+    ))}
+  </div>
+
+  <!-- 1. Idempotency -->
+  <div role="tabpanel" id="lab-panel-idem" aria-labelledby="lab-tab-idem" data-panel="idem" class="lab-panel">
+    <IdempotencyDemo />
+  </div>
+
+  <!-- 2. Rate limiter -->
+  <div role="tabpanel" id="lab-panel-rate" aria-labelledby="lab-tab-rate" data-panel="rate" class="lab-panel" hidden>
+    <div class="lab-card" data-rate>
+      <p class="lab-hint">Token bucket: 5 tokens, one new token every second. Each request uses one. Try the burst.</p>
+      <div class="lab-bucket" data-bucket aria-label="Tokens left"></div>
+      <div class="lab-actions">
+        <button type="button" class="lab-btn lab-btn-primary" data-send>Send request</button>
+        <button type="button" class="lab-btn" data-burst>Burst of 10</button>
+      </div>
+      <p class="lab-stat" data-stat aria-live="polite">0 allowed, 0 rejected.</p>
+      <ol class="lab-log" data-log aria-live="polite"></ol>
+    </div>
+  </div>
+
+  <!-- 3. Cache -->
+  <div role="tabpanel" id="lab-panel-cache" aria-labelledby="lab-tab-cache" data-panel="cache" class="lab-panel" hidden>
+    <div class="lab-card" data-cache>
+      <p class="lab-hint">Cache-aside with a 10 second TTL. Read the same user twice, then update it. Latencies are illustrative.</p>
+      <div class="lab-flow">
+        <div class="lab-node" data-n="client">Client</div>
+        <div class="lab-node" data-n="cache">Cache<small data-ttl>empty</small></div>
+        <div class="lab-node" data-n="db">Database</div>
+      </div>
+      <div class="lab-actions">
+        <button type="button" class="lab-btn lab-btn-primary" data-read>Read user 42</button>
+        <button type="button" class="lab-btn" data-write>Update user 42</button>
+      </div>
+      <p class="lab-stat" data-stat aria-live="polite">0 hits, 0 misses.</p>
+      <ol class="lab-log" data-log aria-live="polite"></ol>
+    </div>
+  </div>
+
+  <!-- 4. Circuit breaker -->
+  <div role="tabpanel" id="lab-panel-breaker" aria-labelledby="lab-tab-breaker" data-panel="breaker" class="lab-panel" hidden>
+    <div class="lab-card" data-breaker>
+      <p class="lab-hint">Breaker opens after 3 failures, waits 6 seconds, then lets one trial call through.</p>
+      <div class="lab-flow">
+        <div class="lab-node" data-n="client">Your service</div>
+        <div class="lab-node lab-state" data-n="state">CLOSED<small data-sub>calls pass through</small></div>
+        <div class="lab-node" data-n="dep">Payment service<small data-dep>healthy</small></div>
+      </div>
+      <div class="lab-actions">
+        <button type="button" class="lab-btn lab-btn-primary" data-call>Call service</button>
+        <button type="button" class="lab-btn" data-toggle>Make service fail</button>
+      </div>
+      <ol class="lab-log" data-log aria-live="polite"></ol>
+    </div>
+  </div>
+
+  <!-- Interview question for the active tab -->
+  <div class="lab-q">
+    {Object.entries(questions).map(([id, v], i) => (
+      <div data-q={id} hidden={i !== 0}>
+        <p class="lab-q-tag">Interview question</p>
+        <p class="lab-q-text">{v.q}</p>
+        <details>
+          <summary>Show a strong answer</summary>
+          <ul>{v.points.map((p) => <li>{p}</li>)}</ul>
+        </details>
+      </div>
+    ))}
+  </div>
+
+  <div class="lab-bank">
+    <p class="lab-q-tag">More system design questions</p>
+    <div class="lab-bank-grid">
+      {bank.map((b) => (
+        <details>
+          <summary>{b.q}</summary>
+          <p>{b.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  const lab = document.querySelector<HTMLElement>('[data-lab]');
+  if (lab) {
+    // ---------- tabs ----------
+    const tabs = [...lab.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    function show(id: string) {
+      tabs.forEach((t) => {
+        const on = t.dataset.tab === id;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+      });
+      lab!.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== id));
+      lab!.querySelectorAll<HTMLElement>('[data-q]').forEach((q) => (q.hidden = q.dataset.q !== id));
+    }
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(t.dataset.tab!));
+      t.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        n.focus();
+        show(n.dataset.tab!);
+      });
+    });
+
+    const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    function logTo(list: HTMLElement, text: string, tone: 'ok' | 'warn' | 'bad') {
+      const li = document.createElement('li');
+      li.textContent = text;
+      li.className = 'lab-' + tone;
+      list.prepend(li);
+      while (list.children.length > 6) list.lastElementChild?.remove();
+    }
+    async function pulse(el: Element | null, cls = 'lab-on', ms = 450) {
+      if (!el) return;
+      el.classList.add(cls);
+      await sleep(ms);
+      el.classList.remove(cls);
+    }
+
+    // ---------- rate limiter ----------
+    {
+      const root = lab.querySelector<HTMLElement>('[data-rate]')!;
+      const bucket = root.querySelector<HTMLElement>('[data-bucket]')!;
+      const list = root.querySelector<HTMLElement>('[data-log]')!;
+      const stat = root.querySelector<HTMLElement>('[data-stat]')!;
+      const CAP = 5;
+      let tokens = CAP, ok = 0, no = 0, n = 0;
+      for (let i = 0; i < CAP; i++) bucket.append(Object.assign(document.createElement('i'), { className: 'lab-token' }));
+      const draw = () => [...bucket.children].forEach((c, i) => c.classList.toggle('lab-empty', i >= tokens));
+      setInterval(() => { if (tokens < CAP) { tokens++; draw(); bucket.children[tokens - 1].classList.add('lab-refill'); setTimeout(() => bucket.children[tokens - 1]?.classList.remove('lab-refill'), 500); } }, 1000);
+      const send = () => {
+        n++;
+        if (tokens > 0) {
+          bucket.children[tokens - 1].classList.add('lab-take');
+          const idx = tokens - 1;
+          setTimeout(() => bucket.children[idx]?.classList.remove('lab-take'), 400);
+          tokens--; ok++;
+          logTo(list, `#${n}  200 OK  (${tokens} token${tokens === 1 ? '' : 's'} left)`, 'ok');
+        } else {
+          no++;
+          logTo(list, `#${n}  429 Too Many Requests  (retry in about 1 second)`, 'bad');
+          pulse(bucket, 'lab-shake', 400);
+        }
+        draw();
+        stat.textContent = `${ok} allowed, ${no} rejected.`;
+      };
+      root.querySelector('[data-send]')!.addEventListener('click', send);
+      root.querySelector('[data-burst]')!.addEventListener('click', async () => { for (let i = 0; i < 10; i++) { send(); await sleep(110); } });
+      draw();
+    }
+
+    // ---------- cache ----------
+    {
+      const root = lab.querySelector<HTMLElement>('[data-cache]')!;
+      const list = root.querySelector<HTMLElement>('[data-log]')!;
+      const stat = root.querySelector<HTMLElement>('[data-stat]')!;
+      const ttlEl = root.querySelector<HTMLElement>('[data-ttl]')!;
+      const node = (k: string) => root.querySelector(`[data-n="${k}"]`);
+      let hits = 0, misses = 0, expires = 0, busy = false, version = 1;
+      const upd = () => (stat.textContent = `${hits} hits, ${misses} misses.`);
+      setInterval(() => {
+        if (!expires) return;
+        const left = Math.ceil((expires - Date.now()) / 1000);
+        if (left <= 0) { expires = 0; ttlEl.textContent = 'empty (expired)'; } else ttlEl.textContent = `v${version} · ${left}s left`;
+      }, 250);
+      root.querySelector('[data-read]')!.addEventListener('click', async () => {
+        if (busy) return; busy = true;
+        await pulse(node('client'), 'lab-on', 200);
+        await pulse(node('cache'), 'lab-on', 300);
+        if (expires && expires > Date.now()) {
+          hits++; logTo(list, `HIT  user 42 v${version} from cache  ~2 ms`, 'ok');
+        } else {
+          misses++;
+          await pulse(node('db'), 'lab-slow', 700);
+          expires = Date.now() + 10000;
+          ttlEl.textContent = `v${version} · 10s left`;
+          logTo(list, `MISS  read database, stored v${version} in cache  ~80 ms`, 'warn');
+        }
+        upd(); busy = false;
+      });
+      root.querySelector('[data-write]')!.addEventListener('click', async () => {
+        if (busy) return; busy = true;
+        await pulse(node('db'), 'lab-on', 400);
+        version++; expires = 0; ttlEl.textContent = 'empty (invalidated)';
+        logTo(list, `WRITE  database updated to v${version}, cache key deleted`, 'warn');
+        busy = false;
+      });
+    }
+
+    // ---------- circuit breaker ----------
+    {
+      const root = lab.querySelector<HTMLElement>('[data-breaker]')!;
+      const list = root.querySelector<HTMLElement>('[data-log]')!;
+      const stateEl = root.querySelector<HTMLElement>('[data-n="state"]')!;
+      const sub = root.querySelector<HTMLElement>('[data-sub]')!;
+      const depLabel = root.querySelector<HTMLElement>('[data-dep]')!;
+      const dep = root.querySelector<HTMLElement>('[data-n="dep"]')!;
+      const toggle = root.querySelector<HTMLButtonElement>('[data-toggle]')!;
+      let healthy = true, state: 'closed' | 'open' | 'half' = 'closed', fails = 0, n = 0, timer = 0, openedAt = 0;
+      const paint = () => {
+        stateEl.dataset.s = state;
+        stateEl.firstChild!.textContent = state === 'closed' ? 'CLOSED' : state === 'open' ? 'OPEN' : 'HALF-OPEN';
+        sub.textContent = state === 'closed' ? 'calls pass through' : state === 'open' ? 'failing fast' : 'one trial call allowed';
+        dep.dataset.s = healthy ? 'up' : 'down';
+        depLabel.textContent = healthy ? 'healthy' : 'failing';
+        toggle.textContent = healthy ? 'Make service fail' : 'Make service healthy';
+      };
+      function open() {
+        state = 'open'; fails = 0; openedAt = Date.now(); paint();
+        clearInterval(timer);
+        timer = window.setInterval(() => {
+          const left = Math.ceil((openedAt + 6000 - Date.now()) / 1000);
+          if (left <= 0) { clearInterval(timer); state = 'half'; paint(); logTo(list, 'Cool-down over. Breaker is half-open.', 'warn'); }
+          else sub.textContent = `failing fast · trial in ${left}s`;
+        }, 250);
+      }
+      toggle.addEventListener('click', () => { healthy = !healthy; paint(); });
+      root.querySelector('[data-call]')!.addEventListener('click', async () => {
+        n++;
+        if (state === 'open') { logTo(list, `#${n}  rejected at once by the breaker (service not called)`, 'warn'); pulse(stateEl, 'lab-shake', 400); return; }
+        await pulse(dep, 'lab-on', 250);
+        if (healthy) {
+          if (state === 'half') { state = 'closed'; paint(); logTo(list, `#${n}  trial call succeeded. Breaker closed.`, 'ok'); }
+          else logTo(list, `#${n}  200 OK`, 'ok');
+          fails = 0;
+        } else {
+          fails++;
+          logTo(list, `#${n}  timeout after 2 s  (failure ${state === 'half' ? 'in trial' : fails + ' of 3'})`, 'bad');
+          if (state === 'half' || fails >= 3) { open(); logTo(list, 'Breaker is now OPEN.', 'bad'); }
+        }
+      });
+      paint();
+    }
+  }
+</script>
+
+<style is:global>
+  .lab { display: grid; gap: 1.25rem; }
+  .lab-tabs { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .lab-tabs button { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; padding: 0 1.1rem; border: 2px solid currentColor; border-radius: 999px; font-weight: 600; font-size: .9rem; opacity: .65; transition: opacity .15s, transform .15s, background .15s; }
+  .lab-tabs button:hover { opacity: 1; transform: translateY(-1px); }
+  .lab-tabs button[aria-selected='true'] { opacity: 1; background: var(--primary, #34d399); color: var(--primary-foreground, #111); border-color: transparent; }
+  .lab-tab-n { font: 700 .7rem ui-monospace, Menlo, monospace; opacity: .7; }
+  .lab-panel[hidden] { display: none; }
+  .lab-card { border: 1px solid var(--border, #333); border-radius: 1rem; padding: 1.25rem; background: color-mix(in srgb, var(--card, #181818) 70%, transparent); }
+  @media (min-width: 640px) { .lab-card { padding: 1.75rem; } }
+  .lab-hint { font-size: .9rem; color: var(--muted-foreground, #999); margin: 0 0 1rem; }
+  .lab-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+  .lab-btn { min-height: 3rem; padding: 0 1.4rem; border: 1px solid var(--border, #444); border-radius: 999px; font-weight: 600; transition: transform .15s, background .15s; }
+  .lab-btn:hover { transform: translateY(-2px); background: var(--accent, #222); }
+  .lab-btn:active { transform: translateY(1px); }
+  .lab-btn-primary { background: var(--primary, #34d399); color: var(--primary-foreground, #111); border-color: transparent; }
+  .lab-btn-primary:hover { background: var(--primary, #34d399); filter: brightness(1.08); }
+  .lab-stat { margin: 1rem 0 0; font-size: .9rem; color: var(--muted-foreground, #999); }
+  .lab-log { list-style: none; margin: .75rem 0 0; padding: 0; display: grid; gap: .3rem; min-height: 10.5rem; align-content: start; font: 13px ui-monospace, Menlo, monospace; }
+  .lab-log li { animation: lab-in .25s ease-out; }
+  .lab-ok { color: #34d399; } .lab-warn { color: #fbbf24; } .lab-bad { color: #f87171; }
+  @keyframes lab-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+  .lab-bucket { display: flex; gap: .6rem; padding: .9rem; border: 2px solid var(--border, #444); border-top-width: 2px; border-radius: .5rem 0.5rem 1.4rem 1.4rem; width: max-content; max-width: 100%; }
+  .lab-token { width: 2.2rem; height: 2.2rem; border-radius: 50%; background: #fbbf24; box-shadow: inset 0 -4px 0 rgba(0,0,0,.18); transition: transform .3s, opacity .3s, background .3s; }
+  .lab-token.lab-empty { opacity: .15; transform: scale(.6); }
+  .lab-token.lab-take { transform: translateY(-14px) scale(.7); }
+  .lab-token.lab-refill { transform: scale(1.25); background: #34d399; }
+  .lab-shake { animation: lab-shake .4s; }
+  @keyframes lab-shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-4px); } }
+
+  .lab-flow { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .6rem; align-items: stretch; }
+  .lab-node { position: relative; display: grid; place-items: center; text-align: center; min-height: 4.5rem; padding: .6rem; border: 2px solid var(--border, #444); border-radius: .75rem; font-weight: 700; font-size: .85rem; transition: background .2s, border-color .2s, transform .2s; }
+  .lab-node small { display: block; font: 500 .68rem ui-monospace, Menlo, monospace; color: var(--muted-foreground, #999); margin-top: .2rem; }
+  .lab-node:not(:last-child)::after { content: '→'; position: absolute; right: -.62rem; top: 50%; transform: translateY(-50%); font-size: 1rem; color: var(--muted-foreground, #999); z-index: 1; }
+  .lab-node.lab-on { background: color-mix(in srgb, #34d399 25%, transparent); border-color: #34d399; transform: scale(1.04); }
+  .lab-node.lab-slow { background: color-mix(in srgb, #fbbf24 25%, transparent); border-color: #fbbf24; transform: scale(1.04); }
+  .lab-state[data-s='closed'] { border-color: #34d399; }
+  .lab-state[data-s='open'] { border-color: #f87171; background: color-mix(in srgb, #f87171 18%, transparent); }
+  .lab-state[data-s='half'] { border-color: #fbbf24; background: color-mix(in srgb, #fbbf24 18%, transparent); }
+  [data-n='dep'][data-s='down'] { border-color: #f87171; }
+
+  .lab-q, .lab-bank { border: 1px solid var(--border, #333); border-radius: 1rem; padding: 1.25rem 1.4rem; }
+  .lab-q-tag { font: 700 .7rem ui-monospace, Menlo, monospace; text-transform: uppercase; letter-spacing: .14em; color: var(--primary, #34d399); margin: 0 0 .5rem; }
+  .lab-q-text { font-size: 1.1rem; font-weight: 600; line-height: 1.4; margin: 0 0 .75rem; }
+  .lab-q details, .lab-bank details { border-top: 1px solid var(--border, #333); padding: .7rem 0; }
+  .lab-q summary, .lab-bank summary { cursor: pointer; font-weight: 600; min-height: 2rem; }
+  .lab-q ul { margin: .6rem 0 0; padding-left: 1.2rem; display: grid; gap: .4rem; color: var(--muted-foreground, #aaa); line-height: 1.55; }
+  .lab-bank p:not(.lab-q-tag) { margin: .5rem 0 0; color: var(--muted-foreground, #aaa); line-height: 1.6; }
+  .lab-bank-grid { display: grid; gap: 0 2rem; }
+  @media (min-width: 900px) { .lab-bank-grid { grid-template-columns: 1fr 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .lab *, .lab *::before, .lab *::after { animation-duration: .01s !important; transition-duration: .01s !important; } }
+</style>

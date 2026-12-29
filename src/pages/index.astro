@@ -6,7 +6,8 @@ import Icon from '../components/Icon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import PostCard from '../components/PostCard.astro';
 import FreelanceBand from '../components/FreelanceBand.astro';
-import IdempotencyDemo from '../components/IdempotencyDemo.astro';
+import TryItLab from '../components/TryItLab.astro';
+import TechStack from '../components/react/TechStack';
 import VisitorWall from '../components/VisitorWall.astro';
 import CountUp from '../components/react/CountUp';
 import Scene3D from '../components/react/Scene3D';
@@ -26,16 +27,15 @@ const extra = moreRepos
 <Base>
   <Hero />
 
-  <!-- Try it: the idea behind SentinelBank -->
+  <!-- Try it: system design lab -->
   <section id="demo" class="section-y border-y bg-card/20">
-    <div class="container-x grid items-center gap-12 lg:grid-cols-[1fr_1fr]">
-      <div class="reveal">
+    <div class="container-x">
+      <div class="reveal max-w-3xl">
         <p class="eyebrow">Try it</p>
-        <h2 class="h-section mt-5">Click send twice. <span class="text-metal">The money moves once.</span></h2>
-        <p class="lead">This is the problem SentinelBank is built around. A retry, a double click or a repeated Kafka message must not move money twice. An idempotency key makes the second request harmless. Turn it off to see what happens without one.</p>
-        <a href="/projects/sentinelbank" class="mt-8 inline-flex h-12 items-center gap-2 rounded-full border bg-background/40 px-6 font-medium backdrop-blur transition hover:-translate-y-0.5 hover:bg-accent">See how SentinelBank does it <Icon name="arrow" size={16} /></a>
+        <h2 class="h-section mt-5">System design, <span class="text-metal">hands on.</span></h2>
+        <p class="lead">Four small simulations of the ideas behind reliable backends: idempotency, rate limiting, caching and circuit breakers. Click around, break things, then read how I would answer the interview question.</p>
       </div>
-      <IdempotencyDemo />
+      <div class="mt-10"><TryItLab /></div>
     </div>
   </section>
 
@@ -151,16 +151,7 @@ const extra = moreRepos
           </Scene3D>
         </div>
       </div>
-      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {profile.skills.map((g, i) => (
-          <div class="spotlight reveal rounded-2xl border bg-card/60 p-6 transition hover:border-white/20" data-delay={(i % 3) * 80}>
-            <h3 class="font-mono text-xs tracking-widest text-muted-foreground uppercase">{g.group}</h3>
-            <div class="mt-4 flex flex-wrap gap-2">
-              {g.items.map((s) => <span class="rounded-full border bg-background/50 px-3 py-1 text-sm transition hover:border-white/30">{s}</span>)}
-            </div>
-          </div>
-        ))}
-      </div>
+      <TechStack client:visible groups={profile.skills} />
     </div>
   </section>
 
@@ -254,3 +245,15 @@ const extra = moreRepos
     }),
   );
 </script>
+
+<style is:global>
+  .tech3d-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(5.4rem, 1fr)); gap: .7rem; perspective: 700px; }
+  .tech3d-tile { position: relative; display: grid; justify-items: center; align-content: center; gap: .5rem; min-height: 6.4rem; padding: .8rem .35rem; border: 2px solid var(--border, #111); border-radius: .9rem; background: var(--background, #fff); text-align: center; font-size: .72rem; font-weight: 700; line-height: 1.2; box-shadow: 3px 3px 0 var(--border, #111); will-change: transform; touch-action: manipulation; }
+  .tech3d-tile:hover { box-shadow: 8px 10px 0 var(--border, #111); z-index: 2; }
+  .tech3d-shine { position: absolute; inset: 0; border-radius: inherit; opacity: 0; mix-blend-mode: soft-light; pointer-events: none; transition: opacity .2s; }
+  .tech3d-tile:hover .tech3d-shine { opacity: .9; }
+  .tech3d-logo { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; filter: drop-shadow(0 10px 8px rgba(0,0,0,.28)); }
+  .tech3d-logo img, .tech3d-logo svg { width: 2.5rem; height: 2.5rem; object-fit: contain; user-select: none; }
+  .tech3d-name { display: block; }
+  .tech3d-mono { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .6rem; background: #111; color: #fff; font: 800 .85rem ui-monospace, Menlo, monospace; }
+</style>
