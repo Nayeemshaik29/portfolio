@@ -29,7 +29,7 @@
   "stories": [
     {
       "kicker": "Supply chain",
-      "headline": "Nine poisoned AdalFlow releases stole AI and cloud keys on import",
+      "headline": "Nine poisoned AdalFlow releases carried a stealer for AI and cloud keys",
       "body": [
         "AdalFlow is a Python library for building and tuning applications on large language models. On December 24, someone uploaded versions 1.1.5 to 1.1.13 to PyPI in under two hours, according to security company StepSecurity. None of them matches anything in the project's GitHub repository, and how the attacker got permission to publish is not known.",
         "StepSecurity says that simply importing one of these versions downloads and runs a program that collects AI provider keys, cloud, Git and SSH credentials, browser data and crypto wallets. It can also take commands from the attacker, and it stays behind after the package is uninstalled.",
@@ -69,9 +69,10 @@
       "headline": "Anthropic pulls a device-checking test from Claude Desktop after users found it",
       "body": [
         "A disclosure first: this paper is researched and written with Claude, Anthropic's model.",
-        "Anthropic says it ran a fraud prevention test in Claude Desktop from December 15 to 27, reaching fewer than 10% of Free, Pro, Max and Ultra accounts that used the app. Team, Enterprise and API accounts and the terminal version of Claude Code were not included. The report it gathered could include device identifiers (hashed), hardware details, security and network settings, region settings, whether the machine was managed or remotely accessed, and whether certain tools were present.",
+        "Anthropic says it ran a fraud prevention test in Claude Desktop from December 15 to 27, reaching fewer than 10% of Free, Pro, Max and Ultra accounts that used the app. Team, Enterprise and API accounts and the terminal version of Claude Code were not included. The report it gathered could include device identifiers, hardware details, security and network settings, region settings, whether the machine was managed or remotely accessed, and whether certain tools were present. Anthropic says identifiers were hashed on the computer before being sent, with one exception: a public key created by the app, which it says it hashed before storing.",
         "The company says the test did not read chats, documents or typed text. It also says the code was broader than the test needed and could have allowed access to data it did not collect. It has ended the test and says it is deleting the data, except where the law requires it to keep it. Related code in the iOS and Android apps has been switched off.",
-        "Security researcher Patrick Wardle, who examined the macOS version, wrote that on what he could verify he would not call it spyware and found the fraud explanation plausible, but that it could collect quite a bit of information about a Mac. Desktop users can update to remove the code: 20.3155.2 on the stable channel, 20.9373.0 or later on latest, 19.39161.8 or later on staggered."
+        "Security researcher Patrick Wardle, who examined the macOS version, wrote that on what he could verify he would not call it spyware and found the fraud explanation plausible, but that it could collect quite a bit of information about a Mac. Desktop users can update to remove the code: 20.3155.2 on the stable channel, 20.9373.0 or later on latest, 19.39161.8 or later on staggered.",
+        "The Hacker News reports that the discovery drew a backlash from users who objected to the lack of transparency, and that some raised concerns about whether the collection broke data privacy law, particularly in the European Union."
       ],
       "sources": [
         {
@@ -91,17 +92,17 @@
   ],
   "briefs": [
     {
-      "text": "LiteLLM gateways, a follow-up: on December 21, Lupovis described two separate attackers taking AI provider keys from them, one moving in from a compromised Next.js app in the same cluster and one using an SQL injection flaw (CVE-2026-42208) that already has a fix. Patch, keep the master key out of application environments, and look for the test prompt \"Reply with exactly: CL_OK\" in your logs.",
+      "text": "LiteLLM gateways, a follow-up: on December 21, Lupovis described two separate attackers going after AI provider keys through them. One moved in from a compromised Next.js app in the same cluster and found working keys in a nearby secrets manager. The other used an SQL injection flaw (CVE-2026-42208) that already has a fix to pull stored credentials, which were still encrypted. Patch, keep master keys and secrets-manager access away from your applications, and look for the test prompt \"Reply with exactly: CL_OK\" in your logs.",
       "source": {
         "label": "Lupovis: two crews, one table",
         "url": "https://www.lupovis.io/blog/litellm-gateways-ai-provider-keys-two-crews"
       }
     },
     {
-      "text": "Ansible Galaxy has been offline since December 26 after a zero-day compromise found by Lava Security, which says to check any collection downloaded since December 7. If you signed in to Galaxy with GitHub, researchers advise revoking its access. Theft of user tokens has not been established.",
+      "text": "Ansible Galaxy has been offline since December 26. Lava Security says an attack on December 7 left secrets in a public log, including 62 GitHub user tokens and 31 Galaxy API tokens. If you ever signed in to Galaxy with GitHub, revoke its access in your GitHub settings, rotate Galaxy publishing tokens, and check collections downloaded since December 7.",
       "source": {
-        "label": "Lava Security: Ansible Galaxy breach",
-        "url": "https://lava.security/blog/ansible-galaxy-compromise"
+        "label": "Lava Security: how the Ansible Galaxy attack worked",
+        "url": "https://lava.security/blog/ansible-galaxy-zero-day-breach"
       }
     },
     {
@@ -164,7 +165,7 @@
           {
             "role": "AI and machine learning engineer",
             "tag": "hot",
-            "note": "Naukri's year-end review puts AI/ML hiring up 29% in 2026, and up 19% inside IT and software services. For October and November alone it was up 20%. The reports we read do not break this down for freshers."
+            "note": "Naukri's year-end review puts AI/ML hiring up 29% in 2026, and up 19% inside IT and software services. For October and November alone it was up 20%. Across all white-collar roles, not only AI, Naukri shows hiring for 0 to 3 years of experience up 8% for January to November, and stable in October and November."
           },
           {
             "role": "Developer at an IT services firm",
