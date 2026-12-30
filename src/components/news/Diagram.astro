@@ -453,3 +453,36 @@ const { name } = Astro.props;
   <text x="371" y="169" class="s">OpenAI treats this as its own issue.</text>
 </svg>
 )}
+{name === 'gemini-scope' && (
+<svg viewBox="0 0 720 236" role="img" aria-label="Google says an attacker used a vulnerability involving an employee credential to enter a standalone test environment and copy code from two Gemini 4 model versions. It reports no sign of model tampering, access to customer or training data, or access to other models." class="dg">
+  <defs><marker id="ah-gs" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
+  <text x="20" y="26" class="h">December 24 to 25, per Google</text>
+  <rect x="10" y="44" width="190" height="66" class="box"/><text x="105" y="72" class="t sm" text-anchor="middle">Employee</text><text x="105" y="92" class="t sm" text-anchor="middle">credential flaw</text>
+  <rect x="265" y="44" width="190" height="66" class="box hot"/><text x="360" y="72" class="t sm" text-anchor="middle">Standalone test</text><text x="360" y="92" class="t sm" text-anchor="middle">environment</text>
+  <rect x="520" y="44" width="190" height="66" class="box hot"/><text x="615" y="72" class="t sm" text-anchor="middle">Code copied:</text><text x="615" y="92" class="t sm" text-anchor="middle">Hydrogen, Carbon</text>
+  <line x1="200" y1="77" x2="265" y2="77" class="ln" marker-end="url(#ah-gs)"/>
+  <line x1="455" y1="77" x2="520" y2="77" class="ln" marker-end="url(#ah-gs)"/>
+  <text x="20" y="146" class="h">Google reports no sign of</text>
+  <rect x="10" y="160" width="220" height="66" class="box dim"/><text x="120" y="188" class="t sm" text-anchor="middle">Model</text><text x="120" y="208" class="t sm" text-anchor="middle">tampering</text>
+  <rect x="250" y="160" width="220" height="66" class="box dim"/><text x="360" y="188" class="t sm" text-anchor="middle">Customer or</text><text x="360" y="208" class="t sm" text-anchor="middle">training data access</text>
+  <rect x="490" y="160" width="220" height="66" class="box dim"/><text x="600" y="188" class="t sm" text-anchor="middle">Access to</text><text x="600" y="208" class="t sm" text-anchor="middle">other models</text>
+</svg>
+)}
+{name === 'adalflow-chain' && (
+<svg viewBox="0 0 720 236" role="img" aria-label="Importing a bad AdalFlow version runs a loader that fetches a payload from the attacker's server, or from a PyPI package description if the server is unreachable. The payload steals keys and installs persistence that survives uninstalling." class="dg">
+  <defs><marker id="ah-ad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
+  <text x="20" y="26" class="h">What one import did</text>
+  <rect x="10" y="44" width="150" height="66" class="box"/><text x="85" y="72" class="t sm" text-anchor="middle">import</text><text x="85" y="92" class="t sm" text-anchor="middle">adalflow</text>
+  <rect x="197" y="44" width="150" height="66" class="box hot"/><text x="272" y="72" class="t sm" text-anchor="middle">Loader</text><text x="272" y="92" class="t sm" text-anchor="middle">runs</text>
+  <rect x="384" y="44" width="150" height="66" class="box"/><text x="459" y="72" class="t sm" text-anchor="middle">Fetch payload</text><text x="459" y="92" class="t sm" text-anchor="middle">from server</text>
+  <rect x="571" y="44" width="140" height="66" class="box hot"/><text x="641" y="72" class="t sm" text-anchor="middle">Steal keys</text><text x="641" y="92" class="t sm" text-anchor="middle">and files</text>
+  <line x1="160" y1="77" x2="197" y2="77" class="ln" marker-end="url(#ah-ad)"/>
+  <line x1="347" y1="77" x2="384" y2="77" class="ln" marker-end="url(#ah-ad)"/>
+  <line x1="534" y1="77" x2="571" y2="77" class="ln" marker-end="url(#ah-ad)"/>
+  <rect x="384" y="160" width="150" height="66" class="box dim"/><text x="459" y="188" class="t sm" text-anchor="middle">Fallback: PyPI</text><text x="459" y="208" class="t sm" text-anchor="middle">description</text>
+  <rect x="571" y="160" width="140" height="66" class="box hot"/><text x="641" y="188" class="t sm" text-anchor="middle">Stays after</text><text x="641" y="208" class="t sm" text-anchor="middle">uninstall</text>
+  <line x1="459" y1="160" x2="459" y2="110" class="ln" marker-end="url(#ah-ad)"/>
+  <line x1="641" y1="110" x2="641" y2="160" class="ln" marker-end="url(#ah-ad)"/>
+  <text x="20" y="198" class="s">Versions 1.1.5 to 1.1.13 only.</text>
+</svg>
+)}

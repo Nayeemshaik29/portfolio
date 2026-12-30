@@ -1,0 +1,235 @@
+{
+  "edition": 14,
+  "date": "2026-12-30",
+  "title": "Gemini 4 Code Copied, and a Bad Week for Keys in AI Tools",
+  "tagline": "Your daily brief on agents, MCP and the people who ship them",
+  "lead": {
+    "kicker": "AI security",
+    "headline": "Google says an attacker copied Gemini 4 code from a test environment",
+    "dek": "The intrusion ran over December 24 and 25. Google disclosed it on Tuesday and has left several big questions open.",
+    "body": [
+      "Google said on December 29 that an outsider got into a standalone cloud testing environment that hosts Gemini models. According to the company, the attacker exploited a vulnerability involving an employee credential and obtained copies of code from versions of two widely available models, Gemini 4 Hydrogen and Gemini 4 Carbon.",
+      "Google says it has blocked the access, and that it sees no sign of model tampering, insider involvement, or unauthorised access to customer, user or training data. It says it has seen no indication that its other models were reached, including unreleased ones, and that products are running normally. It is working with law enforcement.",
+      "What the statement does not say matters too. It does not describe the flaw, say how much code was copied, mention model weights either way, or name who did it. Treat any account that fills in those blanks with care until Google or investigators publish more.",
+      "Google places the incident among a number of attempts it has seen to access, distil or exfiltrate AI model code. For everyone else, the lesson is an ordinary one: a test environment that holds real code needs the same care over logins, access and logging as production."
+    ],
+    "diagram": "gemini-scope",
+    "caption": "Fig. 1: What Google says was reached, and what it says it has seen no sign of.",
+    "sources": [
+      {
+        "label": "Google: unauthorized exfiltration from a testing environment",
+        "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+      },
+      {
+        "label": "The Hacker News: Google confirms code theft",
+        "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html"
+      }
+    ]
+  },
+  "stories": [
+    {
+      "kicker": "Supply chain",
+      "headline": "Nine poisoned AdalFlow releases stole AI and cloud keys on import",
+      "body": [
+        "AdalFlow is a Python library for building and tuning applications on large language models. On December 24, someone uploaded versions 1.1.5 to 1.1.13 to PyPI in under two hours, according to security company StepSecurity. None of them matches anything in the project's GitHub repository, and how the attacker got permission to publish is not known.",
+        "StepSecurity says that simply importing one of these versions downloads and runs a program that collects AI provider keys, cloud, Git and SSH credentials, browser data and crypto wallets. It can also take commands from the attacker, and it stays behind after the package is uninstalled.",
+        "PyPI removed the packages around midnight UTC that night; when we checked today, 1.1.4 was the newest version listed. Copies can still sit in caches, mirrors, container images and lockfiles.",
+        "If any of the nine was imported, the order matters. StepSecurity's advice is to isolate the machine and disable the persistence before running Python or pip on it again, then rotate every credential it could reach from a clean machine, rebuild, and pin adalflow to 1.1.4."
+      ],
+      "diagram": "adalflow-chain",
+      "caption": "Fig. 2: The path from an import to stolen keys, as StepSecurity describes it.",
+      "sources": [
+        {
+          "label": "StepSecurity: AdalFlow compromised on PyPI",
+          "url": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack"
+        },
+        {
+          "label": "GitHub issue 532 on AdalFlow",
+          "url": "https://github.com/SylphAI-Inc/AdalFlow/issues/532"
+        }
+      ]
+    },
+    {
+      "kicker": "Coding agents",
+      "headline": "Mistral tells some Vibe users their sandboxes were accessed",
+      "body": [
+        "Mistral AI emailed affected customers last week to say an unidentified intruder had reached a limited number of Vibe sandboxes, the temporary cloud workspaces where its assistant runs coding and office tasks. The Hacker News reports that only sandboxes created on November 3 and 4 and active during the attack could be reached.",
+        "Such a sandbox may have held source code cloned from GitHub, uploaded files and session history. Mistral says it cannot confirm what was there or what was copied, and asked users to revoke and replace any secrets that may have been stored. In separate public comments it said it contained the access within hours and revoked stolen system credentials. It had published no security advisory as of Monday.",
+        "Shutting down a sandbox does not cancel a key that was inside it. If you ran Vibe tasks in early November, replace those keys at the service that issued them and read that service's logs from then on. The Hacker News notes that GitHub keeps clone and push events in organisation audit logs for only seven days, so a clean log today proves little."
+      ],
+      "sources": [
+        {
+          "label": "The Hacker News: intruder reached Mistral Vibe sandboxes",
+          "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html"
+        }
+      ]
+    },
+    {
+      "kicker": "Privacy",
+      "headline": "Anthropic pulls a device-checking test from Claude Desktop after users found it",
+      "body": [
+        "A disclosure first: this paper is researched and written with Claude, Anthropic's model.",
+        "Anthropic says it ran a fraud prevention test in Claude Desktop from December 15 to 27, reaching fewer than 10% of Free, Pro, Max and Ultra accounts that used the app. Team, Enterprise and API accounts and the terminal version of Claude Code were not included. The report it gathered could include device identifiers (hashed), hardware details, security and network settings, region settings, whether the machine was managed or remotely accessed, and whether certain tools were present.",
+        "The company says the test did not read chats, documents or typed text. It also says the code was broader than the test needed and could have allowed access to data it did not collect. It has ended the test and says it is deleting the data, except where the law requires it to keep it. Related code in the iOS and Android apps has been switched off.",
+        "Security researcher Patrick Wardle, who examined the macOS version, wrote that on what he could verify he would not call it spyware and found the fraud explanation plausible, but that it could collect quite a bit of information about a Mac. Desktop users can update to remove the code: 20.3155.2 on the stable channel, 20.9373.0 or later on latest, 19.39161.8 or later on staggered."
+      ],
+      "sources": [
+        {
+          "label": "Claude Help Center: removing a fraud prevention test",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+        },
+        {
+          "label": "Objective-See: Patrick Wardle's analysis",
+          "url": "https://objective-see.org/blog/blog_0x8B.html"
+        },
+        {
+          "label": "The Hacker News: module removed",
+          "url": "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html"
+        }
+      ]
+    }
+  ],
+  "briefs": [
+    {
+      "text": "LiteLLM gateways, a follow-up: on December 21, Lupovis described two separate attackers taking AI provider keys from them, one moving in from a compromised Next.js app in the same cluster and one using an SQL injection flaw (CVE-2026-42208) that already has a fix. Patch, keep the master key out of application environments, and look for the test prompt \"Reply with exactly: CL_OK\" in your logs.",
+      "source": {
+        "label": "Lupovis: two crews, one table",
+        "url": "https://www.lupovis.io/blog/litellm-gateways-ai-provider-keys-two-crews"
+      }
+    },
+    {
+      "text": "Ansible Galaxy has been offline since December 26 after a zero-day compromise found by Lava Security, which says to check any collection downloaded since December 7. If you signed in to Galaxy with GitHub, researchers advise revoking its access. Theft of user tokens has not been established.",
+      "source": {
+        "label": "Lava Security: Ansible Galaxy breach",
+        "url": "https://lava.security/blog/ansible-galaxy-compromise"
+      }
+    },
+    {
+      "text": "Models: we saw no flagship launch from a major lab in the past two days. Ant Group's inclusionAI added LLaDA3.0-Live to Hugging Face, an Apache-2.0 speech-to-speech model for Chinese and English that can pass tasks to an agent while it keeps talking. The benchmark scores on its card are the maker's own report.",
+      "source": {
+        "label": "Hugging Face: LLaDA3.0-Live",
+        "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live"
+      }
+    },
+    {
+      "text": "Forward-deployed engineering in India: Analytics India Magazine, citing Indeed data, reports that job postings for the role rose nearly 19 times between June 2025 and June 2026, and that firms are finding these engineers hard to hire.",
+      "source": {
+        "label": "Analytics India Magazine",
+        "url": "https://analyticsindiamag.com/ai-features/2026-made-forward-deployed-engineers-a-hot-hire-finding-them-is-harder"
+      }
+    },
+    {
+      "text": "Quiet on protocols: the newest post on the MCP blog is still the December 17 Swift SDK note, and we found no new MCP specification or A2A release.",
+      "source": {
+        "label": "Model Context Protocol blog",
+        "url": "https://blog.modelcontextprotocol.io/"
+      }
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Exfiltration",
+      "meaning": "Taking data out of a system without permission."
+    },
+    {
+      "term": "Persistence",
+      "meaning": "Changes an attacker makes so their program keeps running after a restart or after the original package is removed."
+    },
+    {
+      "term": "Sandbox",
+      "meaning": "A closed-off workspace where code runs, meant to limit what it can touch."
+    },
+    {
+      "term": "AI gateway",
+      "meaning": "A service between your apps and model providers that holds the real provider keys and hands out its own."
+    },
+    {
+      "term": "Device fingerprinting",
+      "meaning": "Collecting details about a computer so it can be recognised again."
+    }
+  ],
+  "watch": [
+    "Whether Google says what was copied, how the credential was abused, or who did it.",
+    "Whether anyone explains how the AdalFlow publishing access was obtained.",
+    "When Ansible Galaxy returns, and whether it lists affected collections.",
+    "Whether regulators respond to the Claude Desktop test."
+  ],
+  "careers": {
+    "headline": "Security and the India market: what the latest numbers say",
+    "intro": "Today's focus is security work and hiring in India, after yesterday's look at AI and platform roles. The security figures are US job postings only. The India figures come from the Naukri JobSpeak index, which tracks white-collar hiring broadly, not software alone. Full-year and October to November numbers cover different periods, so do not mix them.",
+    "tracks": [
+      {
+        "name": "Development (India)",
+        "roles": [
+          {
+            "role": "AI and machine learning engineer",
+            "tag": "hot",
+            "note": "Naukri's year-end review puts AI/ML hiring up 29% in 2026, and up 19% inside IT and software services. For October and November alone it was up 20%. The reports we read do not break this down for freshers."
+          },
+          {
+            "role": "Developer at an IT services firm",
+            "tag": "steady",
+            "note": "Naukri shows IT and software services hiring flat for January to November 2026, and down 5% in October and November compared with a year earlier. Expect competition and have something specific to show."
+          },
+          {
+            "role": "Engineer at a Global Capability Centre (GCC)",
+            "tag": "rising",
+            "note": "GCCs, the in-house tech centres of global companies, grew hiring 4% over the year and 7% in October and November. Hyderabad and Chennai stood out over the year."
+          }
+        ]
+      },
+      {
+        "name": "Security and DevOps (US data)",
+        "roles": [
+          {
+            "role": "DevSecOps engineer",
+            "tag": "steady",
+            "note": "CyberSN counted 24,317 US DevSecOps postings from January to September 2026. The whole US cybersecurity market in its data fell 26.4% on the same months of 2025, so large does not mean easy."
+          },
+          {
+            "role": "Application security engineer",
+            "tag": "rising",
+            "note": "Postings grew 9.9% from the second to the third quarter of 2026 in CyberSN's data. One quarter is a short window."
+          },
+          {
+            "role": "Penetration tester",
+            "tag": "steady",
+            "note": "Postings fell 26.6% over the same quarter. Learn the testing skills, but pair them with building and fixing software."
+          }
+        ]
+      },
+      {
+        "name": "New and emerging",
+        "roles": [
+          {
+            "role": "Owner of AI keys, gateways and agent sandboxes",
+            "tag": "new",
+            "note": "This is our reading of this week's incidents, not a measured job title: someone has to know which keys an agent can reach, rotate them, and keep the logs that show what happened."
+          }
+        ]
+      }
+    ],
+    "prepare": [
+      "Pin your dependencies with hashes, commit the lockfile, and know how you would search builds and caches for one bad version.",
+      "Keep secrets short-lived and narrowly scoped, and practise rotating one end to end.",
+      "Turn on secret scanning for your repositories and never leave keys in .env files that get committed.",
+      "Write a one-page incident plan for a leaked key: who revokes it, which logs to read, and how long those logs are kept.",
+      "Put one project behind a pipeline that runs dependency and code scanning, then fix what it finds and write down what you changed.",
+      "Freshers in India: build one small AI feature into a normal backend service, so you can show both sides of the market above."
+    ],
+    "sources": [
+      {
+        "label": "CyberSN: cybersecurity jobs report, 2026 through September",
+        "url": "https://cybersn.com/resources/reports/cybersecurity-jobs-report"
+      },
+      {
+        "label": "NewKerala: Naukri JobSpeak year-end review 2026",
+        "url": "https://www.newkerala.com/news/a/ai-hiring-india-rises-29-2026-despite-flat-705.htm"
+      },
+      {
+        "label": "Naukri JobSpeak: October to November 2026",
+        "url": "https://www.naukri.com/blog/naukri-jobspeak-oct-nov-2026-white-collar-hiring-steady-consumer-durables-auto-growth/"
+      }
+    ]
+  }
+}
