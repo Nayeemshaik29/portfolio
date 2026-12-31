@@ -40,7 +40,7 @@
       "headline": "New York Times: SpaceX engineers used Claude to help train Grok",
       "body": [
         "The New York Times reported on December 30 that SpaceX engineers used Anthropic's Claude for more than a year to improve Grok, SpaceX's own model. The report draws on more than a dozen current and former employees. One project set out to collect a million examples of Claude solving coding tasks and stopped at 100,000. We are relying on other outlets' accounts of the Times report and have not verified it ourselves.",
-        "Training one model on another's answers is called distillation. Anthropic's terms bar customers from using Claude to train competing models without approval. The Times says Anthropic complained last month and SpaceX told its engineers their access was over. Anthropic declined to comment to the Times.",
+        "Training one model on another's answers is called distillation. Anthropic's terms bar customers from using Claude to train competing models without approval. The Times says Anthropic complained last month and SpaceX told its engineers their access was over. Anthropic declined to comment to the Times. Musk says he restored access within a few days. The Times reported the same for some SpaceX engineers, but said the staff who train Grok remain cut off.",
         "Elon Musk disputes the report. He says he cut the access himself in a dispute over data, and that any Anthropic coding examples were a negligible share of Grok's training data. He did not deny that Claude's answers were used. For teams that build on model APIs, the practical step is to read what your provider's terms say about training on outputs."
       ],
       "diagram": "distill-loop",
@@ -89,17 +89,13 @@
         {
           "label": "The Hacker News: NetScaler flaw used to obtain 94 sessions",
           "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html"
-        },
-        {
-          "label": "SOCRadar: CVE-2026-19490 mass exploitation",
-          "url": "https://socradar.io/blog/cve-2026-19490-netscaler-mass-exploitation/"
         }
       ]
     }
   ],
   "briefs": [
     {
-      "text": "Catch-up: on December 21, micro1, an AI training data company, said it agreed to acquire OpenHands, the open-source coding agent platform, in a deal worth more than $100 million. micro1 says the core product will not change for existing users.",
+      "text": "Catch-up: on December 21, micro1, an AI training data company, said it agreed to acquire OpenHands, the open-source coding agent platform, in a deal worth more than $100 million.",
       "source": {
         "label": "SiliconANGLE",
         "url": "https://siliconangle.com/2026/12/21/micro1-acquires-ai-agent-startup-openhands-for-100m/"
@@ -160,7 +156,7 @@
   ],
   "careers": {
     "headline": "Heading into 2027: where the door is open to a fresher",
-    "intro": "Today's angle is entry level. India figures below are about tech openings and graduate hiring; DevOps figures are US job postings only. Openings and hires are different measures, so Xpheno's jump in IT services openings does not contradict the flat hiring Naukri showed in yesterday's edition.",
+    "intro": "Today's angle is entry level. India figures below are about tech openings and graduate hiring; DevOps figures are US job postings only. Openings and hires are different measures, so Xpheno's 88% year-on-year rise in IT services openings does not contradict the flat hiring Naukri showed in yesterday's edition.",
     "tracks": [
       {
         "name": "Development (India)",
@@ -168,7 +164,7 @@
           {
             "role": "AI and ML graduate hire in IT services",
             "tag": "rising",
-            "note": "BusinessLine's report on Xpheno's data quotes Adecco India's Sanketh Chengappa: AI and ML fresher hiring in IT services is up 19% on a year earlier, against 1% for fresher hiring overall."
+            "note": "BusinessLine, reporting on Xpheno's tech demand data, says AI and ML fresher hiring in IT services is up 19% on a year earlier, against 1% for fresher hiring overall."
           },
           {
             "role": "Graduate hire at an IT company",
@@ -178,7 +174,7 @@
           {
             "role": "Developer filling an open IT services seat",
             "tag": "steady",
-            "note": "Xpheno counted 134,000 active tech openings in India in December, up 29% on a year earlier, with 77,000 in IT services. TeamLease Digital's CEO says nearly two-thirds of current openings are replacements, not new seats."
+            "note": "Xpheno counted 134,000 active tech openings in India in December, up 29% on a year earlier, with 77,000 in IT services, up 88%. TeamLease Digital's CEO says nearly two-thirds of current openings are replacements, not new seats."
           }
         ]
       },
