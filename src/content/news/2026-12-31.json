@@ -1,0 +1,237 @@
+{
+  "edition": 15,
+  "date": "2026-12-31",
+  "title": "An AI Crew at the Help Desk Door, and a Right to a Human",
+  "tagline": "Your daily brief on agents, MCP and the people who ship them",
+  "lead": {
+    "kicker": "AI security",
+    "headline": "An AI hacking crew was probing HaloPSA 24 days before a public exploit arrived",
+    "dek": "Lupovis found agent-run probes against the same anonymous ticket feature that Halo2Shell later abused. It found no sign the crew knew of the flaw.",
+    "body": [
+      "HaloPSA is ticketing and billing software that many IT service providers run for their clients. On December 3, tickets began appearing in one company's hosted instance although nobody had logged in. The security firm Lupovis attributes them to Numa, an AI agent harness that it assesses a Russian-speaking operator uses to break into websites. Lupovis says one agent attacks, a second checks the work, and a standing rule treats every job as authorised.",
+      "According to Lupovis, as reported by The Hacker News, the crew downloaded Halo's public API description and replayed it, sending 1,506 requests. Forty-eight succeeded without a login. It then created tickets anonymously with unusual field values. Its attempts to mint a login token and to crack a signing secret were blocked.",
+      "On December 27 a researcher published Halo2Shell, an exploit that also starts with tickets posted without a login and ends with commands running on the Windows server. Lupovis says the Numa crew never sent the fields the exploit depends on, and that it has no evidence the crew knew of the bug. The point is narrower: an agent can cheaply try every endpoint a vendor documents and keep whatever answers.",
+      "If you host Halo yourself, the fixed versions are 2.250.115 for stable and 2.264.9 for beta, and Halo says every earlier version is affected. Upgrading is not enough if someone already got in, because an API key or account they left behind could still work. Halo publishes log checks for this, and advises copying logs and backing up before you upgrade. The Hacker News reports limited exploitation of unpatched self-hosted servers."
+    ],
+    "diagram": "numa-probe",
+    "caption": "Fig. 1: The probing Lupovis saw on December 3. It is not the Halo2Shell chain.",
+    "sources": [
+      {
+        "label": "Lupovis: an AI pentest crew was opening anonymous tickets on Halo",
+        "url": "https://www.lupovis.io/blog/halo2shell-numa-anonymous-tickets-24-days-before"
+      },
+      {
+        "label": "The Hacker News: AI-assisted hackers abused HaloPSA ticket API",
+        "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html"
+      },
+      {
+        "label": "Halo: checking for a Halo2Shell exploit",
+        "url": "https://www.usehalo.com/checking-for-a-halo2shell-exploit"
+      },
+      {
+        "label": "CVE record: CVE-2026-160777",
+        "url": "https://www.cve.org/CVERecord?id=CVE-2026-160777"
+      }
+    ]
+  },
+  "stories": [
+    {
+      "kicker": "Models",
+      "headline": "New York Times: SpaceX engineers used Claude to help train Grok",
+      "body": [
+        "The New York Times reported on December 30 that SpaceX engineers used Anthropic's Claude for more than a year to improve Grok, SpaceX's own model. The report draws on more than a dozen current and former employees. One project set out to collect a million examples of Claude solving coding tasks and stopped at 100,000. We are relying on other outlets' accounts of the Times report and have not verified it ourselves.",
+        "Training one model on another's answers is called distillation. Anthropic's terms bar customers from using Claude to train competing models without approval. The Times says Anthropic complained last month and SpaceX told its engineers their access was over. Anthropic declined to comment to the Times.",
+        "Elon Musk disputes the report. He says he cut the access himself in a dispute over data, and that any Anthropic coding examples were a negligible share of Grok's training data. He did not deny that Claude's answers were used. For teams that build on model APIs, the practical step is to read what your provider's terms say about training on outputs."
+      ],
+      "diagram": "distill-loop",
+      "caption": "Fig. 2: How distillation works, in general terms.",
+      "sources": [
+        {
+          "label": "TNW: Musk disputes report on SpaceX's use of Claude",
+          "url": "https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation"
+        },
+        {
+          "label": "Forbes Australia: SpaceX engineers trained Grok on Claude, report says",
+          "url": "https://www.forbes.com.au/news/innovation/spacex-grok-trained-on-anthropic-claude/"
+        }
+      ]
+    },
+    {
+      "kicker": "Policy",
+      "headline": "From tomorrow, big companies' chatbots in California must let you reach a person",
+      "body": [
+        "California's AB 1609, signed on September 28, takes effect on January 1. It applies to private businesses with more than $500 million in gross annual revenue nationwide that serve Californians, and it has exemptions, including credit bureaus and some telecom and water services.",
+        "Covered companies must offer a simple way to ask for a human. In business hours they must make a good-faith effort to connect the person within 15 minutes, or book an appointment within one business day. The 15 minutes is not a guarantee, and it does not apply to email, web forms or voicemail. Chatbots must not be passed off as people.",
+        "Public prosecutors can seek up to $5,000 for a first violation and $10,000 for each later one. Customers cannot sue under it. If you build support agents, treat the handoff to a person as a feature to design and test: a clear trigger, the conversation history passed along, and a record of how long it took."
+      ],
+      "diagram": "human-handoff",
+      "caption": "Fig. 3: The handoff the new law asks for, during business hours.",
+      "sources": [
+        {
+          "label": "FOX 5 San Diego: new California customer service law",
+          "url": "https://fox5sandiego.com/news/california-news/california-ai-customer-service-law/"
+        },
+        {
+          "label": "Zendesk: what AB 1609 means",
+          "url": "https://www.zendesk.com/blog/zendesk-insights/expertise/what-california-s-ab-1609-means-for-ai-and-service/"
+        }
+      ]
+    },
+    {
+      "kicker": "AI security",
+      "headline": "94 NetScaler sessions taken in a run of seconds, possibly with an AI agent's help",
+      "body": [
+        "SOCRadar says an attacker scanned 9,337 Citrix NetScaler endpoints in 69 countries on December 24 for CVE-2026-19490, an authentication bypass that Citrix patched in August. It found 98 vulnerable and got a valid session from 94 of them in an eight-second run. The operator left a working directory open on the internet, which is how the researchers could read the logs.",
+        "SOCRadar sees signs that an AI agent may have been involved, from the pace, the wording of a self-written report and traces in the code. Who is behind it is unknown. A follow-up attempt to get root on selected gateways did not work. This is a separate campaign from the Citrix case we covered on December 22.",
+        "Nothing in the operation was new, and that is the lesson. If you run NetScaler, check you are on a fixed build. Our own advice is also to end existing sessions and review logs for December 24, since a patch does not tell you whether a session was already taken."
+      ],
+      "sources": [
+        {
+          "label": "The Hacker News: NetScaler flaw used to obtain 94 sessions",
+          "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html"
+        },
+        {
+          "label": "SOCRadar: CVE-2026-19490 mass exploitation",
+          "url": "https://socradar.io/blog/cve-2026-19490-netscaler-mass-exploitation/"
+        }
+      ]
+    }
+  ],
+  "briefs": [
+    {
+      "text": "Catch-up: on December 21, micro1, an AI training data company, said it agreed to acquire OpenHands, the open-source coding agent platform, in a deal worth more than $100 million. micro1 says the core product will not change for existing users.",
+      "source": {
+        "label": "SiliconANGLE",
+        "url": "https://siliconangle.com/2026/12/21/micro1-acquires-ai-agent-startup-openhands-for-100m/"
+      }
+    },
+    {
+      "text": "Catch-up for MCP server authors: Python SDK 2.4.1, released December 21, tightens limits, including rejecting overly nested request JSON before validation and capping multi-select elicitation answers at 1,000 items.",
+      "source": {
+        "label": "python-sdk release notes",
+        "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.1"
+      }
+    },
+    {
+      "text": "Small models: Simeron Technologies has published Marlin-4B, an open-weight model built on Qwen3.5-4B that is 2.6 GB when quantised. Its authors say it leads models of 4 GB or less on their six-exam average. That is their own benchmark, not an independent test.",
+      "source": {
+        "label": "Marlin on GitHub",
+        "url": "https://github.com/simeronAI/marlin"
+      }
+    },
+    {
+      "text": "A second intruder set: Lupovis also reports a crew targeting exposed HaloPSA, Apache ActiveMQ and PaperCut servers to install a cryptocurrency miner and keep access.",
+      "source": {
+        "label": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html"
+      }
+    },
+    {
+      "text": "Quiet on protocols: the newest post on the MCP blog is still the December 17 Swift SDK note, and the latest release tagged in the A2A repository is still 1.0.1 from May.",
+      "source": {
+        "label": "MCP blog",
+        "url": "https://blog.modelcontextprotocol.io/"
+      }
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Agent harness",
+      "meaning": "The program around a model that gives it tools, keeps its working notes and loops until a task is done."
+    },
+    {
+      "term": "Distillation",
+      "meaning": "Training a model on the answers of another, usually stronger, model."
+    },
+    {
+      "term": "PSA software",
+      "meaning": "Professional services automation: the ticketing, project and billing system that many IT service providers run."
+    },
+    {
+      "term": "Human handoff",
+      "meaning": "Passing a chatbot conversation to a person, ideally with the history attached."
+    }
+  ],
+  "watch": [
+    "January 1: California's AB 1609 takes effect.",
+    "Halo's trial instances, which The Hacker News says are offline until early January while the company hardens anonymous endpoints.",
+    "Whether SpaceX or Anthropic add anything on the record about the Times report.",
+    "March 30, 2027: the planned date for the next MCP specification release."
+  ],
+  "careers": {
+    "headline": "Heading into 2027: where the door is open to a fresher",
+    "intro": "Today's angle is entry level. India figures below are about tech openings and graduate hiring; DevOps figures are US job postings only. Openings and hires are different measures, so Xpheno's jump in IT services openings does not contradict the flat hiring Naukri showed in yesterday's edition.",
+    "tracks": [
+      {
+        "name": "Development (India)",
+        "roles": [
+          {
+            "role": "AI and ML graduate hire in IT services",
+            "tag": "rising",
+            "note": "BusinessLine's report on Xpheno's data quotes Adecco India's Sanketh Chengappa: AI and ML fresher hiring in IT services is up 19% on a year earlier, against 1% for fresher hiring overall."
+          },
+          {
+            "role": "Graduate hire at an IT company",
+            "tag": "steady",
+            "note": "HAN Digital's graduate hiring outlook, cited by the Economic Times and repeated by Business Today, estimates fresher recruitment fell from about 4 lakh in FY22 to 1.75 lakh in FY26, and projects up to 2.1 lakh in FY27, which ends in March 2027. It says demand is moving to AI, machine learning, data engineering and cybersecurity."
+          },
+          {
+            "role": "Developer filling an open IT services seat",
+            "tag": "steady",
+            "note": "Xpheno counted 134,000 active tech openings in India in December, up 29% on a year earlier, with 77,000 in IT services. TeamLease Digital's CEO says nearly two-thirds of current openings are replacements, not new seats."
+          }
+        ]
+      },
+      {
+        "name": "DevOps and SRE (US data)",
+        "roles": [
+          {
+            "role": "Junior DevOps, SRE or platform engineer",
+            "tag": "steady",
+            "note": "Apiva looked at 3,845 live US postings in December and counted only 94, or 2.4%, open to interns or juniors. Plan for a software or support role as a way in, alongside direct applications. In the postings whose full text it read, Terraform, Python and Kubernetes each appear in more than half."
+          }
+        ]
+      },
+      {
+        "name": "New roles, read carefully",
+        "roles": [
+          {
+            "role": "Forward-deployed engineer",
+            "tag": "hot",
+            "note": "Revelio Labs says new postings grew more than 60-fold since early 2025, but people in the role average 9 years in the workforce. For most freshers it is a second or third job."
+          },
+          {
+            "role": "Checker of AI-written work",
+            "tag": "new",
+            "note": "This is opinion, not a counted job title. Xebia's India delivery head told Business Today that value will lie less in lines of code and more in checking AI output against business reality, resilience and risk."
+          }
+        ]
+      }
+    ],
+    "prepare": [
+      "Take one AI-generated pull request of your own and write down three ways it could fail. Then test for each.",
+      "Build a small support bot with a real handoff to a person: a trigger, the history passed on, and a timer.",
+      "Deploy one service with Terraform and a small Kubernetes cluster, and script the glue in Python.",
+      "Read your own API description as an attacker would: list every endpoint that answers without a login, and justify each one.",
+      "When a listing says entry level, read the years asked for before you count it."
+    ],
+    "sources": [
+      {
+        "label": "Business Today: why should IT companies hire freshers in 2027",
+        "url": "https://www.businesstoday.in/technology/news/story/if-ai-can-do-the-work-of-freshers-why-should-indian-it-companies-hire-them-in-2027-576512-2026-12-30"
+      },
+      {
+        "label": "BusinessLine: India's tech hiring outlook for 2027",
+        "url": "https://www.thehindubusinessline.com/info-tech/indias-tech-hiring-outlook-brightens-2027-growth-pegged-at-15/article71873173.ece"
+      },
+      {
+        "label": "Apiva: DevOps, SRE and platform job report, December 2026",
+        "url": "https://apiva.ai/reports/devops-sre-platform-engineer"
+      },
+      {
+        "label": "Revelio Labs: forward deployed engineer jobs",
+        "url": "https://www.reveliolabs.com/news/tech/forward-deployed-engineer-jobs-salary"
+      }
+    ]
+  }
+}
