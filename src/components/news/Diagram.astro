@@ -529,3 +529,53 @@ const { name } = Astro.props;
   <text x="480" y="198" class="s">Not a guarantee.</text>
 </svg>
 )}
+{name === 'diff-upload' && (
+<svg viewBox="0 0 720 248" role="img" aria-label="Mooth's test: the bundled engine checked the analytics switch and stayed off, while the desktop shell did not check and sent the code diff to OpenAI." class="dg">
+  <defs><marker id="ah-du" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
+  <text x="20" y="26" class="h">One test turn, per Mooth</text>
+  <rect x="10" y="90" width="160" height="62" class="box"/><text x="90" y="116" class="t sm" text-anchor="middle">You type</text><text x="90" y="136" class="t sm" text-anchor="middle">"hi"</text>
+  <rect x="260" y="44" width="190" height="62" class="box"/><text x="355" y="70" class="t sm" text-anchor="middle">Bundled engine</text><text x="355" y="90" class="t sm" text-anchor="middle">checks switch</text>
+  <rect x="260" y="140" width="190" height="62" class="box hot"/><text x="355" y="166" class="t sm" text-anchor="middle">Desktop shell</text><text x="355" y="186" class="t sm" text-anchor="middle">no check</text>
+  <rect x="540" y="44" width="170" height="62" class="box dim"/><text x="625" y="70" class="t sm" text-anchor="middle">Analytics</text><text x="625" y="90" class="t sm" text-anchor="middle">stays off</text>
+  <rect x="540" y="140" width="170" height="62" class="box hot"/><text x="625" y="166" class="t sm" text-anchor="middle">Code diff sent</text><text x="625" y="186" class="t sm" text-anchor="middle">to OpenAI</text>
+  <line x1="170" y1="121" x2="260" y2="75" class="ln" marker-end="url(#ah-du)"/>
+  <line x1="170" y1="121" x2="260" y2="171" class="ln" marker-end="url(#ah-du)"/>
+  <line x1="450" y1="75" x2="540" y2="75" class="ln" marker-end="url(#ah-du)"/>
+  <line x1="450" y1="171" x2="540" y2="171" class="ln" marker-end="url(#ah-du)"/>
+  <text x="20" y="232" class="s">Both training and analytics were switched off.</text>
+</svg>
+)}
+{name === 'mastra-two' && (
+<svg viewBox="0 0 720 240" role="img" aria-label="First incident: an open server route led to an analytics account and customer secrets. Second: a stolen GitHub App key was used to read production secrets before the app was suspended." class="dg">
+  <defs><marker id="ah-mt" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
+  <text x="20" y="26" class="h">November 30 to December 15</text>
+  <rect x="10" y="44" width="200" height="62" class="box"/><text x="110" y="70" class="t sm" text-anchor="middle">Open server route</text><text x="110" y="90" class="t sm" text-anchor="middle">credentials taken</text>
+  <rect x="260" y="44" width="200" height="62" class="box"/><text x="360" y="70" class="t sm" text-anchor="middle">Analytics account</text><text x="360" y="90" class="t sm" text-anchor="middle">variables read</text>
+  <rect x="510" y="44" width="200" height="62" class="box hot"/><text x="610" y="70" class="t sm" text-anchor="middle">Customer secrets</text><text x="610" y="90" class="t sm" text-anchor="middle">reached</text>
+  <line x1="210" y1="75" x2="260" y2="75" class="ln" marker-end="url(#ah-mt)"/>
+  <line x1="460" y1="75" x2="510" y2="75" class="ln" marker-end="url(#ah-mt)"/>
+  <text x="20" y="146" class="h">December 25</text>
+  <rect x="10" y="164" width="200" height="62" class="box"/><text x="110" y="190" class="t sm" text-anchor="middle">GitHub App key</text><text x="110" y="210" class="t sm" text-anchor="middle">stolen earlier</text>
+  <rect x="260" y="164" width="200" height="62" class="box hot"/><text x="360" y="190" class="t sm" text-anchor="middle">Production secrets</text><text x="360" y="210" class="t sm" text-anchor="middle">read</text>
+  <rect x="510" y="164" width="200" height="62" class="box"/><text x="610" y="190" class="t sm" text-anchor="middle">App suspended</text><text x="610" y="210" class="t sm" text-anchor="middle">keys rotated</text>
+  <line x1="210" y1="195" x2="260" y2="195" class="ln" marker-end="url(#ah-mt)"/>
+  <line x1="460" y1="195" x2="510" y2="195" class="ln" marker-end="url(#ah-mt)"/>
+</svg>
+)}
+{name === 'curve-dates' && (
+<svg viewBox="0 0 720 240" role="img" aria-label="P-256 and Ed25519 are deprecated now and disallowed for new use after 2027. RSA and larger curves are deprecated from 2029 and disallowed for new use from 2033." class="dg">
+  <defs><marker id="ah-cd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
+  <text x="20" y="26" class="h">P-256 and Ed25519</text>
+  <rect x="10" y="44" width="200" height="62" class="box"/><text x="110" y="70" class="t sm" text-anchor="middle">Now</text><text x="110" y="90" class="t sm" text-anchor="middle">deprecated</text>
+  <rect x="260" y="44" width="200" height="62" class="box hot"/><text x="360" y="70" class="t sm" text-anchor="middle">After end of 2027</text><text x="360" y="90" class="t sm" text-anchor="middle">no new use</text>
+  <rect x="510" y="44" width="200" height="62" class="box dim"/><text x="610" y="70" class="t sm" text-anchor="middle">Old signatures</text><text x="610" y="90" class="t sm" text-anchor="middle">can be verified</text>
+  <line x1="210" y1="75" x2="260" y2="75" class="ln" marker-end="url(#ah-cd)"/>
+  <line x1="460" y1="75" x2="510" y2="75" class="ln" marker-end="url(#ah-cd)"/>
+  <text x="20" y="146" class="h">RSA, P-384 and larger</text>
+  <rect x="10" y="164" width="200" height="62" class="box"/><text x="110" y="190" class="t sm" text-anchor="middle">Through 2028</text><text x="110" y="210" class="t sm" text-anchor="middle">acceptable</text>
+  <rect x="260" y="164" width="200" height="62" class="box"/><text x="360" y="190" class="t sm" text-anchor="middle">From 2029</text><text x="360" y="210" class="t sm" text-anchor="middle">deprecated</text>
+  <rect x="510" y="164" width="200" height="62" class="box hot"/><text x="610" y="190" class="t sm" text-anchor="middle">From 2033</text><text x="610" y="210" class="t sm" text-anchor="middle">no new use</text>
+  <line x1="210" y1="195" x2="260" y2="195" class="ln" marker-end="url(#ah-cd)"/>
+  <line x1="460" y1="195" x2="510" y2="195" class="ln" marker-end="url(#ah-cd)"/>
+</svg>
+)}

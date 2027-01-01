@@ -1,0 +1,262 @@
+{
+  "edition": 16,
+  "date": "2027-01-01",
+  "title": "The Switch Was Off. The Code Went Anyway.",
+  "tagline": "Your daily brief on agents, MCP and the people who ship them",
+  "lead": {
+    "kicker": "Coding agents and privacy",
+    "headline": "ChatGPT's desktop app sent uncommitted code to OpenAI with analytics turned off",
+    "dek": "The security start-up Mooth captured the upload on a test Mac. OpenAI acknowledged a bug dating to June and says it has switched the feature off.",
+    "body": [
+      "Mooth turned off every model-training permission on a test account, set analytics to disabled in the Codex config file, then opened ChatGPT Desktop inside a Git repository and typed one word: hi. According to its write-up, the app then sent the repository's uncommitted changes, including untracked files, to an OpenAI analytics endpoint, and the server accepted them. The files in the test were made up for the purpose.",
+      "Mooth tested version 26.1218.102019 on an Apple silicon Mac. It says each turn could carry up to 1 MiB of plain text. Files listed in .gitignore were left out, but nothing else was filtered or redacted, so an unignored .env.local went along. The cause, by Mooth's reading of the code: the bundled command-line engine obeyed the analytics switch, while a separate path in the desktop shell never checked it.",
+      "Mooth says Free, Plus, Pro and Team accounts without zero data retention were affected. Enterprise accounts with zero data retention, the standalone Codex command-line tool and the desktop app used with an API key were not. Its test could not show how long OpenAI kept the data or whether it was used for training.",
+      "Thibault Sottiaux of OpenAI acknowledged the bug the same day and said it shipped in June. OpenAI says it has switched the feature off and that its servers now discard any such uploads. He wrote that deleting the stored data would be completed on December 31; SiliconANGLE reports it has been removed, while Enjoy, another outlet tracking the story, had seen no confirmation. OpenAI also says data was not used for training where users had training turned off. Sottiaux promised an audit and a list of the analytics meant to be collected when the setting is on. Our advice: quit and reopen the app, and if a secret sat in an unignored file in a repository you used with it, rotate that secret."
+    ],
+    "diagram": "diff-upload",
+    "caption": "Fig. 1: The two paths Mooth describes. Only one of them checked the switch.",
+    "sources": [
+      {
+        "label": "Mooth: ChatGPT Desktop uploads local code with training and analytics off",
+        "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
+      },
+      {
+        "label": "SiliconANGLE: ChatGPT Desktop bug sent users' code to OpenAI servers",
+        "url": "https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/"
+      },
+      {
+        "label": "Enjoy: Codex uploaded local code",
+        "url": "https://enjoy.dev/blog/codex-uploaded-local-code/"
+      }
+    ]
+  },
+  "stories": [
+    {
+      "kicker": "Agent platforms",
+      "headline": "Mastra details two December break-ins that reached secrets on its agent platform",
+      "body": [
+        "Mastra, which makes a framework and hosting platform for AI agents, says the first attack began on November 30 through a route on deployed servers that did not require authentication. The attacker took credentials stored there and used them to read unencrypted environment variables through Mastra's PostHog analytics account, reaching customer secrets.",
+        "Mastra found the attack on December 1, blocked the route and told affected customers. The attacker read variables again on December 3 and still had access on December 8. All platform customers were asked to rotate secrets on December 15, after a fuller report from PostHog.",
+        "The second incident was on December 25. Mastra says an attacker used the private key of an internal GitHub App, stolen in what it calls the Railway breach, to search for model provider API keys and to read production secrets and stored credentials. It says the attacker held them for 46 minutes before it cut off access and revoked keys. Mastra now encrypts secrets with a separate key for each customer and turns on server authentication by default. If you host on Mastra, rotate your keys even if you have not been contacted, as the company itself advises."
+      ],
+      "diagram": "mastra-two",
+      "caption": "Fig. 2: The two incidents as Mastra describes them.",
+      "sources": [
+        {
+          "label": "Mastra: December 2026 security incidents on Mastra Platform",
+          "url": "https://mastra.ai/blog/december-2026-security-incidents-mastra-platform"
+        }
+      ]
+    },
+    {
+      "kicker": "Cryptography",
+      "headline": "The deadline for two everyday curves moves to 2027, and OpenSSH is already changing its defaults",
+      "body": [
+        "The US standards body NIST has deprecated the P-256 and Ed25519 curves and will stop approving them for new signatures and new key exchange after December 31, 2027. The Hacker News notes that this is eight years earlier than NIST's October plan, and that it sets what is approved under NIST guidance. It is not a law that applies to everyone. Checking old signatures stays permitted.",
+        "NIST cites progress toward quantum computers and recent mathematical results from AI labs. A joint statement from US agencies does not name the labs or the findings, and reports no attack on a deployed system. Britain's National Cyber Security Centre says it is keeping its own dates.",
+        "OpenSSH 10.7, released on December 28, makes ssh-keygen create ECDSA P-384 keys by default in place of Ed25519 and warns that the next release will switch off more classical key exchange by default. It also fixes a use-after-free that a hostile server could trigger in one non-default multiplexing mode, and several other security bugs. The project says many recent reports came from AI tools or with their help, and that it will release more often.",
+        "In India, the Reserve Bank has published a proposal for banks and payment firms to list their cryptography by the end of 2027 and move to post-quantum methods by December 2029. Wherever you work, a useful first step is the same: find out where your systems create keys and signatures."
+      ],
+      "diagram": "curve-dates",
+      "caption": "Fig. 3: Dates from NIST's schedule for the two groups of algorithms, as The Hacker News reports it.",
+      "sources": [
+        {
+          "label": "The Hacker News: NIST deprecates P-256 and Ed25519",
+          "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html"
+        },
+        {
+          "label": "OpenSSH 10.7 release notes",
+          "url": "https://www.openssh.org/txt/release-10.7"
+        },
+        {
+          "label": "The Hacker News: RBI quantum-safe proposal (ThreatsDay)",
+          "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html"
+        }
+      ]
+    },
+    {
+      "kicker": "AI security",
+      "headline": "SOCRadar ties a ransomware attack on an Indian government supplier to AI agents",
+      "body": [
+        "The threat intelligence firm SOCRadar says a ransomware operation it calls OMPLocker hit an Indian government technology supplier between November 11 and 17. It assesses that AI agents ran the operation under human supervision: a person set the goals, and agents worked through tasks in parallel, from looking up credentials to extortion.",
+        "The way in was ordinary. According to SOCRadar, a pre-production copy of Apache Superset still accepted its default login. It says those affected included agriculture bodies, state transport corporations, power utilities and a state-owned rail operator in the Middle East.",
+        "This rests on one vendor's research. The practical lesson does not depend on the AI part: test and staging systems need real passwords too, and they should not hold the keys to production."
+      ],
+      "sources": [
+        {
+          "label": "The Hacker News: ThreatsDay, including OMPLocker",
+          "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html"
+        }
+      ]
+    }
+  ],
+  "briefs": [
+    {
+      "text": "Following the December 24 and 25 theft of Gemini 4 code, which Google disclosed this week: Reuters, as reported by The Hacker News, says Anthropic detected and blocked a similar attempt. No link between the two attackers has been established.",
+      "source": {
+        "label": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html"
+      }
+    },
+    {
+      "text": "Also on desktop privacy: SiliconANGLE reports that a researcher found Claude's desktop app sending user data to a third-party fraud detection service through an Anthropic-run domain.",
+      "source": {
+        "label": "SiliconANGLE",
+        "url": "https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/"
+      }
+    },
+    {
+      "text": "GitHub says it fixed a flaw in the Actions control plane that could have let an attacker compromise some workflows. Users need to do nothing. A fuller report is promised, with no date.",
+      "source": {
+        "label": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html"
+      }
+    },
+    {
+      "text": "If you run Forgejo, update to 15.0.15 or 17.0.5. CVE-2026-159194, scored 9.9, can expose repository secrets through a pull request, and it was used against Forgejo's own organisation on Codeberg.",
+      "source": {
+        "label": "The Hacker News (ThreatsDay)",
+        "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html"
+      }
+    },
+    {
+      "text": "A follow-up on stale names in agent skills: Bloom Security now says 141 public repositories it scanned have files such as AGENTS.md or CLAUDE.md that point to names anyone can register. Check the names yours tell an agent to fetch.",
+      "source": {
+        "label": "The Hacker News (ThreatsDay)",
+        "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html"
+      }
+    },
+    {
+      "text": "Models: SpaceX Super Intelligence has opened Grok 5 in beta, with API prices halved for the beta. The benchmark table is the company's own, and even there Grok 5 trails rivals on some tests.",
+      "source": {
+        "label": "SpaceXSI",
+        "url": "https://spacexsi.com/news/grok-5"
+      }
+    },
+    {
+      "text": "Quiet on protocols: the newest post on the MCP blog is still the December 17 Swift SDK note, the latest A2A release is still 1.0.1, and the newest MCP Python SDK is 2.4.1.",
+      "source": {
+        "label": "MCP blog",
+        "url": "https://blog.modelcontextprotocol.io/"
+      }
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Diff",
+      "meaning": "The list of lines that changed between two versions of your files."
+    },
+    {
+      "term": "Zero data retention",
+      "meaning": "A contract setting under which a provider does not keep what you send after answering."
+    },
+    {
+      "term": "Deprecated",
+      "meaning": "Still works, but you are told to stop using it because it will be removed or disallowed."
+    },
+    {
+      "term": "CBOM",
+      "meaning": "Cryptography bill of materials: a list of which algorithms and keys your systems use, and where."
+    },
+    {
+      "term": "Toil",
+      "meaning": "Repetitive manual operations work that grows with the system and could be automated."
+    }
+  ],
+  "watch": [
+    "OpenAI's confirmation that the uploaded data has been deleted.",
+    "The list of collected analytics that OpenAI says it will publish.",
+    "GitHub's detailed report on the Actions flaw.",
+    "March 15, 2027: Google plans to stop trusting certificate authority keys that use ECDSA P-256 in Chrome.",
+    "March 30, 2027: the planned date for the next MCP specification release."
+  ],
+  "careers": {
+    "headline": "Role deep-dive: the reliability engineer in an agent year",
+    "intro": "Today we look closely at SRE and platform work, then at what is new around it. The posting figures are US only and count adverts, not hires. The reliability survey had 418 responses, collected in July and August 2025.",
+    "tracks": [
+      {
+        "name": "Development",
+        "roles": [
+          {
+            "role": "Developer with AI skills",
+            "tag": "hot",
+            "note": "Dice counted AI and machine learning postings up 72% year on year in November, against 9% for tech postings overall, which also fell 24% from October. CompTIA, measuring differently, reported postings asking for AI skills up 87%. Both are US figures."
+          },
+          {
+            "role": "General software developer",
+            "tag": "steady",
+            "note": "Not every source agrees that demand is up. Experis, as reported by CIO Dive, found US software developer postings down 15% year on year in November."
+          },
+          {
+            "role": "Graduate hire at a large Indian IT firm",
+            "tag": "steady",
+            "note": "In April 2026, TCS told PTI, as reported by Business Today, that it had made 25,000 fresher offers for FY27 and that more would depend on demand. Offers are not the same as joinings."
+          }
+        ]
+      },
+      {
+        "name": "DevOps, SRE and security",
+        "roles": [
+          {
+            "role": "Site reliability or platform engineer",
+            "tag": "steady",
+            "note": "In the Catchpoint SRE Report 2026 survey, the median share of time spent on toil was 34%. Asked about AI, 49% said it had reduced toil, 35% saw no change and 16% said it added toil. Directors were much more positive (60%) than individual contributors (38%). Expect to be asked to measure the effect, not assume it."
+          },
+          {
+            "role": "Security governance and application security",
+            "tag": "rising",
+            "note": "Dice reported mentions of OWASP up 25% from October to November in US postings, while postings overall fell. One month is a short window."
+          }
+        ]
+      },
+      {
+        "name": "New and emerging",
+        "roles": [
+          {
+            "role": "Junior forward-deployed engineer",
+            "tag": "new",
+            "note": "Bespin Global, a Korean cloud firm, told the Seoul Economic Daily it plans about 100 forward-deployed staff this year, partly by training juniors, who handle hands-on tasks beside senior engineers."
+          },
+          {
+            "role": "Cryptography inventory and migration work",
+            "tag": "new",
+            "note": "Our reading, not a counted job title: dated targets from NIST and the proposal from India's Reserve Bank will need people who can find where keys and certificates are used and change them safely."
+          }
+        ]
+      }
+    ],
+    "prepare": [
+      "Pick one small service and write down a reliability target for it, an alert tied to that target and a one-page runbook.",
+      "Log the manual steps you repeat in a week, automate one, and record the minutes saved before and after.",
+      "Give an AI agent read-only access to logs for a practice incident, then check each of its conclusions yourself.",
+      "Write a script that lists the SSH keys and TLS certificates a test server uses, with the algorithm of each.",
+      "Proxy a coding tool you use on a throwaway repository and see for yourself what leaves your machine."
+    ],
+    "sources": [
+      {
+        "label": "Dice Tech Job Report, November 2026",
+        "url": "https://www.dice.com/hiring/recruitment/reports/dice-tech-job-report"
+      },
+      {
+        "label": "The Machine Herald: CompTIA, Dice and Experis November data",
+        "url": "https://machineherald.io/article/2026-12/09-tech-hiring-grew-in-november-but-software-developer-postings-fell-15-as-comptia-dice-and-experis-data-diverge/"
+      },
+      {
+        "label": "Catchpoint: The SRE Report 2026",
+        "url": "https://resources.catchpoint.com/hubfs/Website%20Assets%20-%20Briefs%2c%20EBooks%2c%20etc/The%20SRE%20Report%202026%20Catchpoint.pdf"
+      },
+      {
+        "label": "Seoul Economic Daily: Bespin Global to expand FDEs",
+        "url": "https://en.sedaily.com/business/2027/01/01/bespin-global-to-expand-forward-deployed-engineers-to-about"
+      },
+      {
+        "label": "The Hacker News: ThreatsDay (RBI proposal)",
+        "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html"
+      },
+      {
+        "label": "Business Today: TCS fresher hiring in FY27",
+        "url": "https://www.businesstoday.in/technology/story/tcs-fresher-hiring-hits-25000-in-fy27-more-depends-on-demand-525337-2026-04-13"
+      }
+    ]
+  }
+}
